@@ -1,19 +1,20 @@
-# client-site-starter
+# El Sol Cleanouts
 
-A reusable starting point for client marketing sites: Eleventy 3 + Nunjucks, Pages CMS
-for non-technical content editing, and GitHub Actions that test the site, optimize
-media, deploy to GitHub Pages, and confirm the live site changed.
+Website for **El Sol Cleanouts**: house, business, industrial and storage unit cleanouts
+in Las Cruces, New Mexico. The design is built around the sun rising over the Organ Mountains.
 
-Modeled on [aindaco1/fronteras-website](https://github.com/aindaco1/fronteras-website),
-generalized for repeat client work rather than one specific site.
+Built from [client-site-starter](https://github.com/sebastiansells13-bot/client-site-starter):
+Eleventy 3 + Nunjucks, [Pages CMS](https://app.pagescms.org/edit/sebastiansells13-bot/el-sol-cleanouts)
+for content editing, and GitHub Actions that test, build and deploy to GitHub Pages.
 
-- [Live demo of the starter](https://sebastiansells13-bot.github.io/client-site-starter/)
-- [Builds and deployments](https://github.com/sebastiansells13-bot/client-site-starter/actions)
+- [Live site](https://sebastiansells13-bot.github.io/el-sol-cleanouts/)
+- [Builds and deployments](https://github.com/sebastiansells13-bot/el-sol-cleanouts/actions)
 
 ## Start here
 
 | Task | Guide |
 |---|---|
+| Set the look: palette, type, Organ Mountains art | [Design direction](documentation/DESIGN.md) |
 | Turn a client request into a site | [Methodology](documentation/METHODOLOGY.md) and the [intake worksheet](documentation/INTAKE-WORKSHEET.md) |
 | Create a new client repo from this one | [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-new-client-site-from-this-template) |
 | Understand the build, media pipeline, or deploy | [Development](documentation/DEVELOPMENT.md) |
@@ -42,5 +43,4 @@ npm run check
 
 ## License
 
-No license is granted yet. The repository is public so client repos can be generated
-from it and the demo can be served by GitHub Pages.
+No license is granted. The repository is public so GitHub Pages can serve the site.

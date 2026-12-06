@@ -18,11 +18,25 @@ Keep it up to date as the site diverges from the template.
 
 ## Site-specific rules
 
-<!-- Replace with this client's non-negotiables: content that must never be
-published, which data file owns which copy, wording that must stay verbatim. -->
+Client: **El Sol Cleanouts**, a new house, business, industrial and storage-unit
+cleanout company in Las Cruces, NM. No custom domain yet: the site is served from
+`https://sebastiansells13-bot.github.io/el-sol-cleanouts/` (empty `CNAME`). When a domain is
+bought, set `CNAME`, the sitemap `hostname` in `eleventy.config.cjs`, and `metadata.url`.
 
-- `src/_data/business.json` owns the business name, contact details, and social links.
-- `src/_data/metadata.json` owns the site title, description, and language.
+- `src/_data/business.json` owns the business name, contact details, hours, service
+  area, Formspree ID and social links. Templates hide any blank field. Never fill in a
+  phone number, email or owner name the client hasn't given.
+- `src/_data/metadata.json` owns the site title, description, language and site URL.
+- Page copy lives in `home.json`, `about.json`, `services.json`, `faq.json` (all in the CMS).
+  Templates only hold structure.
+- The contact form only renders when `business.formspreeId` is set (inbox-only form per
+  METHODOLOGY.md). Until then the page shows a "coming soon" notice. Don't add a
+  backend for it.
+- Don't add unconfirmed claims: licensed/insured, "free" estimates, donation or recycling
+  partners, years in business, reviews or testimonials. Add them only when the client
+  confirms them.
+- The Organ Mountains SVG (`components/organ-mountains.njk`) is the brand's centerpiece.
+  See [DESIGN.md](documentation/DESIGN.md) before changing it or the palette.
 
 ## Commands
 

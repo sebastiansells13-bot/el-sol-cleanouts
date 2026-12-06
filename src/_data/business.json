@@ -1,9 +1,15 @@
 {
-  "name": "Client Business Name",
-  "tagline": "A one-line description of what this business does.",
+  "name": "El Sol Cleanouts",
+  "shortName": "El Sol",
+  "tagline": "House, business, industrial and storage unit cleanouts in Las Cruces, New Mexico.",
+  "city": "Las Cruces, NM",
+  "serviceArea": "Las Cruces and nearby communities in Doña Ana County",
+  "owner": "",
   "phone": "",
   "email": "",
   "address": "",
+  "hours": "",
+  "formspreeId": "",
   "social": {
     "instagram": "",
     "facebook": "",

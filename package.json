@@ -1,7 +1,7 @@
 {
-  "name": "client-site-starter",
+  "name": "el-sol-cleanouts",
   "version": "1.0.0",
-  "description": "Reusable Eleventy (11ty) + Nunjucks starter for client marketing sites, with Pages CMS content editing and GitHub Actions deploy to GitHub Pages.",
+  "description": "Website for El Sol Cleanouts, Las Cruces NM. Eleventy + Pages CMS, deployed to GitHub Pages.",
   "private": true,
   "type": "module",
   "scripts": {

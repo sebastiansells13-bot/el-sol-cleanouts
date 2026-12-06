@@ -1,7 +1,8 @@
 [
   { "text": "Home", "url": "/" },
-  { "text": "About", "url": "/about/" },
   { "text": "Services", "url": "/services/" },
-  { "text": "Blog", "url": "/blog/" },
+  { "text": "About", "url": "/about/" },
+  { "text": "FAQ", "url": "/faq/" },
+  { "text": "News", "url": "/blog/" },
   { "text": "Contact", "url": "/contact/" }
 ]

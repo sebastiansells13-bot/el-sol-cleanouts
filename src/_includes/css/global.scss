@@ -8,15 +8,26 @@ body {
   padding: 0;
 }
 
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 body {
   font-family: $font-body;
   color: $color-text;
   background: $color-bg;
-  line-height: 1.5;
+  line-height: 1.6;
+  font-size: 1.0625rem;
 }
 
 a {
-  color: $color-accent;
+  color: $color-accent-text;
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 3px solid $color-accent;
+  outline-offset: 2px;
 }
 
 .wrapper {
@@ -35,5 +46,31 @@ h1,
 h2,
 h3 {
   font-family: $font-heading;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.muted {
+  color: $color-muted;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: $color-dark;
+  color: $color-on-dark;
+  padding: 0.5rem 1rem;
+  border-radius: $radius;
+  z-index: 100;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

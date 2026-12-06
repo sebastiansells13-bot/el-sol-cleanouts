@@ -1,12 +1,27 @@
-// Swap these for the client's brand colors/fonts during setup.
-$color-bg: #ffffff;
-$color-text: #1a1a1a;
-$color-muted: #666666;
-$color-accent: #2452c8;
-$color-border: #e2e2e2;
+// El Sol palette: a Las Cruces sunrise over the Organ Mountains.
+// Sources and measured contrast are recorded in documentation/DESIGN.md.
+$color-bg: #fbf6ee;          // desert sand, morning light
+$color-surface: #ffffff;     // cards
+$color-tint: #f4e6d2;        // caliche/adobe wash for alternating sections
+$color-text: #2e2236;        // Organ Mountains in shadow (deep plum)
+$color-muted: #5c4a62;       // ridge mauve, secondary text
+$color-border: #e3d3bd;
 
-$font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-$font-heading: $font-body;
+$color-accent: #b5400f;      // chile/terracotta: buttons and fills
+$color-accent-text: #a83a0d; // links and small accent text on bg/tint
+$color-on-accent: #ffffff;
+$color-sun: #f3a33a;         // el sol: decorative fills only, never text on light
+$color-sun-light: #f9c74f;   // links/accents on dark plum sections
+
+$color-dark: #2e2236;        // footer and dark bands
+$color-dark-2: #4e3558;      // card fills on dark bands
+$color-on-dark: #fbf3e4;
+
+$font-body: "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-heading: "Rockwell", "Roboto Slab", "Museo Slab", Georgia, serif;
+
+$radius: 0.75rem;
+$shadow: 0 1px 2px rgba(46, 34, 54, 0.06), 0 8px 24px rgba(46, 34, 54, 0.08);
 
 $max-width: 72rem;
 $gutter: 1.5rem;

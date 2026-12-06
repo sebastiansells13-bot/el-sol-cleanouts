@@ -39,7 +39,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(sitemap, {
     sitemap: {
       // Set this to the client's real production domain before launch.
-      hostname: "https://example.com",
+      hostname: "https://sebastiansells13-bot.github.io/el-sol-cleanouts",
     },
   });
 

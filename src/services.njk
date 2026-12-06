@@ -1,17 +1,31 @@
 ---
 layout: layouts/page.njk
 title: Services
+description: House, business, industrial and storage unit cleanouts in Las Cruces, NM.
 permalink: /services/
 ---
-<div class="wrapper">
-  <h1>Services</h1>
-</div>
-<section class="services-grid wrapper">
-  {% for service in services.list %}
-  <div class="service-card">
-    {% if service.icon %}<img src="{{ service.icon }}" alt="" {% imageSize service.icon %} loading="lazy" decoding="async">{% endif %}
-    <h3>{{ service.title }}</h3>
-    <p>{{ service.description | safe }}</p>
+<header class="page-header">
+  <div class="wrapper">
+    <h1>Cleanout services</h1>
+    <p class="page-header__lede">Whatever the space and whatever is in it, El Sol clears it out and leaves it ready for what's next.</p>
   </div>
+</header>
+
+<div class="wrapper service-list">
+  {% for service in services.list %}
+  <section class="service-detail" id="{{ service.title | slugify }}" aria-labelledby="{{ service.title | slugify }}-heading">
+    <div class="service-detail__icon">{% set iconName = service.icon %}{% include "components/icon.njk" %}</div>
+    <div>
+      <h2 id="{{ service.title | slugify }}-heading">{{ service.title }}</h2>
+      <p>{{ service.description }}</p>
+      {% if service.includes.length %}
+      <ul class="checklist">
+        {% for item in service.includes %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </section>
   {% endfor %}
-</section>
+</div>
+
+{% include "components/cta-band.njk" %}

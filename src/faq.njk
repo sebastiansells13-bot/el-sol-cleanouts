@@ -1,0 +1,23 @@
+---
+layout: layouts/page.njk
+title: FAQ
+description: Answers to common questions about cleanouts with El Sol in Las Cruces, NM.
+permalink: /faq/
+---
+<header class="page-header">
+  <div class="wrapper">
+    <h1>Frequently asked questions</h1>
+    <p class="page-header__lede">Don't see your question here? <a href="/contact/">Get in touch</a>.</p>
+  </div>
+</header>
+
+<div class="wrapper faq section">
+  {% for item in faq.list %}
+  <details class="faq__item"{% if loop.first %} open{% endif %}>
+    <summary>{{ item.question }}</summary>
+    <p>{{ item.answer }}</p>
+  </details>
+  {% endfor %}
+</div>
+
+{% include "components/cta-band.njk" %}
