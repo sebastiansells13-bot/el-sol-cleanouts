@@ -9,6 +9,7 @@ pageKey: about
 permalink: "{{ urls[lang].about }}"
 eleventyComputed:
   title: "{{ strings[lang].aboutTitle | safe }}"
+  seoTitle: "{{ strings[lang].aboutSeoTitle | safe }}"
   description: "{{ strings[lang].aboutDescription | safe }}"
 ---
 {%- set s = strings[lang] -%}
@@ -18,6 +19,7 @@ eleventyComputed:
   <div class="wrapper page-header__text">
     <h1>{{ ab.heading }}</h1>
     <p class="page-header__lede">{{ ab.intro }}</p>
+    <p class="page-header__actions"><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
   </div>
   <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>

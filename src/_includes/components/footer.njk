@@ -13,10 +13,10 @@
       <div>
         <h2 class="site-footer__heading">{{ s.footerContact }}</h2>
         <ul class="site-footer__list">
+          <li><a href="{{ u.contact }}">{{ s.requestEstimate }}</a></li>
           {% if business.phone %}<li><a href="tel:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.phone }}</a></li>{% endif %}
           {% if business.email %}<li><a href="mailto:{{ business.email }}">{{ business.email }}</a></li>{% endif %}
           <li><a href="{{ u.area }}">{{ area }}</a></li>
-          <li><a href="{{ u.contact }}">{{ s.requestEstimate }}</a></li>
         </ul>
       </div>
       <div>

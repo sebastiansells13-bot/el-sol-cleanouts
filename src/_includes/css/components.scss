@@ -61,7 +61,7 @@
   border: 2px solid $color-text;
   border-radius: 999px;
   padding: 0.3rem 0.85rem;
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   display: inline-flex;
   align-items: center;
 
@@ -81,15 +81,14 @@
     gap: 0 1.25rem;
     margin: 0;
     padding: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    // Fade the right edge so it's clear more links scroll into view.
-    mask-image: linear-gradient(to right, #000 85%, transparent);
+    // Wraps onto a second row on phones so every link (Spanish labels are
+    // longer) stays visible; one row from 64rem.
+    flex-wrap: wrap;
+    row-gap: 0;
 
     @media (min-width: 64rem) {
+      flex-wrap: nowrap;
       justify-content: flex-end;
-      overflow: visible;
-      mask-image: none;
     }
   }
 
@@ -408,7 +407,7 @@
 }
 
 .value-card {
-  border-top: 4px solid $color-accent;
+  border-top: 4px solid $color-sun;
 }
 
 // ---------- Steps ----------
@@ -466,17 +465,18 @@
 .cta-band {
   background: linear-gradient(135deg, $color-accent 0%, #8f2f0b 100%);
   color: $color-on-accent;
-  text-align: center;
   padding: clamp(3rem, 7vw, 4.5rem) 0;
 
   h2 {
     font-size: clamp(1.75rem, 4vw, 2.4rem);
     margin: 0 0 0.5rem;
+    text-wrap: balance;
   }
 
   p {
     margin: 0 0 1.5rem;
     font-size: 1.15rem;
+    max-width: 34rem;
   }
 
   .button {
@@ -501,8 +501,11 @@
   }
 
   h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 1.25rem + 2.4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    margin: 0 0 0.875rem;
+    text-wrap: balance;
   }
 
   .page-header__ridge {
@@ -518,6 +521,7 @@
 
   .page-header__lede {
     font-size: 1.15rem;
+    line-height: 1.5;
     margin: 0;
     max-width: 40rem;
   }
@@ -566,8 +570,12 @@
   padding: 0;
   margin: 1rem 0 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: 1fr;
   gap: 0.4rem 1.5rem;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
   li {
     position: relative;
@@ -590,6 +598,15 @@
 // ---------- Prose ----------
 .prose {
   max-width: 44rem;
+
+  // On a .wrapper, keep the page's left edge and cap the children instead.
+  &.wrapper {
+    max-width: $max-width;
+
+    > * {
+      max-width: 44rem;
+    }
+  }
 
   p {
     margin: 0 0 1.1rem;
@@ -626,6 +643,14 @@
 // ---------- FAQ ----------
 .faq {
   max-width: 48rem;
+
+  &.wrapper {
+    max-width: $max-width;
+
+    > * {
+      max-width: 48rem;
+    }
+  }
 }
 
 .faq__item {
@@ -639,7 +664,26 @@
     padding: 1.1rem 1.25rem;
     font-weight: 700;
     font-size: 1.1rem;
-    list-style-position: inside;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "+";
+      flex: none;
+      color: $color-accent;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+  }
+
+  &[open] summary::after {
+    content: "\2212";
   }
 
   p {
@@ -714,7 +758,7 @@
 }
 
 .notice {
-  border-left: 5px solid $color-sun;
+  border-top: 4px solid $color-sun;
   background: $color-surface;
   border-radius: $radius;
   box-shadow: $shadow;
@@ -788,9 +832,11 @@
   }
 
   .site-footer__heading {
-    font-size: 1.05rem;
+    font-family: $font-body;
+    font-size: 0.875rem;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     margin: 0 0 0.75rem;
     color: $color-sun-light;
   }
@@ -830,7 +876,7 @@
   margin-bottom: 0.6rem;
 
   a {
-    color: $color-text;
+    color: $color-accent-text;
   }
 }
 
@@ -993,4 +1039,24 @@
   .has-mobile-bar {
     padding-bottom: 0 !important;
   }
+}
+
+// markdown-it-anchor wraps Markdown headings (404, posts) in a link to
+// themselves; keep them looking like headings.
+.direct-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+// Contact page: what to send + what happens next, under the form/notice.
+.contact-prep {
+  margin-top: 2.5rem;
+  h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
+  h2 + .checklist { margin-top: .5rem; }
+  .checklist + h2 { margin-top: 2rem; }
+}
+.contact-prep__steps {
+  margin: 0;
+  padding-left: 1.4rem;
+  li { margin-bottom: .4rem; }
 }

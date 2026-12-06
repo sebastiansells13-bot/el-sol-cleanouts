@@ -39,6 +39,8 @@
   <meta name="description" content="{{ pageDescription }}">
   {%- if page.url != "/404.html" %}
   <link rel="canonical" href="{{ canonicalUrl }}">
+  {%- else %}
+  <meta name="robots" content="noindex">
   {%- endif %}
   <meta name="theme-color" content="#2E2236">
   <meta property="og:type" content="website">

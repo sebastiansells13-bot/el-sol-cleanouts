@@ -40,7 +40,7 @@
     {
       "title": "Desocupación de bodegas",
       "icon": "storage",
-      "summary": "Vacíe su bodega y deje de pagar renta.",
+      "summary": "Vaciada, ordenada y barrida.",
       "description": "Deje de pagar renta por una bodega (storage) que no usa. La vaciamos, apartamos lo que usted quiera conservar y la dejamos barrida para que pueda entregarla. Antes le pediremos el contrato de renta o los papeles de la herencia, para confirmar que la unidad es suya.",
       "includes": [
         "Desocupación total o parcial",

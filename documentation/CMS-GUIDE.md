@@ -66,6 +66,8 @@ The site has an English version and a Spanish version (`/es/`). Visitors switch 
 
 The **Formspree Form ID** field turns on the estimate request form on the Contact page.
 Leave it for your developer to set up.
+Until it's set, the Contact page shows a short "coming soon" note. Once you add a phone
+number or email in Business Info, that note shows them too.
 
 ## 3. Making a change
 
