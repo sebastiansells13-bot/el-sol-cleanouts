@@ -40,7 +40,7 @@
     {
       "title": "Storage Unit Cleanouts",
       "icon": "storage",
-      "summary": "Empty the unit and stop paying rent on it.",
+      "summary": "Emptied, sorted and broom-clean.",
       "description": "Stop paying rent on a unit you don't use. We empty it, set aside anything you want to keep, and leave it broom-clean so you can close it out. First we'll ask for the rental agreement or estate paperwork, to confirm the unit is yours to clear.",
       "includes": [
         "Full or partial unit cleanouts",

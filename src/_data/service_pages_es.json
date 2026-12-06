@@ -16,7 +16,7 @@
         },
         {
           "heading": "Papeles y recuerdos",
-          "text": "Los papeles importantes y las fotos familiares suelen aparecer en cajones y cajas. Díganos qué buscar y haremos todo lo posible por apartarlo. Revise también cajones y cajas antes de que empecemos e infórmenos de lo irreplazable."
+          "text": "Los papeles importantes y las fotos familiares suelen aparecer en cajones y cajas. Díganos qué buscar y haremos todo lo posible por apartarlo. Le pedimos también que revise los cajones y las cajas antes de empezar y nos avise si hay algo que no se pueda reemplazar."
         },
         {
           "heading": "Quién puede autorizar la desocupación",
@@ -36,7 +36,7 @@
         },
         {
           "question": "¿Qué tan pronto pueden empezar?",
-          "answer": "Depende del tamaño de la casa y de nuestra agenda. Si tiene una fecha límite, como el cierre de una venta, díganosla cuando pida la cotización."
+          "answer": "Depende del tamaño de la casa y de nuestra agenda. Si tiene una fecha límite, como el cierre de una venta, avísenos cuando pida la cotización."
         }
       ],
       "ctaText": "Cuéntenos sobre la casa y cualquier fecha límite, y le daremos una cotización.",
@@ -53,14 +53,14 @@
       "slug": "desocupacion-de-bodegas",
       "icon": "storage",
       "title": "Desocupación de bodegas",
-      "seoTitle": "Desocupación de bodegas y trasteros en Las Cruces, NM",
+      "seoTitle": "Desocupación de bodegas (storage) en Las Cruces, NM",
       "description": "Desocupación de bodegas (storage) y retiro de cosas en Las Cruces, NM. Vaciamos la unidad, apartamos lo que conserva y la dejamos barrida.",
       "heading": "Desocupación de bodegas en Las Cruces",
       "intro": "¿Paga cada mes por una bodega (storage) llena de cosas que no necesita? La vaciamos para que pueda entregarla.",
       "sections": [
         {
           "heading": "Cómo funciona la desocupación de una bodega",
-          "text": "Díganos el lugar y el tamaño de la unidad, y mándenos unas fotos si puede. El día acordado apartamos lo que quiera conservar, sacamos lo demás y dejamos la unidad barrida."
+          "text": "Díganos qué empresa de bodegas es y el tamaño de la unidad, y mándenos unas fotos si puede. El día acordado apartamos lo que quiera conservar, sacamos lo demás y dejamos la unidad barrida."
         },
         {
           "heading": "Bodegas heredadas",
@@ -68,7 +68,7 @@
         },
         {
           "heading": "Acceso a la bodega",
-          "text": "Cada lugar tiene sus propias reglas de acceso. Usted se encarga de obtener el permiso del lugar para que podamos entrar. No podemos trabajar en una unidad si el lugar no lo permite."
+          "text": "Cada empresa de bodegas tiene sus propias reglas de acceso. Usted se encarga de pedir el permiso para que podamos entrar. No podemos trabajar en una unidad si la empresa no lo permite."
         },
         {
           "heading": "Lo que nos llevamos",
@@ -91,9 +91,9 @@
           "answer": "Solo si los papeles demuestran que tiene derecho, como los documentos de la herencia, y el lugar está de acuerdo. Si no, quien renta la unidad tiene que autorizarlo."
         }
       ],
-      "ctaText": "Díganos el lugar y el tamaño de la unidad, y le daremos una cotización.",
+      "ctaText": "Díganos qué empresa de bodegas es y el tamaño de la unidad, y le daremos una cotización.",
       "sendUs": [
-        "El nombre del lugar y el tamaño de la unidad",
+        "El nombre de la empresa de bodegas y el tamaño de la unidad",
         "Unas fotos del interior de la unidad",
         "Lo que quiere conservar",
         "Si la unidad está a su nombre"

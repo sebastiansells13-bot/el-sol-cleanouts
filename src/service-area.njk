@@ -23,6 +23,7 @@ eleventyComputed:
   <div class="wrapper page-header__text">
     <h1>{{ s.areaHeading }}</h1>
     <p class="page-header__lede">{{ s.areaLede }}</p>
+    <p class="page-header__actions"><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
   </div>
   <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>

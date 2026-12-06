@@ -9,6 +9,7 @@ pageKey: contact
 permalink: "{{ urls[lang].contact }}"
 eleventyComputed:
   title: "{{ strings[lang].contactTitle | safe }}"
+  seoTitle: "{{ strings[lang].contactSeoTitle | safe }}"
   description: "{{ strings[lang].contactDescription | safe }}"
 ---
 {%- set s = strings[lang] -%}
@@ -18,7 +19,7 @@ eleventyComputed:
 {%- set hours = business.hoursEs if (lang == "es" and business.hoursEs) else business.hours -%}
 <header class="page-header">
   <div class="wrapper page-header__text">
-    <h1>{{ s.contactHeading }}</h1>
+    <h1>{% if business.formspreeId or business.phone or business.email %}{{ s.contactHeading }}{% else %}{{ s.contactSoonHeading }}{% endif %}</h1>
     <p class="page-header__lede">{{ s.contactLede }}</p>
   </div>
   <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
@@ -62,9 +63,17 @@ eleventyComputed:
     <div class="notice">
       <h2>{{ s.formSoonHeading }}</h2>
       <p>{% if business.phone or business.email %}{{ s.formSoonWithContact }}{% else %}{{ s.formSoonNoContact }}{% endif %}</p>
-      {% if business.phone or business.whatsapp %}<p class="notice__actions">{% set linkClass = "button button--ghost" %}{% include "components/contact-links.njk" %}</p>{% endif %}
+      {% if business.phone or business.whatsapp %}<p class="notice__actions">{% set linkClass = "button button--ghost" %}{% include "components/contact-links.njk" %}</p>
+      {% else %}<p class="notice__actions"><a class="button button--ghost" href="{{ u.services }}">{{ s.servicesTitle }}</a> <a class="button button--ghost" href="{{ u.faq }}">{{ s.seeFaq }}</a></p>{% endif %}
     </div>
     {% endif %}
+
+    <section class="contact-prep" aria-labelledby="send-heading">
+      <h2 id="send-heading">{{ s.sendUsHeadingGeneric }}</h2>
+      <ul class="checklist checklist--single">{% for item in s.sendUsGeneric %}<li>{{ item }}</li>{% endfor %}</ul>
+      <h2>{{ s.nextHeading }}</h2>
+      <ol class="contact-prep__steps">{% for step in s.nextSteps %}<li>{{ step }}</li>{% endfor %}</ol>
+    </section>
   </div>
 
   <aside class="area-card" aria-labelledby="details-heading">

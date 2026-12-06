@@ -90,6 +90,16 @@ are built from `origin`; the feed and JSON-LD from `url`).
   strings. `body.has-mobile-bar` reserves space for it, and `scroll-padding-bottom` keeps
   keyboard focus from hiding behind it (WCAG 2.4.11). It's hidden on screens under 30rem
   tall and in print. Text links carry a "Message and data rates may apply" note.
+- **Contact page states** (`src/contact.njk`): with a `formspreeId` it shows the form;
+  without one, a "coming soon" notice. If phone/email are also blank, the H1 becomes
+  `contactSoonHeading` ("Contact us") and the notice links to Services and the FAQ
+  instead of promising contact details. Both states show the "What to send for an
+  estimate" list (`sendUsGeneric`) and "What happens next" (`nextSteps`). Keep those
+  steps to what the site already promises (price before work starts) and don't add
+  response times or same-day claims without the client's say-so.
+- **Page titles**: `seoTitle` (from `*SeoTitle` strings) overrides the short nav `title`
+  in `<title>`/`og:title`; the layout appends ` | El Sol Cleanouts`, so don't repeat the
+  brand name in an `seoTitle`. The 404 page gets `noindex` instead of a canonical link.
 - `src/privacy.njk` is a privacy notice describing exactly what the site does: the
   Formspree form, and no analytics, cookies or ads. Adding any third-party service
   (analytics, maps, embeds, fonts from a CDN) means updating it in both languages.

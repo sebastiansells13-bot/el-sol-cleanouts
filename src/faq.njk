@@ -9,6 +9,7 @@ pageKey: faq
 permalink: "{{ urls[lang].faq }}"
 eleventyComputed:
   title: "{{ strings[lang].faqTitle | safe }}"
+  seoTitle: "{{ strings[lang].faqSeoTitle | safe }}"
   description: "{{ strings[lang].faqDescription | safe }}"
 ---
 {%- set s = strings[lang] -%}

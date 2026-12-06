@@ -5,8 +5,16 @@
       "answer": "Depende de la cantidad de cosas que hay que sacar, qué tipo de cosas son y qué tan fácil es llegar al espacio. Mándenos una descripción o unas fotos y le daremos una cotización antes de empezar. Si el trabajo resulta distinto de lo que platicamos, hablaremos con usted antes de que cambie el precio."
     },
     {
+      "question": "¿Qué tengo que mandar para la cotización?",
+      "answer": "La dirección o la zona, unas fotos de lo que hay que sacar, más o menos cuánto hay y cualquier fecha límite, como una mudanza o el cierre de una venta. Con fotos le damos el precio más rápido."
+    },
+    {
       "question": "¿Tengo que estar presente durante la desocupación?",
       "answer": "No siempre. En muchos trabajos solo se necesita que alguien nos abra y nos indique qué se queda. Acordamos los detalles con usted al programar el servicio."
+    },
+    {
+      "question": "¿Desocupan casas de renta después de una mudanza?",
+      "answer": "Sí. Entregar una casa de renta es una desocupación de casa, ya sea usted el dueño, el arrendador o el administrador. Díganos para cuándo tiene que estar lista."
     },
     {
       "question": "¿En qué zonas trabajan?",
