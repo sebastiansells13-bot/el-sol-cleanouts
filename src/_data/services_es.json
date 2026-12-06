@@ -10,7 +10,8 @@
         "Garajes, áticos, cobertizos y patios",
         "Herencias y mudanzas",
         "Retiro de muebles y electrodomésticos"
-      ]
+      ],
+      "detailKey": "estate"
     },
     {
       "title": "Desocupación de negocios",
@@ -46,7 +47,8 @@
         "Apartamos lo que quiera conservar",
         "Bodegas heredadas, con los papeles de la herencia",
         "Unidades de cualquier tamaño"
-      ]
+      ],
+      "detailKey": "storage"
     }
   ]
 }

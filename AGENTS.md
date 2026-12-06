@@ -58,6 +58,25 @@ are built from `origin`; the feed and JSON-LD from `url`).
   "presupuesto") for an estimate, "bodega (storage)" for a storage unit, "desocupar" for
   a cleanout. Keep new copy consistent. Never machine-translate client edits. The
   client writes both versions in the CMS.
+- **Service landing pages** (`/services/estate-cleanouts/`, `/services/storage-unit-cleanouts/`
+  and their Spanish twins under `/es/servicios/`) are data-driven:
+  `service_pages.json` / `service_pages_es.json` (CMS "Service Pages") are flattened by
+  `src/_data/servicePageList.js` and paginated by one template, `src/service-page.njk`.
+  Twins pair by `key` and set `translationUrl`. A `services.json` entry links to its
+  page through `detailKey` (the `servicePageFor` filter). Adding a page is a CMS edit:
+  same `key` in both files, a slug each. Each page's FAQ also emits FAQPage JSON-LD.
+- **Service area** (`/service-area/`, `/es/area-de-servicio/`, `src/service-area.njk`) lists
+  `business.serviceTowns` (CMS "Communities Served"). It was seeded with communities
+  next to Las Cruces (Mesilla, Doña Ana, University Park, Organ, Fairacres) to match the
+  existing "Las Cruces and nearby communities" wording. The client must confirm the
+  list. Describe places only; no demographics or stats.
+- **Reviews** (`reviews.json`, CMS "Reviews", `components/reviews.njk`) render only when
+  the list has entries. Reviews must be real, client-supplied, and quoted verbatim in
+  the language written (`language` sets the `lang` attribute). There is no AggregateRating
+  markup, and don't add any without a real review source.
+- **Mobile quick-contact bar** (`components/mobile-bar.njk`): fixed to the bottom below
+  48rem on every page except Contact. It shows Get an estimate always, and Call/Text once
+  `phone`/`textMessages` are set. `body.has-mobile-bar` reserves space for it.
 - `src/privacy.njk` is a privacy notice describing exactly what the site does: the
   Formspree form, and no analytics, cookies or ads. Adding any third-party service
   (analytics, maps, embeds, fonts from a CDN) means updating it in both languages.

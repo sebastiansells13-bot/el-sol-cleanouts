@@ -36,6 +36,10 @@ eleventyComputed:
         {% for item in service.includes %}<li>{{ item }}</li>{% endfor %}
       </ul>
       {% endif %}
+      {%- set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
+      {%- if detail %}
+      <p class="service-detail__more"><a href="{{ u.services }}{{ detail.slug }}/">{{ s.learnMoreAbout }} {{ detail.title | lower }}</a></p>
+      {%- endif %}
     </div>
   </section>
   {% endfor %}

@@ -27,6 +27,7 @@ content:
       - { name: city, label: City, type: string }
       - { name: serviceArea, label: Service Area, type: string, description: "Where you take jobs, e.g. \"Las Cruces and nearby communities\"." }
       - { name: serviceAreaEs, label: Service Area (Spanish), type: string }
+      - { name: serviceTowns, label: Communities Served, type: string, list: true, description: "Shown on the Service Area page. List only places you actually take jobs." }
       - { name: owner, label: Owner Name, type: string }
       - { name: phone, label: Phone, type: string, description: "Shown in the footer, contact page and as a call button. Leave blank to hide." }
       - { name: textMessages, label: Accepts Text Messages, type: boolean, description: "Turn on to show a \"Text\" button next to the phone number." }
@@ -89,6 +90,7 @@ content:
           - { name: summary, label: Short Summary, type: string, required: true, description: "One line shown on the home page card." }
           - { name: description, label: Full Description, type: text, required: true, description: "2–3 sentences for the Services page." }
           - { name: includes, label: What's Included, type: string, list: true, description: "Short bullet points." }
+          - { name: detailKey, label: Own Page, type: string, description: "Optional. The Page Key of a Service Page (e.g. estate) to add a \"More about…\" link." }
 
   - name: about
     label: About Page
@@ -118,6 +120,63 @@ content:
         fields:
           - { name: question, label: Question, type: string, required: true }
           - { name: answer, label: Answer, type: text, required: true }
+
+  - name: service_pages
+    label: Service Pages
+    type: file
+    path: src/_data/service_pages.json
+    fields:
+      - name: list
+        label: Pages
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.title}"
+        fields:
+          - { name: key, label: Page Key, type: string, required: true, description: "Links this page to its translation and to a service (e.g. estate, storage). Don't change it once set." }
+          - { name: slug, label: Web Address, type: string, required: true, description: "The last part of the page's address, lowercase with dashes, e.g. estate-cleanouts." }
+          - { name: icon, label: Icon, type: select, options: { values: [house, business, industrial, storage, sun] } }
+          - { name: title, label: Page Name, type: string, required: true }
+          - { name: seoTitle, label: Search Title, type: string, description: "Title shown in Google, e.g. \"Estate Cleanouts in Las Cruces, NM\"." }
+          - { name: description, label: Search Description, type: string, options: { maxlength: 160 } }
+          - { name: heading, label: Headline, type: string, required: true }
+          - { name: intro, label: Intro, type: text }
+          - name: sections
+            label: Sections
+            type: object
+            list: { collapsible: { summary: "{fields.heading}" } }
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - { name: includes, label: What's Included, type: string, list: true }
+          - name: faq
+            label: Questions
+            type: object
+            list: { collapsible: { summary: "{fields.question}" } }
+            fields:
+              - { name: question, label: Question, type: string, required: true }
+              - { name: answer, label: Answer, type: text, required: true }
+  - name: reviews
+    label: Reviews
+    type: file
+    path: src/_data/reviews.json
+    fields:
+      - name: list
+        label: Reviews
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.name}"
+        fields:
+          - { name: name, label: Customer Name, type: string, required: true, description: "As the customer wants it shown, e.g. \"Maria G.\"" }
+          - { name: text, label: Review, type: text, required: true, description: "Copy it exactly as the customer wrote it. Real reviews only, with the customer's OK." }
+          - name: language
+            label: Language of the Review
+            type: select
+            default: en
+            options:
+              values: [en, es]
+          - { name: source, label: Where It Was Posted, type: string, description: "e.g. Google" }
 
   - name: gallery
     label: Job Photos
@@ -226,6 +285,7 @@ content:
           - { name: summary, label: Short Summary, type: string, required: true, description: "One line shown on the home page card." }
           - { name: description, label: Full Description, type: text, required: true, description: "2–3 sentences for the Services page." }
           - { name: includes, label: What's Included, type: string, list: true, description: "Short bullet points." }
+          - { name: detailKey, label: Own Page, type: string, description: "Optional. The Page Key of a Service Page (e.g. estate) to add a \"More about…\" link." }
 
   - name: about_es
     label: About Page (Español)
@@ -281,3 +341,39 @@ content:
       - { name: layout, label: Layout, type: string, hidden: true, default: layouts/post.njk }
       - { name: image, label: Imagen de portada, type: image, options: { path: blog } }
       - { name: body, label: Texto, type: rich-text }
+
+  - name: service_pages_es
+    label: Service Pages (Español)
+    type: file
+    path: src/_data/service_pages_es.json
+    fields:
+      - name: list
+        label: Pages
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.title}"
+        fields:
+          - { name: key, label: Page Key, type: string, required: true, description: "Links this page to its translation and to a service (e.g. estate, storage). Don't change it once set." }
+          - { name: slug, label: Web Address, type: string, required: true, description: "The last part of the page's address, lowercase with dashes, e.g. estate-cleanouts." }
+          - { name: icon, label: Icon, type: select, options: { values: [house, business, industrial, storage, sun] } }
+          - { name: title, label: Page Name, type: string, required: true }
+          - { name: seoTitle, label: Search Title, type: string, description: "Title shown in Google, e.g. \"Estate Cleanouts in Las Cruces, NM\"." }
+          - { name: description, label: Search Description, type: string, options: { maxlength: 160 } }
+          - { name: heading, label: Headline, type: string, required: true }
+          - { name: intro, label: Intro, type: text }
+          - name: sections
+            label: Sections
+            type: object
+            list: { collapsible: { summary: "{fields.heading}" } }
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - { name: includes, label: What's Included, type: string, list: true }
+          - name: faq
+            label: Questions
+            type: object
+            list: { collapsible: { summary: "{fields.question}" } }
+            fields:
+              - { name: question, label: Question, type: string, required: true }
+              - { name: answer, label: Answer, type: text, required: true }

@@ -15,14 +15,22 @@
         <ul class="site-footer__list">
           {% if business.phone %}<li><a href="tel:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.phone }}</a></li>{% endif %}
           {% if business.email %}<li><a href="mailto:{{ business.email }}">{{ business.email }}</a></li>{% endif %}
-          <li>{{ area }}</li>
+          <li><a href="{{ u.area }}">{{ area }}</a></li>
           <li><a href="{{ u.contact }}">{{ s.requestEstimate }}</a></li>
         </ul>
       </div>
       <div>
         <h2 class="site-footer__heading">{{ s.footerServices }}</h2>
         <ul class="site-footer__list">
-          {% for service in svc.list %}<li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>{% endfor %}
+          {%- for service in svc.list %}
+          {%- set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
+          {%- if detail and detail.title == service.title %}
+          <li><a href="{{ u.services }}{{ detail.slug }}/">{{ service.title }}</a></li>
+          {%- else %}
+          <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>
+          {%- if detail %}<li><a href="{{ u.services }}{{ detail.slug }}/">{{ detail.title }}</a></li>{% endif %}
+          {%- endif %}
+          {%- endfor %}
         </ul>
       </div>
     </div>

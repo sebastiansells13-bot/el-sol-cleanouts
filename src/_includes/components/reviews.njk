@@ -1,0 +1,19 @@
+{#- Real customer reviews only (CMS: Reviews → src/_data/reviews.json). The
+    section doesn't render while the list is empty. Quotes are shown in the
+    language the customer wrote them in, never re-worded or translated. -#}
+{% if reviews.list.length %}
+<section class="section" aria-labelledby="reviews-heading">
+  <div class="wrapper">
+    <h2 id="reviews-heading" class="section__heading">{{ s.reviewsHeading }}</h2>
+    <div class="card-grid card-grid--3">
+      {% for review in reviews.list %}
+      <figure class="review-card">
+        <blockquote{% if review.language and review.language != lang %} lang="{{ review.language }}"{% endif %}><p>{{ review.text }}</p></blockquote>
+        <figcaption>{{ review.name }}{% if review.source %} · {{ review.source }}{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% if business.social.google %}<p class="reviews__leave"><a href="{{ business.social.google }}">{{ s.reviewsLeave }}</a></p>{% endif %}
+  </div>
+</section>
+{% endif %}

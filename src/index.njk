@@ -80,6 +80,8 @@ permalink: "{{ urls[lang].home }}"
 </section>
 {% endif %}
 
+{% include "components/reviews.njk" %}
+
 <section class="section section--tint" aria-labelledby="area-heading">
   <div class="wrapper split">
     <div>
@@ -90,6 +92,7 @@ permalink: "{{ urls[lang].home }}"
     <div class="area-card">
       <h3>{{ s.serviceAreaLabel }}</h3>
       <p>{{ area }}.</p>
+      <p><a href="{{ u.area }}">{{ s.areaLink }}</a></p>
       <p class="muted">{{ s.areaUnsure }} <a href="{{ u.contact }}">{{ s.askUs }}</a></p>
     </div>
   </div>

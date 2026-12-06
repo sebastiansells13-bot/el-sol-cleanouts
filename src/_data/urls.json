@@ -7,7 +7,8 @@
     "blog": "/blog/",
     "contact": "/contact/",
     "privacy": "/privacy/",
-    "posts": "/posts/"
+    "posts": "/posts/",
+    "area": "/service-area/"
   },
   "es": {
     "home": "/es/",
@@ -17,6 +18,7 @@
     "blog": "/es/noticias/",
     "contact": "/es/contacto/",
     "privacy": "/es/privacidad/",
-    "posts": "/es/noticias/"
+    "posts": "/es/noticias/",
+    "area": "/es/area-de-servicio/"
   }
 }

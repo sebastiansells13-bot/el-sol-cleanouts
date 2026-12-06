@@ -1,0 +1,54 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: area
+permalink: "{{ urls[lang].area }}"
+eleventyComputed:
+  title: "{{ strings[lang].areaTitle }}"
+  seoTitle: "{{ strings[lang].areaSeoTitle }}"
+  description: "{{ strings[lang].areaDescription }}"
+---
+{#- Towns come from business.serviceTowns (CMS: Business Info → Communities
+    Served). Describe places only, per AGENTS.md: no demographics, stats or
+    claims about who lives where. -#}
+{%- set s = strings[lang] -%}
+{%- set u = urls[lang] -%}
+{%- set svc = services_es if lang == "es" else services -%}
+{%- set area = business.serviceAreaEs if (lang == "es" and business.serviceAreaEs) else business.serviceArea -%}
+<header class="page-header">
+  <div class="wrapper page-header__text">
+    <h1>{{ s.areaHeading }}</h1>
+    <p class="page-header__lede">{{ s.areaLede }}</p>
+  </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
+</header>
+
+<div class="wrapper section split">
+  <div>
+    <h2>{{ s.areaTownsHeading }}</h2>
+    {% if business.serviceTowns.length %}
+    <ul class="town-list">
+      {% for town in business.serviceTowns %}<li>{{ town }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <p>{{ area }}. {{ s.areaBilingual }}</p>
+    <p class="muted">{{ s.areaNotListed }} <a href="{{ u.contact }}">{{ s.askUs }}</a></p>
+  </div>
+  <aside class="area-card" aria-labelledby="area-services-heading">
+    <h2 id="area-services-heading">{{ s.areaServicesHeading }}</h2>
+    <ul class="link-list link-list--stacked">
+      {% for service in svc.list %}
+      <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>
+      {% endfor %}
+      {% for sp in servicePageList %}{% if sp.lang == lang %}
+      <li><a href="{{ u.services }}{{ sp.slug }}/">{{ sp.title }}</a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </aside>
+</div>
+
+{% include "components/cta-band.njk" %}

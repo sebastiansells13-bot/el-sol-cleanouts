@@ -51,6 +51,12 @@ module.exports = function (eleventyConfig) {
       .toFormat(lang === "es" ? "d 'de' LLLL 'de' yyyy" : "LLLL d, yyyy")
   );
 
+  // The service landing page (src/_data/servicePageList.js) for a language and
+  // key, or null — used to link a services.json entry to its own page.
+  eleventyConfig.addFilter("servicePageFor", (list, lang, key) =>
+    (key && (list || []).find((p) => p.lang === lang && p.key === key)) || null
+  );
+
   // Posts in one language (posts default to "en"; src/posts/es/ sets "es").
   eleventyConfig.addFilter("byLang", (items, lang = "en") =>
     (items || []).filter((item) => (item.data.lang || "en") === lang)

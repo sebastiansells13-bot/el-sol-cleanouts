@@ -85,6 +85,8 @@ self-host a slab (e.g. Roboto Slab via `@fontsource`) rather than linking Google
 - **Shape:** 0.75rem radius, pill buttons, sun-gold top border on service cards.
 - **Header:** on phones, the logo and language switch share the top row, and the nav is
   one swipeable row with a faded right edge. From 64rem it's a single sticky row.
+- **Mobile quick-contact bar:** a dark plum bar fixed to the bottom on phones (not on
+  Contact): a terracotta "Get an estimate" pill plus Call/Text once a phone number is set.
 - **Focus:** a 3px terracotta ring, swapped for cream on the CTA band and sun gold on
   dark plum (where terracotta falls under 3:1).
 - **Motion:** the sun rises once on page load. Only under

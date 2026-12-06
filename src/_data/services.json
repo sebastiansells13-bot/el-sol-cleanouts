@@ -10,7 +10,8 @@
         "Garages, attics, sheds and yards",
         "Estate and move-out cleanouts",
         "Furniture and appliance removal"
-      ]
+      ],
+      "detailKey": "estate"
     },
     {
       "title": "Business Cleanouts",
@@ -46,7 +47,8 @@
         "Set aside items you want to keep",
         "Inherited units, with estate paperwork",
         "Units of any size"
-      ]
+      ],
+      "detailKey": "storage"
     }
   ]
 }

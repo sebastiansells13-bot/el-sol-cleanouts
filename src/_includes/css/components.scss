@@ -772,6 +772,126 @@
   }
 }
 
+// ---------- Service landing pages, service area ----------
+.page-header__actions {
+  margin: 1.25rem 0 0;
+}
+
+.page-header .eyebrow a {
+  color: $color-text;
+}
+
+.service-detail__more {
+  margin: 1rem 0 0;
+  font-weight: 700;
+}
+
+.checklist--single {
+  grid-template-columns: 1fr;
+}
+
+.link-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  padding: 0;
+  margin: 0;
+  font-weight: 700;
+}
+
+.link-list--stacked {
+  flex-direction: column;
+}
+
+.town-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+
+  li {
+    background: $color-surface;
+    border: 2px solid $color-border;
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    font-weight: 600;
+  }
+}
+
+// ---------- Reviews (render only once real reviews exist) ----------
+.review-card {
+  margin: 0;
+  background: $color-surface;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  border-top: 4px solid $color-sun;
+  padding: 1.5rem;
+
+  blockquote {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+  }
+
+  figcaption {
+    color: $color-muted;
+    font-weight: 600;
+  }
+}
+
+.reviews__leave {
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+}
+
+// ---------- Mobile quick-contact bar ----------
+.mobile-bar {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .has-mobile-bar {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  .mobile-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: $color-dark;
+    box-shadow: 0 -4px 16px rgba($color-dark, 0.25);
+  }
+
+  .mobile-bar__link {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    border: 2px solid $color-on-dark;
+    color: $color-on-dark;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.2;
+
+    &:focus-visible {
+      outline-color: $color-sun-light;
+    }
+  }
+
+  .mobile-bar__link--primary {
+    flex: 2;
+    background: $color-accent;
+    border-color: $color-accent;
+  }
+}
+
 // ---------- Focus on dark and accent backgrounds ----------
 // The global terracotta ring disappears on the terracotta CTA band and is
 // too faint on dark plum, so switch it per background.

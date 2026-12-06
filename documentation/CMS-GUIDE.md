@@ -23,6 +23,15 @@ You can update the site's text without touching any code.
   full description and bullet points (Services page), and an icon.
 - **About Page:** your intro, story, and the three "What you can count on" points.
 - **FAQ:** add, edit, reorder or remove questions.
+- **Service Pages:** the Estate Cleanouts and Storage Unit Cleanouts pages: headline,
+  intro, sections, bullet points and questions. Spanish versions are under **Service
+  Pages (Español)**. Don't change a page's **Page Key** or **Web Address** once it's live.
+  Changing the address breaks links people have saved.
+- **Business Info → Communities Served:** the towns listed on the Service Area page. Keep
+  it to places you really take jobs.
+- **Reviews:** paste real reviews exactly as the customer wrote them (from Google, a text,
+  etc.), with their OK, and pick the language they wrote in. The "What customers say"
+  section appears once there's at least one.
 - **Job Photos:** before/after or finished-job photos. The "Recent jobs" section on the
   home page appears once you add the first photo. Only use photos of your own jobs, and
   ask the customer first. Fill in the photo description, which is read aloud to visitors

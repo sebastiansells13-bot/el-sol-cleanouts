@@ -1,0 +1,76 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: servicePageList
+  size: 1
+  alias: sp
+  addAllPagesToCollections: true
+permalink: "{{ urls[sp.lang].services }}{{ sp.slug }}/"
+eleventyComputed:
+  lang: "{{ sp.lang }}"
+  title: "{{ sp.title }}"
+  seoTitle: "{{ sp.seoTitle }}"
+  description: "{{ sp.description }}"
+  servicePageKey: "{{ sp.key }}"
+  translationUrl: "{% if sp.twinSlug %}{{ urls['en' if sp.lang == 'es' else 'es'].services }}{{ sp.twinSlug }}/{% else %}{{ urls['en' if sp.lang == 'es' else 'es'].services }}{% endif %}"
+---
+{#- One landing page per entry in service_pages.json / service_pages_es.json
+    (CMS: "Service Pages"). See src/_data/servicePageList.js. -#}
+{%- set lang = sp.lang -%}
+{%- set s = strings[lang] -%}
+{%- set u = urls[lang] -%}
+{%- set svc = services_es if lang == "es" else services -%}
+<header class="page-header">
+  <div class="wrapper page-header__text">
+    <p class="eyebrow"><a href="{{ u.services }}">{{ s.allServices }}</a></p>
+    <h1>{{ sp.heading }}</h1>
+    <p class="page-header__lede">{{ sp.intro }}</p>
+    <p class="page-header__actions"><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
+  </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
+</header>
+
+<div class="wrapper section split service-page">
+  <div class="prose">
+    {% for section in sp.sections %}
+    <h2>{{ section.heading }}</h2>
+    <p>{{ section.text }}</p>
+    {% endfor %}
+  </div>
+  {% if sp.includes.length %}
+  <aside class="area-card" aria-labelledby="includes-heading">
+    <h2 id="includes-heading">{{ sp.title }}</h2>
+    <ul class="checklist checklist--single">
+      {% for item in sp.includes %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+</div>
+
+{% if sp.faq.length %}
+<section class="section section--tint" aria-labelledby="page-faq-heading">
+  <div class="wrapper faq">
+    <h2 id="page-faq-heading" class="section__heading">{{ s.pageFaqHeading }}</h2>
+    {% for item in sp.faq %}
+    <details class="faq__item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.question }}</summary>
+      <p>{{ item.answer }}</p>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="section" aria-labelledby="other-services-heading">
+  <div class="wrapper">
+    <h2 id="other-services-heading" class="section__heading">{{ s.otherServicesHeading }}</h2>
+    <ul class="link-list">
+      {% for service in svc.list %}{% if service.detailKey != sp.key %}
+      <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>
+      {% endif %}{% endfor %}
+      <li><a href="{{ u.area }}">{{ s.areaLink }}</a></li>
+    </ul>
+  </div>
+</section>
+
+{% include "components/cta-band.njk" %}
