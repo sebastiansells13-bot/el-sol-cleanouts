@@ -1,12 +1,32 @@
 {
   "list": [
     {
-      "title": "Service One",
-      "description": "Describe the first service and who it's for."
+      "title": "House Cleanouts",
+      "icon": "house",
+      "summary": "Whole homes, single rooms, garages, attics and sheds.",
+      "description": "Moving, downsizing, settling an estate, or getting a rental ready for the next tenant? We clear out what you don't want to keep, from a single packed garage to an entire house, so you can focus on what comes next.",
+      "includes": ["Whole-house and single-room cleanouts", "Garages, attics, sheds and yards", "Estate and move-out cleanouts", "Furniture and appliance removal"]
     },
     {
-      "title": "Service Two",
-      "description": "Describe the second service and who it's for."
+      "title": "Business Cleanouts",
+      "icon": "business",
+      "summary": "Offices, retail spaces and restaurants, on your schedule.",
+      "description": "Closing, relocating or remodeling? We remove furniture, fixtures, equipment and leftover inventory from offices and storefronts, working around your hours so the space is ready for the next step.",
+      "includes": ["Office furniture and cubicles", "Retail fixtures and shelving", "Leftover inventory and records boxes", "Move-out and lease-end cleanouts"]
+    },
+    {
+      "title": "Industrial Cleanouts",
+      "icon": "industrial",
+      "summary": "Warehouses, shops, yards and job sites.",
+      "description": "Larger spaces need a crew that can handle volume. We clear warehouses, workshops, yards and job sites of pallets, racking, scrap and general debris, and leave the space swept and ready.",
+      "includes": ["Warehouses and workshops", "Pallets, racking and shelving", "Scrap and general debris", "Yard and lot cleanups"]
+    },
+    {
+      "title": "Storage Unit Cleanouts",
+      "icon": "storage",
+      "summary": "Empty a unit fast and stop paying rent on it.",
+      "description": "Whether it's a unit you've had for years or one you've inherited, we haul everything out, set aside anything you want to keep, and leave the unit empty so you can close it out.",
+      "includes": ["Full or partial unit cleanouts", "Set aside items you want to keep", "Abandoned and inherited units", "Units of any size"]
     }
   ]
 }

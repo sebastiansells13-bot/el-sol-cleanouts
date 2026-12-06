@@ -3,14 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if title %}{{ title }} · {% endif %}{{ business.name or metadata.title }}</title>
-  <meta name="description" content="{{ description or business.tagline or metadata.description }}">
+  {%- set pageTitle %}{% if title and title != "Home" %}{{ title }} · {{ business.name }}{% else %}{{ business.name }} · Cleanouts in {{ business.city }}{% endif %}{% endset %}
+  {%- set pageDescription = description or metadata.description %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <meta name="theme-color" content="#2E2236">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:site_name" content="{{ business.name }}">
+  <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{ assetPaths.stylesheet }}">
-  {% if collections %}<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ business.name }}">{% endif %}
+  <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ business.name }}">
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": {{ business.name | dump | safe }},
+    "description": {{ metadata.description | dump | safe }},
+    "url": {{ metadata.url | dump | safe }},
+    {% if business.phone %}"telephone": {{ business.phone | dump | safe }},{% endif %}
+    {% if business.email %}"email": {{ business.email | dump | safe }},{% endif %}
+    "areaServed": {{ business.serviceArea | dump | safe }},
+    "address": { "@type": "PostalAddress", "addressLocality": "Las Cruces", "addressRegion": "NM", "addressCountry": "US" }
+  }
+  </script>
+  {%- endif %}
 </head>
 <body>
   {% include "components/header.njk" %}
-  <main>
+  <main id="main">
     {{ content | safe }}
   </main>
   {% include "components/footer.njk" %}

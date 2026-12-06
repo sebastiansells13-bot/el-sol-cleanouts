@@ -1,0 +1,10 @@
+{
+  "heading": "About El Sol",
+  "intro": "El Sol is a cleanout company based in Las Cruces, New Mexico, named for the sun that rises over the Organ Mountains every morning.",
+  "body": "<p>Every cleanout is a new start: a house ready to sell, a storefront ready for its next tenant, a storage unit you can finally stop paying for. Our job is to get you there with as little stress as possible.</p><p>We show up when we say we will, give you a straight price up front, and leave the space clean. Whether it's a single garage or a full warehouse, we treat every job, and everything in it, with care.</p>",
+  "values": [
+    { "title": "Local", "text": "Based in Las Cruces and working in the community we live in." },
+    { "title": "Up front", "text": "A clear estimate before any work starts, with no surprises." },
+    { "title": "Careful", "text": "We set aside what you want to keep and treat your space with respect." }
+  ]
+}

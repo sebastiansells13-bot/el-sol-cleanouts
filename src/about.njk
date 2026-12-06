@@ -1,23 +1,50 @@
 ---
 layout: layouts/page.njk
 title: About
+description: El Sol is a cleanout company based in Las Cruces, New Mexico.
 permalink: /about/
 ---
-<div class="wrapper">
-  <h1>About {{ business.name }}</h1>
-  <p>{{ business.tagline }}</p>
-
-  {% if team.list.length %}
-  <h2>Team</h2>
-  <div class="services-grid">
-    {% for member in team.list %}
-    <div class="service-card">
-      {% if member.photo %}<img src="{{ member.photo }}" alt="{{ member.name }}" {% imageSize member.photo %} loading="lazy" decoding="async">{% endif %}
-      <h3>{{ member.name }}</h3>
-      <p><em>{{ member.role }}</em></p>
-      <p>{{ member.bio | safe }}</p>
-    </div>
-    {% endfor %}
+<header class="page-header">
+  <div class="wrapper">
+    <h1>{{ about.heading }}</h1>
+    <p class="page-header__lede">{{ about.intro }}</p>
   </div>
-  {% endif %}
+</header>
+
+<div class="wrapper prose section">
+  {{ about.body | safe }}
 </div>
+
+<section class="section section--tint" aria-labelledby="values-heading">
+  <div class="wrapper">
+    <h2 id="values-heading" class="section__heading">What you can count on</h2>
+    <div class="card-grid card-grid--3">
+      {% for value in about.values %}
+      <div class="value-card">
+        <h3>{{ value.title }}</h3>
+        <p>{{ value.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if team.list.length %}
+<section class="section" aria-labelledby="team-heading">
+  <div class="wrapper">
+    <h2 id="team-heading" class="section__heading">The crew</h2>
+    <div class="card-grid">
+      {% for member in team.list %}
+      <div class="value-card">
+        {% if member.photo %}<img src="{{ member.photo }}" alt="{{ member.name }}" {% imageSize member.photo %} loading="lazy" decoding="async">{% endif %}
+        <h3>{{ member.name }}</h3>
+        <p class="muted">{{ member.role }}</p>
+        {{ member.bio | safe }}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "components/cta-band.njk" %}

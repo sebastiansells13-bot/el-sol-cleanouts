@@ -1,9 +1,37 @@
 <footer class="site-footer">
-  <div class="wrapper">
-    <span>&copy; {% year %} {{ business.name or metadata.title }}</span>
-    <span>
-      {% if business.email %}<a href="mailto:{{ business.email }}">{{ business.email }}</a>{% endif %}
-      {% if business.phone %} · {{ business.phone }}{% endif %}
-    </span>
+  {% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}
+  <div class="site-footer__inner">
+    <div class="wrapper site-footer__grid">
+      <div>
+        <p class="site-footer__brand">{% include "components/logo-mark.njk" %} {{ business.name }}</p>
+        <p>{{ business.tagline }}</p>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Contact</h2>
+        <ul class="site-footer__list">
+          {% if business.phone %}<li><a href="tel:{{ business.phone | replace(' ', '') }}">{{ business.phone }}</a></li>{% endif %}
+          {% if business.email %}<li><a href="mailto:{{ business.email }}">{{ business.email }}</a></li>{% endif %}
+          <li>{{ business.serviceArea }}</li>
+          <li><a href="/contact/">Request an estimate</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="site-footer__heading">Services</h2>
+        <ul class="site-footer__list">
+          {% for service in services.list %}<li><a href="/services/#{{ service.title | slugify }}">{{ service.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <div class="wrapper site-footer__legal">
+      <span>&copy; {% year %} {{ business.name }} · {{ business.city }}</span>
+      {% set socials = business.social %}
+      {% if socials.instagram or socials.facebook or socials.linkedin %}
+      <span>
+        {% if socials.facebook %}<a href="{{ socials.facebook }}">Facebook</a>{% endif %}
+        {% if socials.instagram %}<a href="{{ socials.instagram }}">Instagram</a>{% endif %}
+        {% if socials.linkedin %}<a href="{{ socials.linkedin }}">LinkedIn</a>{% endif %}
+      </span>
+      {% endif %}
+    </div>
   </div>
 </footer>

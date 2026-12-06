@@ -1,10 +1,15 @@
 ---
 layout: layouts/page.njk
-title: Blog
+title: News
+description: News and updates from El Sol Cleanouts in Las Cruces, NM.
 permalink: /blog/
 ---
-<div class="wrapper">
-  <h1>Blog</h1>
+<header class="page-header">
+  <div class="wrapper">
+    <h1>News</h1>
+  </div>
+</header>
+<div class="wrapper section">
   <ul class="post-list">
     {% for post in collections.posts | reverse %}
     <li>

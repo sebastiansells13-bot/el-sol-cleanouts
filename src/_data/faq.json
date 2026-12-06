@@ -1,0 +1,9 @@
+{
+  "list": [
+    { "question": "How much does a cleanout cost?", "answer": "It depends on how much there is to remove, what kind of items they are, and how easy the space is to get to. Send us a description or photos and we'll give you an estimate before any work starts." },
+    { "question": "What areas do you serve?", "answer": "We're based in Las Cruces and serve the surrounding area. If you're not sure whether we come out to you, just ask." },
+    { "question": "Do I need to be there during the cleanout?", "answer": "Not always. Many jobs only need someone to let us in and point out anything that stays. We'll work out the details with you when we schedule." },
+    { "question": "What happens to the things you haul away?", "answer": "We sort items as we go. Anything you want to keep is set aside, and the rest is hauled away for disposal." },
+    { "question": "Is there anything you can't take?", "answer": "Hazardous materials such as paint, chemicals, fuel and asbestos need special handling. Let us know what you have and we'll tell you what we can take." }
+  ]
+}

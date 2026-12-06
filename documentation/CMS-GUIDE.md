@@ -1,40 +1,48 @@
-# Editing your website's content
+# Editing the El Sol website
 
-You can update your site's content without touching any code.
+You can update the site's text without touching any code.
 
 ## 1. Log in
 
-1. Go to `https://app.pagescms.org/edit/<your-github-org>/<your-repo-name>`
-   (your web developer will give you the exact link)
-2. Sign in with the GitHub account your developer set up for you
+1. Go to <https://app.pagescms.org/edit/sebastiansells13-bot/el-sol-cleanouts>
+2. Sign in with your GitHub account. Your web developer has to add you to the repository first.
 
 ## 2. What you can edit
 
-- **Blog Posts** — add, edit, or remove posts. Each post has a title, short
-  description, date, tags, an optional cover image, and the body text.
-- **Services** — the list of services shown on the Home and Services pages.
-- **Team Members** — names, roles, photos, and short bios shown on the About page.
+- **Business Info:** business name, phone, email, hours, service area, social links.
+  Phone, email and hours only appear on the site once you fill them in.
+- **Home Page:** the big headline, intro, the "How it works" steps, and the banner
+  at the bottom of each page.
+- **Services:** the four cleanout types. Each has a short summary (home page card), a
+  full description and bullet points (Services page), and an icon.
+- **About Page:** your intro, story, and the three "What you can count on" points.
+- **FAQ:** add, edit, reorder or remove questions.
+- **Crew:** optional. Add team members with a photo and short bio, and they appear on
+  the About page.
+- **News Posts:** announcements and finished jobs. Add a title, date, short description,
+  optional cover photo, and the text.
+
+The **Formspree Form ID** field turns on the estimate request form on the Contact page.
+Leave it for your developer to set up.
 
 ## 3. Making a change
 
-1. Click into the content type you want to edit (e.g. "Blog Posts")
-2. Click an existing item to edit it, or "Add" to create a new one
-3. Fill in the fields — required fields are marked
-4. Click **Save**
+1. Click the section you want to edit
+2. Change the fields (required ones are marked)
+3. Click **Save**
 
-Saving creates a new version of the site automatically. It typically takes 1–3
-minutes for changes to appear live — refresh the page after a few minutes if you
-don't see it right away.
+The site rebuilds automatically. Changes show up in 1–3 minutes. Refresh the page if you
+don't see them right away.
 
-## 4. Images
+## 4. Photos
 
-- Use the **Image** field's upload button rather than pasting a URL
-- Keep photos under ~500KB where possible — the site automatically compresses
-  images further at publish time, but smaller originals publish faster
-- Landscape (wider than tall) photos work best for cover/hero images
+- Use the upload button in an image field instead of pasting a link
+- Photos under about 500KB upload fastest. The site shrinks them further when it publishes.
+- Wide (landscape) photos work best for news post covers
+- Only post photos you took or have permission to use, and get the customer's OK
+  before posting photos of their property
 
 ## 5. Getting help
 
-If something looks wrong after publishing, or you're not sure how to add a new
-type of content, contact your developer rather than editing files directly on
-GitHub.
+If something looks wrong after saving, contact your developer rather than editing files
+directly on GitHub.

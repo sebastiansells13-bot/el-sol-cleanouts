@@ -5,16 +5,61 @@ eleventyNavigation:
   key: Home
   order: 1
 ---
-<div class="hero wrapper">
-  <h1>{{ business.name }}</h1>
-  <p>{{ business.tagline }}</p>
-</div>
-
-<section class="services-grid wrapper">
-  {% for service in services.list %}
-  <div class="service-card">
-    <h3>{{ service.title }}</h3>
-    <p>{{ service.description }}</p>
+<section class="hero">
+  <div class="wrapper hero__text">
+    <p class="eyebrow">{{ home.heroEyebrow }}</p>
+    <h1>{{ home.heroHeading }}</h1>
+    <p class="hero__lede">{{ home.heroText }}</p>
+    <p class="hero__actions">
+      <a class="button" href="/contact/">{{ home.ctaLabel }}</a>
+      {% if business.phone %}<a class="button button--ghost" href="tel:{{ business.phone | replace(' ', '') }}">Call {{ business.phone }}</a>{% else %}<a class="button button--ghost" href="/services/">See our services</a>{% endif %}
+    </p>
   </div>
-  {% endfor %}
+  {% set mountainsVariant = "hero" %}{% include "components/organ-mountains.njk" %}
 </section>
+
+<section class="section section--dark" aria-labelledby="services-heading">
+  <div class="wrapper">
+    <h2 id="services-heading" class="section__heading">What we clear out</h2>
+    <div class="card-grid card-grid--4">
+      {% for service in services.list %}
+      <a class="service-card" href="/services/#{{ service.title | slugify }}">
+        {% set iconName = service.icon %}{% include "components/icon.njk" %}
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.summary }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="steps-heading">
+  <div class="wrapper">
+    <h2 id="steps-heading" class="section__heading">{{ home.stepsHeading }}</h2>
+    <ol class="steps">
+      {% for step in home.steps %}
+      <li class="steps__item">
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="area-heading">
+  <div class="wrapper split">
+    <div>
+      <h2 id="area-heading" class="section__heading">Rooted in Las Cruces</h2>
+      <p>{{ about.intro }}</p>
+      <p><a href="/about/">More about El Sol</a></p>
+    </div>
+    <div class="area-card">
+      <h3>Service area</h3>
+      <p>{{ business.serviceArea }}.</p>
+      <p class="muted">Not sure if we cover your area? <a href="/contact/">Ask us.</a></p>
+    </div>
+  </div>
+</section>
+
+{% include "components/cta-band.njk" %}

@@ -1,0 +1,14 @@
+{
+  "heroEyebrow": "Las Cruces, New Mexico",
+  "heroHeading": "A fresh start, from the ground up.",
+  "heroText": "El Sol clears out houses, businesses, industrial spaces and storage units, so you can get back to what matters.",
+  "ctaLabel": "Request an estimate",
+  "stepsHeading": "How it works",
+  "steps": [
+    { "title": "Tell us about the job", "text": "Call, email or send the estimate form with what needs to go and where it is. Photos help." },
+    { "title": "Get a clear estimate", "text": "We'll give you a price up front, based on how much there is and how long it will take." },
+    { "title": "We clear it out", "text": "Our crew shows up on the day you pick, loads everything out, and leaves the space swept." }
+  ],
+  "closingHeading": "Ready for a clean slate?",
+  "closingText": "Tell us what needs to go. We'll get back to you with an estimate."
+}

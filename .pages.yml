@@ -15,66 +15,49 @@ media:
   rename: safe
 
 content:
-  - name: posts
-    label: Blog Posts
-    type: collection
-    path: src/posts
-    view:
-      fields: [title, date, tags]
-      sort: [date, title]
-      default:
-        sort: date
-        order: desc
+  - name: business
+    label: Business Info
+    type: file
+    path: src/_data/business.json
     fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-        description: The main headline for the post. Keep it concise and descriptive.
+      - { name: name, label: Business Name, type: string, required: true }
+      - { name: shortName, label: Short Name, type: string, description: "Used in short phrases, e.g. \"El Sol\"." }
+      - { name: tagline, label: Tagline, type: string, required: true, description: "One sentence shown in the footer." }
+      - { name: city, label: City, type: string }
+      - { name: serviceArea, label: Service Area, type: string, description: "Where you take jobs, e.g. \"Las Cruces and nearby communities\"." }
+      - { name: owner, label: Owner Name, type: string }
+      - { name: phone, label: Phone, type: string, description: "Shown in the footer, contact page and as a call button. Leave blank to hide." }
+      - { name: email, label: Email, type: string, description: "Leave blank to hide." }
+      - { name: address, label: Address, type: string, description: "Optional. Leave blank if you work from home." }
+      - { name: hours, label: Hours, type: string, description: "e.g. \"Mon–Sat, 7am–6pm\". Leave blank to hide." }
+      - { name: formspreeId, label: Formspree Form ID, type: string, description: "Turns on the estimate request form. Your developer sets this up." }
+      - name: social
+        label: Social Links
+        type: object
+        fields:
+          - { name: facebook, label: Facebook URL, type: string }
+          - { name: instagram, label: Instagram URL, type: string }
+          - { name: linkedin, label: LinkedIn URL, type: string }
 
-      - name: description
-        label: Description
-        type: string
-        required: true
-        description: A short summary for SEO and social sharing. Max 160 characters.
-        options:
-          maxlength: 160
-
-      - name: date
-        label: Date
-        type: date
-        required: true
-        description: Publication date.
-        options:
-          format: yyyy-MM-dd
-          time: false
-
-      - name: tags
-        label: Tags
-        type: select
-        default: news
-        description: Categorize the post.
-        options:
-          values: [news, announcement, event]
-          creatable: true
-
-      - name: layout
-        label: Layout
-        type: string
-        hidden: true
-        default: layouts/post.njk
-
-      - name: image
-        label: Cover Image
-        type: image
-        description: Main image for the post. Used as the hero image and for social sharing.
-        options:
-          path: blog
-
-      - name: body
-        label: Body
-        type: rich-text
-        description: Post content.
+  - name: home
+    label: Home Page
+    type: file
+    path: src/_data/home.json
+    fields:
+      - { name: heroEyebrow, label: Small Text Above Headline, type: string }
+      - { name: heroHeading, label: Headline, type: string, required: true }
+      - { name: heroText, label: Intro Text, type: text }
+      - { name: ctaLabel, label: Estimate Button Text, type: string, description: "Used on every \"request an estimate\" button." }
+      - { name: stepsHeading, label: Steps Heading, type: string }
+      - name: steps
+        label: How It Works Steps
+        type: object
+        list: { collapsible: { summary: "{fields.title}" } }
+        fields:
+          - { name: title, label: Step Title, type: string, required: true }
+          - { name: text, label: Step Text, type: text }
+      - { name: closingHeading, label: Bottom Banner Heading, type: string }
+      - { name: closingText, label: Bottom Banner Text, type: text }
 
   - name: services
     label: Services
@@ -88,53 +71,83 @@ content:
           collapsible:
             summary: "{fields.title}"
         fields:
-          - name: title
-            label: Service Name
-            type: string
-            required: true
-
-          - name: description
-            label: Description
-            type: rich-text
-            required: true
-            description: What this service is and who it's for (1–3 sentences).
-
+          - { name: title, label: Service Name, type: string, required: true }
           - name: icon
-            label: Icon Image
-            type: image
-            description: Optional small icon or photo representing this service.
+            label: Icon
+            type: select
             options:
-              path: services
+              values: [house, business, industrial, storage, sun]
+          - { name: summary, label: Short Summary, type: string, required: true, description: "One line shown on the home page card." }
+          - { name: description, label: Full Description, type: text, required: true, description: "2–3 sentences for the Services page." }
+          - { name: includes, label: What's Included, type: string, list: true, description: "Short bullet points." }
+
+  - name: about
+    label: About Page
+    type: file
+    path: src/_data/about.json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: intro, label: Intro, type: text, description: "Also shown on the home page." }
+      - { name: body, label: Story, type: rich-text }
+      - name: values
+        label: What You Can Count On
+        type: object
+        list: { collapsible: { summary: "{fields.title}" } }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text }
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/_data/faq.json
+    fields:
+      - name: list
+        label: Questions
+        type: object
+        list: { collapsible: { summary: "{fields.question}" } }
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }
 
   - name: team
-    label: Team Members
+    label: Crew
     type: file
     path: src/_data/team.json
     fields:
       - name: list
-        label: Team Members
+        label: Crew Members
         type: object
         list:
           collapsible:
             summary: "{fields.name}"
         fields:
-          - name: name
-            label: Full Name
-            type: string
-            required: true
+          - { name: name, label: Full Name, type: string, required: true }
+          - { name: role, label: Role / Title, type: string, required: true }
+          - { name: photo, label: Photo, type: image, options: { path: team } }
+          - { name: bio, label: Bio, type: rich-text, description: "A brief biography (2–4 sentences)." }
 
-          - name: role
-            label: Role / Title
-            type: string
-            required: true
-
-          - name: photo
-            label: Photo
-            type: image
-            options:
-              path: team
-
-          - name: bio
-            label: Bio
-            type: rich-text
-            description: A brief biography (2–4 sentences).
+  - name: posts
+    label: News Posts
+    type: collection
+    path: src/posts
+    view:
+      fields: [title, date, tags]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: string, required: true, description: "A short summary for search engines and social sharing. Max 160 characters.", options: { maxlength: 160 } }
+      - { name: date, label: Date, type: date, required: true, options: { format: yyyy-MM-dd, time: false } }
+      - name: tags
+        label: Tags
+        type: select
+        default: news
+        options:
+          values: [news, announcement, project]
+          creatable: true
+      - { name: layout, label: Layout, type: string, hidden: true, default: layouts/post.njk }
+      - { name: image, label: Cover Image, type: image, options: { path: blog } }
+      - { name: body, label: Body, type: rich-text }
