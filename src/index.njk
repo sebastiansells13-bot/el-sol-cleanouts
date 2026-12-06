@@ -15,17 +15,17 @@ permalink: "{{ urls[lang].home }}"
 {%- set svc = services_es if lang == "es" else services -%}
 {%- set ab = about_es if lang == "es" else about -%}
 {%- set area = business.serviceAreaEs if (lang == "es" and business.serviceAreaEs) else business.serviceArea -%}
-<section class="hero">
+<section class="hero" aria-labelledby="hero-heading">
   <div class="wrapper hero__text">
     <p class="eyebrow">{{ h.heroEyebrow }}</p>
-    <h1>{{ h.heroHeading }}</h1>
+    <h1 id="hero-heading">{{ h.heroHeading }}</h1>
     <p class="hero__lede">{{ h.heroText }}</p>
-    <p class="hero__actions">
+    <div class="hero__actions">
       <a class="button" href="{{ u.contact }}">{{ h.ctaLabel }}</a>
       {% if business.phone or business.whatsapp %}{% set linkClass = "button button--ghost" %}{% include "components/contact-links.njk" %}{% else %}<a class="button button--ghost" href="{{ u.services }}">{{ s.seeServices }}</a>{% endif %}
-    </p>
+    </div>
     {% if h.trust.length %}
-    <ul class="trust" aria-label="{{ s.trustLabel }}">
+    <ul class="trust" role="list" aria-label="{{ s.trustLabel }}">
       {% for item in h.trust %}<li>{{ item }}</li>{% endfor %}
     </ul>
     {% endif %}

@@ -1,5 +1,23 @@
 @use "variables" as *;
 
+// Bitter (headings, a warm slab like a work-truck sign) and Figtree (body).
+// Paths are relative to /assets/css/ so they work under any path prefix.
+@font-face {
+  font-family: "Bitter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("../fonts/bitter-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+@font-face {
+  font-family: "Figtree Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("../fonts/figtree-latin-wght-normal.woff2") format("woff2-variations");
+}
+
 * {
   box-sizing: border-box;
 }

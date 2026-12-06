@@ -96,6 +96,14 @@ module.exports = function (eleventyConfig) {
     [assetFiles.stylesheet]: assetPaths.stylesheet.slice(1),
   });
   eleventyConfig.addPassthroughCopy({ "src/_includes/favicons": "favicons" });
+  // Self-hosted variable fonts (OFL-1.1), latin subset (covers Spanish accents,
+  // ñ, ¿ ¡), copied straight out of node_modules. See global.scss @font-face.
+  eleventyConfig.addPassthroughCopy({
+    "node_modules/@fontsource-variable/bitter/files/bitter-latin-wght-normal.woff2":
+      "assets/fonts/bitter-latin-wght-normal.woff2",
+    "node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2":
+      "assets/fonts/figtree-latin-wght-normal.woff2",
+  });
   eleventyConfig.addPassthroughCopy("CNAME");
   eleventyConfig.addPassthroughCopy(".nojekyll");
 
