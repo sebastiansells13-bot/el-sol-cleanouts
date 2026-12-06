@@ -39,11 +39,13 @@ permalink: "{{ urls[lang].home }}"
     <div class="card-grid card-grid--4">
       {% for service in svc.list %}
       {%- set sid = service.title | slugify or ("service-" + loop.index) %}
-      <a class="service-card" href="{{ u.services }}#{{ sid }}" aria-labelledby="card-{{ sid }}">
+      {#- The link sits in the heading (accessible name = visible title) and
+          stretches over the whole card through .service-card__link::after. -#}
+      <article class="service-card">
         <span class="service-card__icon">{% set iconName = service.icon %}{% include "components/icon.njk" %}</span>
-        <h3 id="card-{{ sid }}">{{ service.title }}</h3>
+        <h3><a class="service-card__link" href="{{ u.services }}#{{ sid }}">{{ service.title }}</a></h3>
         <p>{{ service.summary }}</p>
-      </a>
+      </article>
       {% endfor %}
     </div>
   </div>
