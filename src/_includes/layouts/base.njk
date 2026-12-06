@@ -29,7 +29,7 @@
 <html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {%- set svcData = services_es if lang == "es" else services -%}
   {%- set pageTitle %}{% if isHome %}{{ s.homeTitle }} | {{ business.name }}{% elif seoTitle %}{{ seoTitle }} | {{ business.name }}{% elif title %}{{ title }} | {{ business.name }}{% else %}{{ business.name }}{% endif %}{% endset %}
   {%- set pageDescription = description or s.siteDescription %}
@@ -53,7 +53,7 @@
   <meta property="og:locale" content="{{ 'es_US' if lang == 'es' else 'en_US' }}">
   <meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'es' else 'es_US' }}">
   <meta name="twitter:card" content="summary_large_image">
-  {%- if hasTwin and not noTranslation %}
+  {%- if hasTwin and not noTranslation and not noHreflang %}
   <link rel="alternate" hreflang="en" href="{{ enUrl | htmlBaseUrl(metadata.origin) }}">
   <link rel="alternate" hreflang="es" href="{{ esUrl | htmlBaseUrl(metadata.origin) }}">
   <link rel="alternate" hreflang="x-default" href="{{ enUrl | htmlBaseUrl(metadata.origin) }}">
@@ -106,6 +106,44 @@
       {%- for item in (fq.list if pageKey == "faq" else fq) %}
       { "@type": "Question", "name": {{ item.question | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | dump | safe }} } }{% if not loop.last %},{% endif %}
       {%- endfor %}
+    ]
+  }
+  </script>
+  {%- endif %}
+  {%- if sp and sp.slug %}
+  {#- Service landing pages: the Service, its provider (the same @id the home
+      page's LocalBusiness uses) and a breadcrumb trail. -#}
+  {%- set bizId = "/" | htmlBaseUrl(metadata.origin) + "#business" %}
+  {%- set langHome = urls[lang].home | htmlBaseUrl(metadata.origin) %}
+  {%- set langServices = urls[lang].services | htmlBaseUrl(metadata.origin) %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+        "@id": {{ bizId | dump | safe }},
+        "name": {{ business.name | dump | safe }},
+        "url": {{ langHome | dump | safe }}
+      },
+      {
+        "@type": "Service",
+        "name": {{ sp.title | dump | safe }},
+        "serviceType": {{ sp.title | dump | safe }},
+        "description": {{ sp.description | dump | safe }},
+        "url": {{ canonicalUrl | dump | safe }},
+        "inLanguage": {{ lang | dump | safe }},
+        "provider": { "@id": {{ bizId | dump | safe }} },
+        "areaServed": { "@type": "City", "name": "Las Cruces", "containedInPlace": { "@type": "State", "name": "New Mexico" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": {{ s.breadcrumbHome | dump | safe }}, "item": {{ langHome | dump | safe }} },
+          { "@type": "ListItem", "position": 2, "name": {{ s.servicesTitle | dump | safe }}, "item": {{ langServices | dump | safe }} },
+          { "@type": "ListItem", "position": 3, "name": {{ sp.title | dump | safe }}, "item": {{ canonicalUrl | dump | safe }} }
+        ]
+      }
     ]
   }
   </script>

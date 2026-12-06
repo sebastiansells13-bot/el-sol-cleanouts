@@ -8,9 +8,9 @@ pagination:
 pageKey: area
 permalink: "{{ urls[lang].area }}"
 eleventyComputed:
-  title: "{{ strings[lang].areaTitle }}"
-  seoTitle: "{{ strings[lang].areaSeoTitle }}"
-  description: "{{ strings[lang].areaDescription }}"
+  title: "{{ strings[lang].areaTitle | safe }}"
+  seoTitle: "{{ strings[lang].areaSeoTitle | safe }}"
+  description: "{{ strings[lang].areaDescription | safe }}"
 ---
 {#- Towns come from business.serviceTowns (CMS: Business Info → Communities
     Served). Describe places only, per AGENTS.md: no demographics, stats or
@@ -36,16 +36,27 @@ eleventyComputed:
     </ul>
     {% endif %}
     <p>{{ area }}. {{ s.areaBilingual }}</p>
-    <p class="muted">{{ s.areaNotListed }} <a href="{{ u.contact }}">{{ s.askUs }}</a></p>
+    <p class="muted">{{ s.areaNotListed }}</p>
+    <h2>{{ s.areaHowHeading }}</h2>
+    <p>{{ s.areaHowText }}</p>
+    <p><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
   </div>
   <aside class="area-card" aria-labelledby="area-services-heading">
     <h2 id="area-services-heading">{{ s.areaServicesHeading }}</h2>
     <ul class="link-list link-list--stacked">
+      {#- Each service once: its own page when it has one, else its anchor on
+          the services page; landing pages with no matching service follow. -#}
+      {% set shown = [] %}
       {% for service in svc.list %}
+      {% set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
+      {% if detail and detail.title == service.title %}{% set shown = (shown.push(detail.slug), shown) %}
+      <li><a href="{{ u.services }}{{ detail.slug }}/">{{ service.title }}</a></li>
+      {% else %}
       <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>
+      {% endif %}
       {% endfor %}
-      {% for sp in servicePageList %}{% if sp.lang == lang %}
-      <li><a href="{{ u.services }}{{ sp.slug }}/">{{ sp.title }}</a></li>
+      {% for page in servicePageList %}{% if page.lang == lang and not (page.slug in shown) %}
+      <li><a href="{{ u.services }}{{ page.slug }}/">{{ page.title }}</a></li>
       {% endif %}{% endfor %}
     </ul>
   </aside>

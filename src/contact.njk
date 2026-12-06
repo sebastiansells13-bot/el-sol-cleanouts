@@ -8,8 +8,8 @@ pagination:
 pageKey: contact
 permalink: "{{ urls[lang].contact }}"
 eleventyComputed:
-  title: "{{ strings[lang].contactTitle }}"
-  description: "{{ strings[lang].contactDescription }}"
+  title: "{{ strings[lang].contactTitle | safe }}"
+  description: "{{ strings[lang].contactDescription | safe }}"
 ---
 {%- set s = strings[lang] -%}
 {%- set u = urls[lang] -%}
@@ -70,7 +70,7 @@ eleventyComputed:
   <aside class="area-card" aria-labelledby="details-heading">
     <h2 id="details-heading">{{ s.detailsHeading }}</h2>
     <dl class="contact-details">
-      {% if business.phone %}<dt>{{ s.phone }}</dt><dd><a href="tel:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.phone }}</a>{% if business.textMessages %} · <a href="sms:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ s.text }}</a>{% endif %}</dd>{% endif %}
+      {% if business.phone %}<dt>{{ s.phone }}</dt><dd><a href="tel:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.phone }}</a>{% if business.textMessages %} · <a href="sms:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ s.text }}</a><br><small class="muted">{{ s.ratesApply }}</small>{% endif %}</dd>{% endif %}
       {% if business.whatsapp %}<dt>{{ s.whatsapp }}</dt><dd><a href="https://wa.me/{{ business.whatsapp | replace(' ', '') | replace('+', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.whatsapp }}</a></dd>{% endif %}
       {% if business.email %}<dt>{{ s.email }}</dt><dd><a href="mailto:{{ business.email }}">{{ business.email }}</a></dd>{% endif %}
       {% if hours %}<dt>{{ s.hours }}</dt><dd>{{ hours }}</dd>{% endif %}

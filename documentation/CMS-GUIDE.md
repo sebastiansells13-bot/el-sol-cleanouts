@@ -26,12 +26,17 @@ You can update the site's text without touching any code.
 - **Service Pages:** the Estate Cleanouts and Storage Unit Cleanouts pages: headline,
   intro, sections, bullet points and questions. Spanish versions are under **Service
   Pages (Español)**. Don't change a page's **Page Key** or **Web Address** once it's live.
-  Changing the address breaks links people have saved.
+  Changing the address breaks links people have saved. Each page can also list **What to
+  Send for an Estimate**, a one-line **Estimate Box Text**, and a **Related Page Key**
+  (e.g. `storage` on the estate page) to link the two.
 - **Business Info → Communities Served:** the towns listed on the Service Area page. Keep
   it to places you really take jobs.
 - **Reviews:** paste real reviews exactly as the customer wrote them (from Google, a text,
-  etc.), with their OK, and pick the language they wrote in. The "What customers say"
-  section appears once there's at least one.
+  etc.), and pick the language they wrote in. A review appears only after you check
+  **Customer Agreed in Writing**. Rules: post genuine reviews, good or bad; never offer
+  anything in exchange for one; no reviews from staff or family; don't change the
+  wording; and get the customer's written OK to show it with their name. The "What
+  customers say" section appears once at least one review is checked.
 - **Job Photos:** before/after or finished-job photos. The "Recent jobs" section on the
   home page appears once you add the first photo. Only use photos of your own jobs, and
   ask the customer first. Fill in the photo description, which is read aloud to visitors

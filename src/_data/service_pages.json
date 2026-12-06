@@ -6,21 +6,21 @@
       "icon": "house",
       "title": "Estate Cleanouts",
       "seoTitle": "Estate Cleanouts in Las Cruces, NM",
-      "description": "Estate cleanouts in Las Cruces, NM. We clear a loved one's home, set aside what the family wants to keep, and haul away the rest. Get an estimate.",
+      "description": "Estate cleanouts and junk removal in Las Cruces, NM. We clear a loved one's home, set aside what the family keeps, and haul away the rest.",
       "heading": "Estate cleanouts in Las Cruces",
       "intro": "Clearing out a loved one's home is hard enough. We handle the heavy lifting so your family can focus on each other.",
       "sections": [
         {
-          "heading": "How an estate cleanout works",
+          "heading": "How an estate cleanout works in Las Cruces",
           "text": "Walk through the home with us, in person or over the phone, and point out anything the family wants to keep. We set those things aside, load out the rest, and leave the house swept and ready to sell, rent or hand back."
         },
         {
           "heading": "Papers and keepsakes",
-          "text": "Important papers and family photos often turn up in drawers and boxes. Tell us what to watch for, and we'll set it aside for you instead of hauling it away."
+          "text": "Important papers and family photos often turn up in drawers and boxes. Tell us what to watch for and we'll do our best to set it aside. Please also check drawers and boxes yourself before we start, and tell us about anything irreplaceable."
         },
         {
           "heading": "Who can approve the cleanout",
-          "text": "We need to know the items are yours to remove. Before we start, we'll ask who is handling the estate, usually the personal representative or the heirs."
+          "text": "Before we start, we'll ask who is handling the estate, usually the personal representative or the heirs, and confirm that they have approved the cleanout."
         }
       ],
       "includes": [
@@ -32,13 +32,21 @@
       "faq": [
         {
           "question": "Can you work with our realtor, property manager or attorney?",
-          "answer": "Yes. If someone else is handling the home, we can coordinate access and timing with them, as long as a person with authority over the estate approves the work."
+          "answer": "Yes. If someone else is handling the home, we can coordinate access and timing with them, as long as a person with authority over the estate approves the work. We are not a law firm and can't give legal advice about the estate."
         },
         {
           "question": "How soon can you start?",
           "answer": "It depends on the size of the home and our schedule. If you have a deadline, such as a closing date, tell us when you ask for an estimate."
         }
-      ]
+      ],
+      "ctaText": "Tell us about the home and any deadline, and we'll give you an estimate.",
+      "sendUs": [
+        "The address and roughly how big the home is",
+        "A few photos of the rooms, garage and yard",
+        "Anything the family wants to keep",
+        "Any deadline, such as a closing date"
+      ],
+      "related": "storage"
     },
     {
       "key": "storage",
@@ -46,17 +54,21 @@
       "icon": "storage",
       "title": "Storage Unit Cleanouts",
       "seoTitle": "Storage Unit Cleanouts in Las Cruces, NM",
-      "description": "Storage unit cleanouts in Las Cruces, NM. We empty the unit, set aside what you want to keep, and leave it broom-clean so you can stop paying rent. Get an estimate.",
+      "description": "Storage unit cleanouts and junk removal in Las Cruces, NM. We empty the unit, set aside what you keep, and leave it broom-clean.",
       "heading": "Storage unit cleanouts in Las Cruces",
       "intro": "Paying every month for a unit full of things you don't need? We empty it so you can close it out.",
       "sections": [
         {
-          "heading": "How it works",
-          "text": "Tell us the facility and the unit size, and send a few photos if you can. On the scheduled day we set aside anything you want to keep, haul out the rest, and leave the unit broom-clean."
+          "heading": "How a storage unit cleanout works",
+          "text": "Tell us which facility and how big the unit is, and send a few photos if you can. On the scheduled day we set aside anything you want to keep, haul out the rest, and leave the unit broom-clean."
         },
         {
           "heading": "Inherited units",
           "text": "If the unit belonged to a family member, we'll ask for the rental agreement or estate paperwork first, so everyone knows the unit is being cleared by the right people."
+        },
+        {
+          "heading": "Facility access",
+          "text": "Facilities set their own access rules. You are responsible for getting the facility's permission for us to enter. We can't work in a unit unless the facility allows it."
         },
         {
           "heading": "What we take",
@@ -65,7 +77,7 @@
       ],
       "includes": [
         "Full or partial unit cleanouts",
-        "Set aside items you want to keep",
+        "Setting aside what you want to keep",
         "Inherited units, with estate paperwork",
         "Units of any size"
       ],
@@ -76,9 +88,17 @@
         },
         {
           "question": "Can you clear a unit that isn't in my name?",
-          "answer": "Only if you have the paperwork to show you can, such as estate documents. Otherwise the renter needs to authorize it."
+          "answer": "Only if the paperwork shows you have the right to, such as estate documents, and the facility agrees. Otherwise the renter needs to authorize it."
         }
-      ]
+      ],
+      "ctaText": "Tell us the facility and unit size, and we'll give you an estimate.",
+      "sendUs": [
+        "The facility name and unit size",
+        "A few photos of the inside of the unit",
+        "Anything you want to keep",
+        "Whether the unit is in your name"
+      ],
+      "related": "estate"
     }
   ]
 }

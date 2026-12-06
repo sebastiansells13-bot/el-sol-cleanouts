@@ -8,8 +8,8 @@ pagination:
 pageKey: faq
 permalink: "{{ urls[lang].faq }}"
 eleventyComputed:
-  title: "{{ strings[lang].faqTitle }}"
-  description: "{{ strings[lang].faqDescription }}"
+  title: "{{ strings[lang].faqTitle | safe }}"
+  description: "{{ strings[lang].faqDescription | safe }}"
 ---
 {%- set s = strings[lang] -%}
 {%- set u = urls[lang] -%}

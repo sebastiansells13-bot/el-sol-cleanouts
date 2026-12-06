@@ -7,11 +7,12 @@ pagination:
   addAllPagesToCollections: true
 permalink: "{{ urls[sp.lang].services }}{{ sp.slug }}/"
 eleventyComputed:
-  lang: "{{ sp.lang }}"
-  title: "{{ sp.title }}"
-  seoTitle: "{{ sp.seoTitle }}"
-  description: "{{ sp.description }}"
-  servicePageKey: "{{ sp.key }}"
+  lang: "{{ sp.lang | safe }}"
+  title: "{{ sp.title | safe }}"
+  seoTitle: "{{ sp.seoTitle | safe }}"
+  description: "{{ sp.description | safe }}"
+  servicePageKey: "{{ sp.key | safe }}"
+  noHreflang: "{{ '' if sp.twinSlug else 'yes' }}"
   translationUrl: "{% if sp.twinSlug %}{{ urls['en' if sp.lang == 'es' else 'es'].services }}{{ sp.twinSlug }}/{% else %}{{ urls['en' if sp.lang == 'es' else 'es'].services }}{% endif %}"
 ---
 {#- One landing page per entry in service_pages.json / service_pages_es.json
@@ -36,20 +37,30 @@ eleventyComputed:
     <h2>{{ section.heading }}</h2>
     <p>{{ section.text }}</p>
     {% endfor %}
+    {% set related = servicePageList | servicePageFor(lang, sp.related) %}
+    {% if related %}<p class="service-detail__more">{{ s.relatedPrefix }} <a href="{{ u.services }}{{ related.slug }}/">{{ related.title }}</a></p>{% endif %}
   </div>
   {% if sp.includes.length %}
   <aside class="area-card" aria-labelledby="includes-heading">
-    <h2 id="includes-heading">{{ sp.title }}</h2>
+    <h2 id="includes-heading">{{ s.whatsIncluded }}</h2>
     <ul class="checklist checklist--single">
       {% for item in sp.includes %}<li>{{ item }}</li>{% endfor %}
     </ul>
+    {% if sp.sendUs.length %}
+    <h2 class="area-card__subheading">{{ s.sendUsHeading }}</h2>
+    <ul class="checklist checklist--single">
+      {% for item in sp.sendUs %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <p><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
+    {% if sp.ctaText %}<p class="muted">{{ sp.ctaText }}</p>{% endif %}
   </aside>
   {% endif %}
 </div>
 
 {% if sp.faq.length %}
 <section class="section section--tint" aria-labelledby="page-faq-heading">
-  <div class="wrapper faq">
+  <div class="wrapper"><div class="faq">
     <h2 id="page-faq-heading" class="section__heading">{{ s.pageFaqHeading }}</h2>
     {% for item in sp.faq %}
     <details class="faq__item"{% if loop.first %} open{% endif %}>
@@ -57,7 +68,7 @@ eleventyComputed:
       <p>{{ item.answer }}</p>
     </details>
     {% endfor %}
-  </div>
+  </div></div>
 </section>
 {% endif %}
 
@@ -65,7 +76,11 @@ eleventyComputed:
   <div class="wrapper">
     <h2 id="other-services-heading" class="section__heading">{{ s.otherServicesHeading }}</h2>
     <ul class="link-list">
-      {% for service in svc.list %}{% if service.detailKey != sp.key %}
+      {#- Sibling landing pages first, then services without a page of their own. -#}
+      {% for other in servicePageList %}{% if other.lang == lang and other.slug != sp.slug %}
+      <li><a href="{{ u.services }}{{ other.slug }}/">{{ other.title }}</a></li>
+      {% endif %}{% endfor %}
+      {% for service in svc.list %}{% if not (servicePageList | servicePageFor(lang, service.detailKey)) %}
       <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>
       {% endif %}{% endfor %}
       <li><a href="{{ u.area }}">{{ s.areaLink }}</a></li>

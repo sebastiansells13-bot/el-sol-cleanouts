@@ -8,8 +8,8 @@ pagination:
 pageKey: privacy
 permalink: "{{ urls[lang].privacy }}"
 eleventyComputed:
-  title: "{{ strings[lang].privacyTitle }}"
-  description: "{{ strings[lang].privacyDescription }}"
+  title: "{{ strings[lang].privacyTitle | safe }}"
+  description: "{{ strings[lang].privacyDescription | safe }}"
 ---
 {#- Template content (not in the CMS): the wording was reviewed for what the
     site actually does. If the site adds analytics, cookies, maps or any other
@@ -26,11 +26,13 @@ eleventyComputed:
 {% if lang == "es" %}
   <p>Cuando nos envía una solicitud de cotización, recibimos su nombre, teléfono, correo electrónico, ubicación y su mensaje. Usamos esa información solamente para responderle y darle una cotización.</p>
   <p>El formulario lo procesa Formspree, un servicio de Estados Unidos que guarda las solicitudes por nosotros. No vendemos ni compartimos su información con nadie más.</p>
+  <p>Si nos llama o nos manda un mensaje de texto o de WhatsApp, usamos su número solo para responderle sobre su trabajo. Su compañía telefónica puede cobrarle por mensajes y datos.</p>
   <p>Este sitio no tiene anuncios, no usa herramientas de análisis y no usa cookies.</p>
   <p>Si quiere que borremos su información, <a href="{{ u.contact }}">comuníquese con nosotros</a>{% if business.email %} o escriba a <a href="mailto:{{ business.email }}">{{ business.email }}</a>{% endif %}.</p>
 {% else %}
   <p>When you send an estimate request, we receive your name, phone number, email, location and message. We use that information only to reply to you and give you an estimate.</p>
   <p>The form is processed by Formspree, a U.S. service that stores submissions for us. We don't sell or share your information with anyone else.</p>
+  <p>If you call, text or WhatsApp us, we use your number only to reply about your job. Your carrier may charge message and data rates.</p>
   <p>This site has no ads, no analytics and no cookies.</p>
   <p>To have your information deleted, <a href="{{ u.contact }}">contact us</a>{% if business.email %} or email <a href="mailto:{{ business.email }}">{{ business.email }}</a>{% endif %}.</p>
 {% endif %}

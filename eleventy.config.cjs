@@ -45,8 +45,11 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addLayoutAlias("page", "layouts/page.njk");
   eleventyConfig.addLayoutAlias("post", "layouts/post.njk");
 
+  // Accepts a Date (posts) or an ISO date string (CMS date fields in JSON).
   eleventyConfig.addFilter("readableDate", (dateObj, lang = "en") =>
-    DateTime.fromJSDate(dateObj, { zone: "utc" })
+    (dateObj instanceof Date
+      ? DateTime.fromJSDate(dateObj, { zone: "utc" })
+      : DateTime.fromISO(String(dateObj), { zone: "utc" }))
       .setLocale(lang)
       .toFormat(lang === "es" ? "d 'de' LLLL 'de' yyyy" : "LLLL d, yyyy")
   );

@@ -149,6 +149,9 @@ content:
               - { name: heading, label: Heading, type: string, required: true }
               - { name: text, label: Text, type: text, required: true }
           - { name: includes, label: What's Included, type: string, list: true }
+          - { name: sendUs, label: What to Send for an Estimate, type: string, list: true, description: "Short list of what the customer should send, e.g. photos, unit size." }
+          - { name: ctaText, label: Estimate Box Text, type: string, description: "One sentence under the estimate button on this page." }
+          - { name: related, label: Related Page Key, type: string, description: "Key of another service page to link to (estate or storage)." }
           - name: faq
             label: Questions
             type: object
@@ -177,6 +180,8 @@ content:
             options:
               values: [en, es]
           - { name: source, label: Where It Was Posted, type: string, description: "e.g. Google" }
+          - { name: date, label: Date of the Review, type: date, description: "When the customer wrote it." }
+          - { name: consent, label: Customer Agreed in Writing, type: boolean, default: false, description: "Only reviews with this checked are shown. Rules: post genuine reviews, good or bad; never offer anything in exchange; no reviews from staff or family; don't edit the wording; get the customer's written OK to show it with their name." }
 
   - name: gallery
     label: Job Photos
@@ -370,6 +375,9 @@ content:
               - { name: heading, label: Heading, type: string, required: true }
               - { name: text, label: Text, type: text, required: true }
           - { name: includes, label: What's Included, type: string, list: true }
+          - { name: sendUs, label: What to Send for an Estimate, type: string, list: true, description: "Short list of what the customer should send, e.g. photos, unit size." }
+          - { name: ctaText, label: Estimate Box Text, type: string, description: "One sentence under the estimate button on this page." }
+          - { name: related, label: Related Page Key, type: string, description: "Key of another service page to link to (estate or storage)." }
           - name: faq
             label: Questions
             type: object

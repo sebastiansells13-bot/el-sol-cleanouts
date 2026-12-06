@@ -8,9 +8,9 @@ pagination:
 pageKey: services
 permalink: "{{ urls[lang].services }}"
 eleventyComputed:
-  title: "{{ strings[lang].servicesTitle }}"
-  seoTitle: "{{ strings[lang].servicesSeoTitle }}"
-  description: "{{ strings[lang].servicesDescription }}"
+  title: "{{ strings[lang].servicesTitle | safe }}"
+  seoTitle: "{{ strings[lang].servicesSeoTitle | safe }}"
+  description: "{{ strings[lang].servicesDescription | safe }}"
 ---
 {%- set s = strings[lang] -%}
 {%- set u = urls[lang] -%}
