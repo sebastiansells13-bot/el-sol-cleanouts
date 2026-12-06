@@ -36,5 +36,9 @@
   },
   "engines": {
     "node": ">=24"
+  },
+  "dependencies": {
+    "@fontsource-variable/bitter": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1"
   }
 }

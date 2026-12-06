@@ -40,7 +40,7 @@
   align-items: center;
   gap: 0.6rem;
   font-family: $font-heading;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.3rem;
   text-decoration: none;
   color: $color-text;
@@ -151,55 +151,80 @@
 }
 
 // ---------- Hero ----------
+// Left-aligned text on the logo's edge; from 48rem the hero fills the first
+// screen and the range sits at the bottom of it (see DESIGN.md).
 .hero {
+  --hero-chrome: 4.5rem; // sticky header height from 64rem
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(180deg, #fdf3dc 0%, #fbe3b8 40%, #f6c48e 72%, #eaa07c 100%);
-  padding-top: clamp(2.5rem, 6vw, 5rem);
-  text-align: center;
+
+  @media (min-width: 48rem) {
+    min-height: clamp(34rem, calc(100svh - var(--hero-chrome)), 56rem);
+  }
 
   .hero__text {
     position: relative;
     z-index: 1;
-    max-width: 46rem;
+    width: 100%;
+    margin-block: auto;
+    padding-block: clamp(1.5rem, 4svh, 3.5rem) clamp(1rem, 2svh, 1.5rem);
   }
 
   h1 {
-    font-size: clamp(2.2rem, 6vw, 3.75rem);
-    margin: 0.25rem 0 1rem;
+    font-size: clamp(2rem, 1.25rem + 2.4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    max-width: 13.5em;
+    margin: 0.6rem 0 0.875rem;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   .hero__lede {
-    font-size: 1.2rem;
+    font-size: clamp(1.125rem, 1rem + 0.35vw, 1.25rem);
+    line-height: 1.5;
+    max-width: 34rem;
+    margin: 0 0 1.5rem;
     color: $color-text;
-    margin: 0 auto 1.75rem;
-    max-width: 36rem;
   }
 
   .hero__actions {
     display: flex;
-    align-items: center;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.75rem;
-    margin: 0;
+
+    @media (max-width: 30rem) {
+      .button {
+        flex: 1 1 100%;
+        text-align: center;
+      }
+    }
   }
 
   .mountains {
     display: block;
+    flex: none;
     width: 100%;
-    height: clamp(13rem, 30vw, 24rem);
-    margin-top: -1rem;
+    height: clamp(10rem, 24vw, 26rem);
+    margin-top: -0.75rem;
   }
 }
 
 .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  font-size: 0.875rem;
   font-weight: 700;
   color: $color-text;
   margin: 0;
+}
+
+.hero .eyebrow {
+  color: $color-accent-text;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -225,28 +250,29 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem 1.25rem;
-  margin: 1.5rem 0 0;
+  gap: 0.375rem 1.25rem;
+  margin: 1.25rem 0 0;
   padding: 0;
+  font-size: 1rem;
   font-weight: 600;
-  font-size: 0.95rem;
+  color: $color-text;
 
-  li::before {
-    content: "";
-    display: inline-block;
-    width: 0.55rem;
-    height: 0.55rem;
-    margin-right: 0.45rem;
-    border-radius: 50%;
-    background: $color-accent;
-    vertical-align: 0.1em;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
   }
-}
 
-@media (max-width: 30rem) {
-  .hero .button {
-    min-width: 15rem;
+  // Decorative check mark (the list's aria-label carries the meaning).
+  li::before {
+    $check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    content: "";
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    background: $color-accent;
+    -webkit-mask: $check center / contain no-repeat;
+    mask: $check center / contain no-repeat;
   }
 }
 
@@ -758,6 +784,7 @@
 
   .logo-mark path {
     fill: $color-on-dark;
+    stroke: $color-on-dark;
   }
 
   .site-footer__heading {
