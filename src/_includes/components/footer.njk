@@ -1,34 +1,49 @@
+{%- set u = urls[lang] -%}
+{%- set svc = services_es if lang == "es" else services -%}
+{%- set tagline = business.taglineEs if (lang == "es" and business.taglineEs) else business.tagline -%}
+{%- set area = business.serviceAreaEs if (lang == "es" and business.serviceAreaEs) else business.serviceArea -%}
 <footer class="site-footer">
   {% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}
   <div class="site-footer__inner">
     <div class="wrapper site-footer__grid">
       <div>
         <p class="site-footer__brand">{% include "components/logo-mark.njk" %} {{ business.name }}</p>
-        <p>{{ business.tagline }}</p>
+        <p>{{ tagline }}</p>
       </div>
       <div>
-        <h2 class="site-footer__heading">Contact</h2>
+        <h2 class="site-footer__heading">{{ s.footerContact }}</h2>
         <ul class="site-footer__list">
-          {% if business.phone %}<li><a href="tel:{{ business.phone | replace(' ', '') }}">{{ business.phone }}</a></li>{% endif %}
+          {% if business.phone %}<li><a href="tel:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.phone }}</a></li>{% endif %}
           {% if business.email %}<li><a href="mailto:{{ business.email }}">{{ business.email }}</a></li>{% endif %}
-          <li>{{ business.serviceArea }}</li>
-          <li><a href="/contact/">Request an estimate</a></li>
+          <li><a href="{{ u.area }}">{{ area }}</a></li>
+          <li><a href="{{ u.contact }}">{{ s.requestEstimate }}</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="site-footer__heading">Services</h2>
+        <h2 class="site-footer__heading">{{ s.footerServices }}</h2>
         <ul class="site-footer__list">
-          {% for service in services.list %}<li><a href="/services/#{{ service.title | slugify }}">{{ service.title }}</a></li>{% endfor %}
+          {%- for service in svc.list %}
+          {%- set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
+          {%- if detail and detail.title == service.title %}
+          <li><a href="{{ u.services }}{{ detail.slug }}/">{{ service.title }}</a></li>
+          {%- else %}
+          <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>
+          {%- if detail %}<li><a href="{{ u.services }}{{ detail.slug }}/">{{ detail.title }}</a></li>{% endif %}
+          {%- endif %}
+          {%- endfor %}
         </ul>
       </div>
     </div>
     <div class="wrapper site-footer__legal">
-      <span>&copy; {% year %} {{ business.name }} · {{ business.city }}</span>
+      <span>&copy; {% year %} {{ business.name }} · {{ business.city }} · <a href="{{ u.privacy }}">{{ s.privacyLink }}</a></span>
+      <span>{{ s.footerHelp }} <a href="{{ u.contact }}">{{ s.footerHelpLink }}</a></span>
       {% set socials = business.social %}
-      {% if socials.instagram or socials.facebook or socials.linkedin %}
-      <span>
+      {% if socials.google or socials.facebook or socials.instagram or socials.nextdoor or socials.linkedin %}
+      <span class="site-footer__social">
+        {% if socials.google %}<a href="{{ socials.google }}">Google</a>{% endif %}
         {% if socials.facebook %}<a href="{{ socials.facebook }}">Facebook</a>{% endif %}
         {% if socials.instagram %}<a href="{{ socials.instagram }}">Instagram</a>{% endif %}
+        {% if socials.nextdoor %}<a href="{{ socials.nextdoor }}">Nextdoor</a>{% endif %}
         {% if socials.linkedin %}<a href="{{ socials.linkedin }}">LinkedIn</a>{% endif %}
       </span>
       {% endif %}

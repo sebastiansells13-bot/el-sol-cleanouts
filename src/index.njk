@@ -1,33 +1,51 @@
 ---
 layout: layouts/page.njk
-title: Home
-eleventyNavigation:
-  key: Home
-  order: 1
+isHome: true
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: home
+permalink: "{{ urls[lang].home }}"
 ---
+{%- set s = strings[lang] -%}
+{%- set u = urls[lang] -%}
+{%- set h = home_es if lang == "es" else home -%}
+{%- set svc = services_es if lang == "es" else services -%}
+{%- set ab = about_es if lang == "es" else about -%}
+{%- set area = business.serviceAreaEs if (lang == "es" and business.serviceAreaEs) else business.serviceArea -%}
 <section class="hero">
   <div class="wrapper hero__text">
-    <p class="eyebrow">{{ home.heroEyebrow }}</p>
-    <h1>{{ home.heroHeading }}</h1>
-    <p class="hero__lede">{{ home.heroText }}</p>
+    <p class="eyebrow">{{ h.heroEyebrow }}</p>
+    <h1>{{ h.heroHeading }}</h1>
+    <p class="hero__lede">{{ h.heroText }}</p>
     <p class="hero__actions">
-      <a class="button" href="/contact/">{{ home.ctaLabel }}</a>
-      {% if business.phone %}<a class="button button--ghost" href="tel:{{ business.phone | replace(' ', '') }}">Call {{ business.phone }}</a>{% else %}<a class="button button--ghost" href="/services/">See our services</a>{% endif %}
+      <a class="button" href="{{ u.contact }}">{{ h.ctaLabel }}</a>
+      {% if business.phone or business.whatsapp %}{% set linkClass = "button button--ghost" %}{% include "components/contact-links.njk" %}{% else %}<a class="button button--ghost" href="{{ u.services }}">{{ s.seeServices }}</a>{% endif %}
     </p>
+    {% if h.trust.length %}
+    <ul class="trust" aria-label="{{ s.trustLabel }}">
+      {% for item in h.trust %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+    {% endif %}
   </div>
   {% set mountainsVariant = "hero" %}{% include "components/organ-mountains.njk" %}
 </section>
 
 <section class="section section--dark" aria-labelledby="services-heading">
   <div class="wrapper">
-    <h2 id="services-heading" class="section__heading">What we clear out</h2>
+    <h2 id="services-heading" class="section__heading">{{ s.servicesHeading }}</h2>
     <div class="card-grid card-grid--4">
-      {% for service in services.list %}
-      <a class="service-card" href="/services/#{{ service.title | slugify }}">
-        {% set iconName = service.icon %}{% include "components/icon.njk" %}
-        <h3>{{ service.title }}</h3>
+      {% for service in svc.list %}
+      {%- set sid = service.title | slugify or ("service-" + loop.index) %}
+      {#- The link sits in the heading (accessible name = visible title) and
+          stretches over the whole card through .service-card__link::after. -#}
+      <article class="service-card">
+        <span class="service-card__icon">{% set iconName = service.icon %}{% include "components/icon.njk" %}</span>
+        <h3><a class="service-card__link" href="{{ u.services }}#{{ sid }}">{{ service.title }}</a></h3>
         <p>{{ service.summary }}</p>
-      </a>
+      </article>
       {% endfor %}
     </div>
   </div>
@@ -35,9 +53,9 @@ eleventyNavigation:
 
 <section class="section" aria-labelledby="steps-heading">
   <div class="wrapper">
-    <h2 id="steps-heading" class="section__heading">{{ home.stepsHeading }}</h2>
-    <ol class="steps">
-      {% for step in home.steps %}
+    <h2 id="steps-heading" class="section__heading">{{ h.stepsHeading }}</h2>
+    <ol class="steps" role="list">
+      {% for step in h.steps %}
       <li class="steps__item">
         <h3>{{ step.title }}</h3>
         <p>{{ step.text }}</p>
@@ -47,17 +65,37 @@ eleventyNavigation:
   </div>
 </section>
 
+{% if gallery.list.length %}
+<section class="section" aria-labelledby="gallery-heading">
+  <div class="wrapper">
+    <h2 id="gallery-heading" class="section__heading">{{ h.galleryHeading }}</h2>
+    <div class="gallery">
+      {% for item in gallery.list %}
+      <figure class="gallery__item">
+        <img src="{{ item.image }}" alt="{{ item.altEs if (lang == 'es' and item.altEs) else item.alt }}" {% imageSize item.image %} loading="lazy" decoding="async">
+        {%- set cap = item.captionEs if (lang == 'es' and item.captionEs) else item.caption %}
+        {% if cap %}<figcaption>{{ cap }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "components/reviews.njk" %}
+
 <section class="section section--tint" aria-labelledby="area-heading">
   <div class="wrapper split">
     <div>
-      <h2 id="area-heading" class="section__heading">Rooted in Las Cruces</h2>
-      <p>{{ about.intro }}</p>
-      <p><a href="/about/">More about El Sol</a></p>
+      <h2 id="area-heading" class="section__heading">{{ s.rootedHeading }}</h2>
+      <p>{{ ab.intro }}</p>
+      <p><a href="{{ u.about }}">{{ s.moreAbout }}</a></p>
     </div>
     <div class="area-card">
-      <h3>Service area</h3>
-      <p>{{ business.serviceArea }}.</p>
-      <p class="muted">Not sure if we cover your area? <a href="/contact/">Ask us.</a></p>
+      <h3>{{ s.serviceAreaLabel }}</h3>
+      <p>{{ area }}.</p>
+      <p><a href="{{ u.area }}">{{ s.areaLink }}</a></p>
+      <p class="muted">{{ s.areaUnsure }} <a href="{{ u.contact }}">{{ s.askUs }}</a></p>
     </div>
   </div>
 </section>

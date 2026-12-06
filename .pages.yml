@@ -23,20 +23,28 @@ content:
       - { name: name, label: Business Name, type: string, required: true }
       - { name: shortName, label: Short Name, type: string, description: "Used in short phrases, e.g. \"El Sol\"." }
       - { name: tagline, label: Tagline, type: string, required: true, description: "One sentence shown in the footer." }
+      - { name: taglineEs, label: Tagline (Spanish), type: string, description: "Spanish version of the tagline. Leave blank to show the English one on Spanish pages." }
       - { name: city, label: City, type: string }
       - { name: serviceArea, label: Service Area, type: string, description: "Where you take jobs, e.g. \"Las Cruces and nearby communities\"." }
+      - { name: serviceAreaEs, label: Service Area (Spanish), type: string }
+      - { name: serviceTowns, label: Communities Served, type: string, list: true, description: "Shown on the Service Area page. List only places you actually take jobs." }
       - { name: owner, label: Owner Name, type: string }
       - { name: phone, label: Phone, type: string, description: "Shown in the footer, contact page and as a call button. Leave blank to hide." }
+      - { name: textMessages, label: Accepts Text Messages, type: boolean, description: "Turn on to show a \"Text\" button next to the phone number." }
+      - { name: whatsapp, label: WhatsApp Number, type: string, description: "Optional, e.g. +1 575 555 0100. Shows a WhatsApp button. Leave blank to hide." }
       - { name: email, label: Email, type: string, description: "Leave blank to hide." }
       - { name: address, label: Address, type: string, description: "Optional. Leave blank if you work from home." }
       - { name: hours, label: Hours, type: string, description: "e.g. \"Mon–Sat, 7am–6pm\". Leave blank to hide." }
+      - { name: hoursEs, label: Hours (Spanish), type: string, description: "e.g. \"lun–sáb, 7am–6pm\"." }
       - { name: formspreeId, label: Formspree Form ID, type: string, description: "Turns on the estimate request form. Your developer sets this up." }
       - name: social
         label: Social Links
         type: object
         fields:
+          - { name: google, label: Google Business Profile URL, type: string }
           - { name: facebook, label: Facebook URL, type: string }
           - { name: instagram, label: Instagram URL, type: string }
+          - { name: nextdoor, label: Nextdoor URL, type: string }
           - { name: linkedin, label: LinkedIn URL, type: string }
 
   - name: home
@@ -48,6 +56,7 @@ content:
       - { name: heroHeading, label: Headline, type: string, required: true }
       - { name: heroText, label: Intro Text, type: text }
       - { name: ctaLabel, label: Estimate Button Text, type: string, description: "Used on every \"request an estimate\" button." }
+      - { name: trust, label: Trust Points Under the Buttons, type: string, list: true, description: "Short facts you can stand behind, e.g. \"Based in Las Cruces\". Only add \"licensed\", \"insured\" or \"free estimates\" if they're true." }
       - { name: stepsHeading, label: Steps Heading, type: string }
       - name: steps
         label: How It Works Steps
@@ -56,6 +65,7 @@ content:
         fields:
           - { name: title, label: Step Title, type: string, required: true }
           - { name: text, label: Step Text, type: text }
+      - { name: galleryHeading, label: Photo Gallery Heading, type: string, description: "Shown only once the Job Photos list has photos." }
       - { name: closingHeading, label: Bottom Banner Heading, type: string }
       - { name: closingText, label: Bottom Banner Text, type: text }
 
@@ -80,6 +90,7 @@ content:
           - { name: summary, label: Short Summary, type: string, required: true, description: "One line shown on the home page card." }
           - { name: description, label: Full Description, type: text, required: true, description: "2–3 sentences for the Services page." }
           - { name: includes, label: What's Included, type: string, list: true, description: "Short bullet points." }
+          - { name: detailKey, label: Own Page, type: string, description: "Optional. The Page Key of a Service Page (e.g. estate) to add a \"More about…\" link." }
 
   - name: about
     label: About Page
@@ -110,6 +121,86 @@ content:
           - { name: question, label: Question, type: string, required: true }
           - { name: answer, label: Answer, type: text, required: true }
 
+  - name: service_pages
+    label: Service Pages
+    type: file
+    path: src/_data/service_pages.json
+    fields:
+      - name: list
+        label: Pages
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.title}"
+        fields:
+          - { name: key, label: Page Key, type: string, required: true, description: "Links this page to its translation and to a service (e.g. estate, storage). Don't change it once set." }
+          - { name: slug, label: Web Address, type: string, required: true, description: "The last part of the page's address, lowercase with dashes, e.g. estate-cleanouts." }
+          - { name: icon, label: Icon, type: select, options: { values: [house, business, industrial, storage, sun] } }
+          - { name: title, label: Page Name, type: string, required: true }
+          - { name: seoTitle, label: Search Title, type: string, description: "Title shown in Google, e.g. \"Estate Cleanouts in Las Cruces, NM\"." }
+          - { name: description, label: Search Description, type: string, options: { maxlength: 160 } }
+          - { name: heading, label: Headline, type: string, required: true }
+          - { name: intro, label: Intro, type: text }
+          - name: sections
+            label: Sections
+            type: object
+            list: { collapsible: { summary: "{fields.heading}" } }
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - { name: includes, label: What's Included, type: string, list: true }
+          - { name: sendUs, label: What to Send for an Estimate, type: string, list: true, description: "Short list of what the customer should send, e.g. photos, unit size." }
+          - { name: ctaText, label: Estimate Box Text, type: string, description: "One sentence under the estimate button on this page." }
+          - { name: related, label: Related Page Key, type: string, description: "Key of another service page to link to (estate or storage)." }
+          - name: faq
+            label: Questions
+            type: object
+            list: { collapsible: { summary: "{fields.question}" } }
+            fields:
+              - { name: question, label: Question, type: string, required: true }
+              - { name: answer, label: Answer, type: text, required: true }
+  - name: reviews
+    label: Reviews
+    type: file
+    path: src/_data/reviews.json
+    fields:
+      - name: list
+        label: Reviews
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.name}"
+        fields:
+          - { name: name, label: Customer Name, type: string, required: true, description: "As the customer wants it shown, e.g. \"Maria G.\"" }
+          - { name: text, label: Review, type: text, required: true, description: "Copy it exactly as the customer wrote it. Real reviews only, with the customer's OK." }
+          - name: language
+            label: Language of the Review
+            type: select
+            default: en
+            options:
+              values: [en, es]
+          - { name: source, label: Where It Was Posted, type: string, description: "e.g. Google" }
+          - { name: date, label: Date of the Review, type: date, description: "When the customer wrote it." }
+          - { name: consent, label: Customer Agreed in Writing, type: boolean, default: false, description: "Only reviews with this checked are shown. Rules: post genuine reviews, good or bad; never offer anything in exchange; no reviews from staff or family; don't edit the wording; get the customer's written OK to show it with their name." }
+
+  - name: gallery
+    label: Job Photos
+    type: file
+    path: src/_data/gallery.json
+    fields:
+      - name: list
+        label: Photos
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.caption}"
+        fields:
+          - { name: image, label: Photo, type: image, required: true, options: { path: gallery }, description: "Real photos of your own jobs only, with the customer's OK. Wide photos work best." }
+          - { name: alt, label: Photo Description, type: string, required: true, description: "What the photo shows, for people using screen readers, e.g. \"Empty garage after a cleanout\"." }
+          - { name: altEs, label: Photo Description (Spanish), type: string }
+          - { name: caption, label: Caption, type: string }
+          - { name: captionEs, label: Caption (Spanish), type: string }
+
   - name: team
     label: Crew
     type: file
@@ -126,11 +217,14 @@ content:
           - { name: role, label: Role / Title, type: string, required: true }
           - { name: photo, label: Photo, type: image, options: { path: team } }
           - { name: bio, label: Bio, type: rich-text, description: "A brief biography (2–4 sentences)." }
+          - { name: roleEs, label: Role / Title (Spanish), type: string }
+          - { name: bioEs, label: Bio (Spanish), type: rich-text, description: "Leave blank to show the English bio on Spanish pages." }
 
   - name: posts
     label: News Posts
     type: collection
     path: src/posts
+    subfolders: false
     view:
       fields: [title, date, tags]
       sort: [date, title]
@@ -148,6 +242,146 @@ content:
         options:
           values: [news, announcement, project]
           creatable: true
+      - { name: translationKey, label: Translation Key, type: string, description: "Optional. Give the English and Spanish versions of the same post the same key (e.g. \"launch\") so the language switch links them." }
       - { name: layout, label: Layout, type: string, hidden: true, default: layouts/post.njk }
       - { name: image, label: Cover Image, type: image, options: { path: blog } }
       - { name: body, label: Body, type: rich-text }
+
+  - name: home_es
+    label: Home Page (Español)
+    type: file
+    path: src/_data/home_es.json
+    fields:
+      - { name: heroEyebrow, label: Small Text Above Headline, type: string }
+      - { name: heroHeading, label: Headline, type: string, required: true }
+      - { name: heroText, label: Intro Text, type: text }
+      - { name: ctaLabel, label: Estimate Button Text, type: string, description: "Used on every \"request an estimate\" button." }
+      - { name: trust, label: Trust Points Under the Buttons, type: string, list: true, description: "Short facts you can stand behind, e.g. \"Based in Las Cruces\". Only add \"licensed\", \"insured\" or \"free estimates\" if they're true." }
+      - { name: stepsHeading, label: Steps Heading, type: string }
+      - name: steps
+        label: How It Works Steps
+        type: object
+        list: { collapsible: { summary: "{fields.title}" } }
+        fields:
+          - { name: title, label: Step Title, type: string, required: true }
+          - { name: text, label: Step Text, type: text }
+      - { name: galleryHeading, label: Photo Gallery Heading, type: string, description: "Shown only once the Job Photos list has photos." }
+      - { name: closingHeading, label: Bottom Banner Heading, type: string }
+      - { name: closingText, label: Bottom Banner Text, type: text }
+
+  - name: services_es
+    label: Services (Español)
+    type: file
+    path: src/_data/services_es.json
+    fields:
+      - name: list
+        label: Services
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.title}"
+        fields:
+          - { name: title, label: Service Name, type: string, required: true }
+          - name: icon
+            label: Icon
+            type: select
+            options:
+              values: [house, business, industrial, storage, sun]
+          - { name: summary, label: Short Summary, type: string, required: true, description: "One line shown on the home page card." }
+          - { name: description, label: Full Description, type: text, required: true, description: "2–3 sentences for the Services page." }
+          - { name: includes, label: What's Included, type: string, list: true, description: "Short bullet points." }
+          - { name: detailKey, label: Own Page, type: string, description: "Optional. The Page Key of a Service Page (e.g. estate) to add a \"More about…\" link." }
+
+  - name: about_es
+    label: About Page (Español)
+    type: file
+    path: src/_data/about_es.json
+    fields:
+      - { name: heading, label: Heading, type: string, required: true }
+      - { name: intro, label: Intro, type: text, description: "Also shown on the home page." }
+      - { name: body, label: Story, type: rich-text }
+      - name: values
+        label: What You Can Count On
+        type: object
+        list: { collapsible: { summary: "{fields.title}" } }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text }
+
+  - name: faq_es
+    label: FAQ (Español)
+    type: file
+    path: src/_data/faq_es.json
+    fields:
+      - name: list
+        label: Questions
+        type: object
+        list: { collapsible: { summary: "{fields.question}" } }
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: answer, label: Answer, type: text, required: true }
+
+  - name: posts_es
+    label: News Posts (Español)
+    type: collection
+    path: src/posts/es
+    view:
+      fields: [title, date, tags]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: description, label: Descripción, type: string, required: true, description: "Resumen corto para buscadores y redes sociales. Máximo 160 caracteres.", options: { maxlength: 160 } }
+      - { name: date, label: Fecha, type: date, required: true, options: { format: yyyy-MM-dd, time: false } }
+      - name: tags
+        label: Tags
+        type: select
+        default: news
+        options:
+          values: [news, announcement, project]
+          creatable: true
+      - { name: translationKey, label: Translation Key, type: string, description: "Optional. Give the English and Spanish versions of the same post the same key (e.g. \"launch\") so the language switch links them." }
+      - { name: layout, label: Layout, type: string, hidden: true, default: layouts/post.njk }
+      - { name: image, label: Imagen de portada, type: image, options: { path: blog } }
+      - { name: body, label: Texto, type: rich-text }
+
+  - name: service_pages_es
+    label: Service Pages (Español)
+    type: file
+    path: src/_data/service_pages_es.json
+    fields:
+      - name: list
+        label: Pages
+        type: object
+        list:
+          collapsible:
+            summary: "{fields.title}"
+        fields:
+          - { name: key, label: Page Key, type: string, required: true, description: "Links this page to its translation and to a service (e.g. estate, storage). Don't change it once set." }
+          - { name: slug, label: Web Address, type: string, required: true, description: "The last part of the page's address, lowercase with dashes, e.g. estate-cleanouts." }
+          - { name: icon, label: Icon, type: select, options: { values: [house, business, industrial, storage, sun] } }
+          - { name: title, label: Page Name, type: string, required: true }
+          - { name: seoTitle, label: Search Title, type: string, description: "Title shown in Google, e.g. \"Estate Cleanouts in Las Cruces, NM\"." }
+          - { name: description, label: Search Description, type: string, options: { maxlength: 160 } }
+          - { name: heading, label: Headline, type: string, required: true }
+          - { name: intro, label: Intro, type: text }
+          - name: sections
+            label: Sections
+            type: object
+            list: { collapsible: { summary: "{fields.heading}" } }
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text, required: true }
+          - { name: includes, label: What's Included, type: string, list: true }
+          - { name: sendUs, label: What to Send for an Estimate, type: string, list: true, description: "Short list of what the customer should send, e.g. photos, unit size." }
+          - { name: ctaText, label: Estimate Box Text, type: string, description: "One sentence under the estimate button on this page." }
+          - { name: related, label: Related Page Key, type: string, description: "Key of another service page to link to (estate or storage)." }
+          - name: faq
+            label: Questions
+            type: object
+            list: { collapsible: { summary: "{fields.question}" } }
+            fields:
+              - { name: question, label: Question, type: string, required: true }
+              - { name: answer, label: Answer, type: text, required: true }

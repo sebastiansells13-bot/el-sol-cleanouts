@@ -1,14 +1,29 @@
 {
   "heroEyebrow": "Las Cruces, New Mexico",
-  "heroHeading": "A fresh start, from the ground up.",
-  "heroText": "El Sol clears out houses, businesses, industrial spaces and storage units, so you can get back to what matters.",
-  "ctaLabel": "Request an estimate",
+  "heroHeading": "Las Cruces cleanouts, start to finish.",
+  "heroText": "We clear out houses, businesses, warehouses and storage units across Las Cruces. You point, we haul.",
+  "ctaLabel": "Get an estimate",
+  "trust": [
+    "Based in Las Cruces",
+    "Price before any work starts",
+    "English y español"
+  ],
   "stepsHeading": "How it works",
   "steps": [
-    { "title": "Tell us about the job", "text": "Call, email or send the estimate form with what needs to go and where it is. Photos help." },
-    { "title": "Get a clear estimate", "text": "We'll give you a price up front, based on how much there is and how long it will take." },
-    { "title": "We clear it out", "text": "Our crew shows up on the day you pick, loads everything out, and leaves the space swept." }
+    {
+      "title": "Tell us about the job",
+      "text": "Call, text or send the estimate form with what needs to go and where it is. A few photos help us price it."
+    },
+    {
+      "title": "Get a clear estimate",
+      "text": "You get a price before we start, based on what's there and how long it will take."
+    },
+    {
+      "title": "We clear it out",
+      "text": "On the day we schedule together, we load everything out and sweep up."
+    }
   ],
-  "closingHeading": "Ready for a clean slate?",
-  "closingText": "Tell us what needs to go. We'll get back to you with an estimate."
+  "galleryHeading": "Recent jobs",
+  "closingHeading": "Tell us what needs to go.",
+  "closingText": "Send a quick description or a few photos. We'll reply with an estimate."
 }

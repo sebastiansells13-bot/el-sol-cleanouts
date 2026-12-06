@@ -1,0 +1,28 @@
+{
+  "list": [
+    {
+      "question": "¿Cuánto cuesta una desocupación?",
+      "answer": "Depende de la cantidad de cosas que hay que sacar, qué tipo de cosas son y qué tan fácil es llegar al espacio. Mándenos una descripción o unas fotos y le daremos una cotización antes de empezar. Si el trabajo resulta distinto de lo que platicamos, hablaremos con usted antes de que cambie el precio."
+    },
+    {
+      "question": "¿Tengo que estar presente durante la desocupación?",
+      "answer": "No siempre. En muchos trabajos solo se necesita que alguien nos abra y nos indique qué se queda. Acordamos los detalles con usted al programar el servicio."
+    },
+    {
+      "question": "¿En qué zonas trabajan?",
+      "answer": "Tenemos sede en Las Cruces y trabajamos en los alrededores. Si no está seguro de si llegamos a su zona, pregúntenos."
+    },
+    {
+      "question": "¿Qué pasa con las cosas que se llevan?",
+      "answer": "Separamos las cosas mientras trabajamos. Lo que usted quiera conservar se aparta, y lo demás se lo llevamos para desecharlo."
+    },
+    {
+      "question": "¿Hay algo que no puedan llevarse?",
+      "answer": "Los materiales peligrosos, como pintura, químicos, combustible, baterías y asbesto, requieren un manejo especial y es posible que no podamos llevárnoslos. Díganos qué tiene antes de que le demos una cotización, para planear bien el trabajo."
+    },
+    {
+      "question": "¿Pueden desocupar una herencia o una bodega que no está a mi nombre?",
+      "answer": "Necesitamos saber que usted tiene derecho a sacar esas cosas. En una herencia, eso significa el albacea o los herederos. En una bodega, la persona que la renta o alguien con los papeles para actuar en su nombre. Se lo preguntaremos antes de empezar."
+    }
+  ]
+}

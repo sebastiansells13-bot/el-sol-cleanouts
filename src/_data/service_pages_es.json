@@ -1,0 +1,104 @@
+{
+  "list": [
+    {
+      "key": "estate",
+      "slug": "desocupacion-de-herencias",
+      "icon": "house",
+      "title": "Desocupación de casas de herencia",
+      "seoTitle": "Desocupación de casas de herencia en Las Cruces, NM",
+      "description": "Desocupación de casas de herencia y retiro de cosas en Las Cruces, NM. Vaciamos la casa, apartamos lo que la familia conserva y nos llevamos lo demás.",
+      "heading": "Desocupación de casas de herencia en Las Cruces",
+      "intro": "Vaciar la casa de un ser querido ya es bastante difícil. Nosotros hacemos el trabajo pesado para que su familia pueda concentrarse en lo que importa.",
+      "sections": [
+        {
+          "heading": "Cómo funciona la desocupación de una herencia en Las Cruces",
+          "text": "Recorra la casa con nosotros, en persona o por teléfono, y díganos qué quiere conservar la familia. Lo apartamos, sacamos lo demás y dejamos la casa barrida y lista para vender, rentar o entregar."
+        },
+        {
+          "heading": "Papeles y recuerdos",
+          "text": "Los papeles importantes y las fotos familiares suelen aparecer en cajones y cajas. Díganos qué buscar y haremos todo lo posible por apartarlo. Revise también cajones y cajas antes de que empecemos e infórmenos de lo irreplazable."
+        },
+        {
+          "heading": "Quién puede autorizar la desocupación",
+          "text": "Antes de empezar, le preguntaremos quién se encarga de la herencia, normalmente el albacea o los herederos, y confirmaremos que aprobaron la desocupación."
+        }
+      ],
+      "includes": [
+        "Desocupación total o parcial de la casa",
+        "Apartamos lo que la familia conserva",
+        "Muebles, electrodomésticos y artículos del hogar",
+        "Garajes, cobertizos y patios"
+      ],
+      "faq": [
+        {
+          "question": "¿Pueden trabajar con nuestro agente de bienes raíces, administrador de propiedades o abogado?",
+          "answer": "Sí. Si otra persona se encarga de la casa, podemos coordinar con ella el acceso y los horarios, siempre que alguien con autoridad sobre la herencia apruebe el trabajo. No somos un despacho de abogados y no podemos dar asesoría legal sobre la herencia."
+        },
+        {
+          "question": "¿Qué tan pronto pueden empezar?",
+          "answer": "Depende del tamaño de la casa y de nuestra agenda. Si tiene una fecha límite, como el cierre de una venta, díganosla cuando pida la cotización."
+        }
+      ],
+      "ctaText": "Cuéntenos sobre la casa y cualquier fecha límite, y le daremos una cotización.",
+      "sendUs": [
+        "La dirección y el tamaño aproximado de la casa",
+        "Unas fotos de los cuartos, el garaje y el patio",
+        "Lo que la familia quiere conservar",
+        "Cualquier fecha límite, como el cierre de una venta"
+      ],
+      "related": "storage"
+    },
+    {
+      "key": "storage",
+      "slug": "desocupacion-de-bodegas",
+      "icon": "storage",
+      "title": "Desocupación de bodegas",
+      "seoTitle": "Desocupación de bodegas y trasteros en Las Cruces, NM",
+      "description": "Desocupación de bodegas (storage) y retiro de cosas en Las Cruces, NM. Vaciamos la unidad, apartamos lo que conserva y la dejamos barrida.",
+      "heading": "Desocupación de bodegas en Las Cruces",
+      "intro": "¿Paga cada mes por una bodega (storage) llena de cosas que no necesita? La vaciamos para que pueda entregarla.",
+      "sections": [
+        {
+          "heading": "Cómo funciona la desocupación de una bodega",
+          "text": "Díganos el lugar y el tamaño de la unidad, y mándenos unas fotos si puede. El día acordado apartamos lo que quiera conservar, sacamos lo demás y dejamos la unidad barrida."
+        },
+        {
+          "heading": "Bodegas heredadas",
+          "text": "Si la unidad era de un familiar, primero le pediremos el contrato de renta o los papeles de la herencia, para que todos sepan que la desocupan las personas correctas."
+        },
+        {
+          "heading": "Acceso a la bodega",
+          "text": "Cada lugar tiene sus propias reglas de acceso. Usted se encarga de obtener el permiso del lugar para que podamos entrar. No podemos trabajar en una unidad si el lugar no lo permite."
+        },
+        {
+          "heading": "Lo que nos llevamos",
+          "text": "Muebles, cajas, electrodomésticos y artículos del hogar en general. Los materiales peligrosos, como pintura, combustible y químicos, requieren un manejo especial; díganos si la unidad tiene alguno."
+        }
+      ],
+      "includes": [
+        "Desocupación total o parcial",
+        "Apartamos lo que quiera conservar",
+        "Bodegas heredadas, con los papeles de la herencia",
+        "Unidades de cualquier tamaño"
+      ],
+      "faq": [
+        {
+          "question": "¿Tengo que estar en el lugar?",
+          "answer": "No siempre. Algunos lugares permiten que quien renta autorice a otra persona para entrar. Consulte las reglas de su bodega y acordamos los detalles al programar el servicio."
+        },
+        {
+          "question": "¿Pueden desocupar una bodega que no está a mi nombre?",
+          "answer": "Solo si los papeles demuestran que tiene derecho, como los documentos de la herencia, y el lugar está de acuerdo. Si no, quien renta la unidad tiene que autorizarlo."
+        }
+      ],
+      "ctaText": "Díganos el lugar y el tamaño de la unidad, y le daremos una cotización.",
+      "sendUs": [
+        "El nombre del lugar y el tamaño de la unidad",
+        "Unas fotos del interior de la unidad",
+        "Lo que quiere conservar",
+        "Si la unidad está a su nombre"
+      ],
+      "related": "estate"
+    }
+  ]
+}

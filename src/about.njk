@@ -1,25 +1,36 @@
 ---
 layout: layouts/page.njk
-title: About
-description: El Sol is a cleanout company based in Las Cruces, New Mexico.
-permalink: /about/
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: about
+permalink: "{{ urls[lang].about }}"
+eleventyComputed:
+  title: "{{ strings[lang].aboutTitle | safe }}"
+  description: "{{ strings[lang].aboutDescription | safe }}"
 ---
+{%- set s = strings[lang] -%}
+{%- set u = urls[lang] -%}
+{%- set ab = about_es if lang == "es" else about -%}
 <header class="page-header">
-  <div class="wrapper">
-    <h1>{{ about.heading }}</h1>
-    <p class="page-header__lede">{{ about.intro }}</p>
+  <div class="wrapper page-header__text">
+    <h1>{{ ab.heading }}</h1>
+    <p class="page-header__lede">{{ ab.intro }}</p>
   </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
 
 <div class="wrapper prose section">
-  {{ about.body | safe }}
+  {{ ab.body | safe }}
 </div>
 
 <section class="section section--tint" aria-labelledby="values-heading">
   <div class="wrapper">
-    <h2 id="values-heading" class="section__heading">What you can count on</h2>
+    <h2 id="values-heading" class="section__heading">{{ s.valuesHeading }}</h2>
     <div class="card-grid card-grid--3">
-      {% for value in about.values %}
+      {% for value in ab.values %}
       <div class="value-card">
         <h3>{{ value.title }}</h3>
         <p>{{ value.text }}</p>
@@ -32,14 +43,14 @@ permalink: /about/
 {% if team.list.length %}
 <section class="section" aria-labelledby="team-heading">
   <div class="wrapper">
-    <h2 id="team-heading" class="section__heading">The crew</h2>
+    <h2 id="team-heading" class="section__heading">{{ s.crewHeading }}</h2>
     <div class="card-grid">
       {% for member in team.list %}
       <div class="value-card">
         {% if member.photo %}<img src="{{ member.photo }}" alt="{{ member.name }}" {% imageSize member.photo %} loading="lazy" decoding="async">{% endif %}
         <h3>{{ member.name }}</h3>
-        <p class="muted">{{ member.role }}</p>
-        {{ member.bio | safe }}
+        <p class="muted">{{ member.roleEs if (lang == "es" and member.roleEs) else member.role }}</p>
+        {{ (member.bioEs if (lang == "es" and member.bioEs) else member.bio) | safe }}
       </div>
       {% endfor %}
     </div>

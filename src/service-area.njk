@@ -1,0 +1,65 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: area
+permalink: "{{ urls[lang].area }}"
+eleventyComputed:
+  title: "{{ strings[lang].areaTitle | safe }}"
+  seoTitle: "{{ strings[lang].areaSeoTitle | safe }}"
+  description: "{{ strings[lang].areaDescription | safe }}"
+---
+{#- Towns come from business.serviceTowns (CMS: Business Info → Communities
+    Served). Describe places only, per AGENTS.md: no demographics, stats or
+    claims about who lives where. -#}
+{%- set s = strings[lang] -%}
+{%- set u = urls[lang] -%}
+{%- set svc = services_es if lang == "es" else services -%}
+{%- set area = business.serviceAreaEs if (lang == "es" and business.serviceAreaEs) else business.serviceArea -%}
+<header class="page-header">
+  <div class="wrapper page-header__text">
+    <h1>{{ s.areaHeading }}</h1>
+    <p class="page-header__lede">{{ s.areaLede }}</p>
+  </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
+</header>
+
+<div class="wrapper section split">
+  <div>
+    <h2>{{ s.areaTownsHeading }}</h2>
+    {% if business.serviceTowns.length %}
+    <ul class="town-list">
+      {% for town in business.serviceTowns %}<li>{{ town }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <p>{{ area }}. {{ s.areaBilingual }}</p>
+    <p class="muted">{{ s.areaNotListed }}</p>
+    <h2>{{ s.areaHowHeading }}</h2>
+    <p>{{ s.areaHowText }}</p>
+    <p><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
+  </div>
+  <aside class="area-card" aria-labelledby="area-services-heading">
+    <h2 id="area-services-heading">{{ s.areaServicesHeading }}</h2>
+    <ul class="link-list link-list--stacked">
+      {#- Each service once: its own page when it has one, else its anchor on
+          the services page; landing pages with no matching service follow. -#}
+      {% set shown = [] %}
+      {% for service in svc.list %}
+      {% set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
+      {% if detail and detail.title == service.title %}{% set shown = (shown.push(detail.slug), shown) %}
+      <li><a href="{{ u.services }}{{ detail.slug }}/">{{ service.title }}</a></li>
+      {% else %}
+      <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>
+      {% endif %}
+      {% endfor %}
+      {% for page in servicePageList %}{% if page.lang == lang and not (page.slug in shown) %}
+      <li><a href="{{ u.services }}{{ page.slug }}/">{{ page.title }}</a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </aside>
+</div>
+
+{% include "components/cta-band.njk" %}

@@ -1,0 +1,22 @@
+{#- Real customer reviews only (CMS: Reviews → src/_data/reviews.json). The
+    section doesn't render while the list is empty, and a review shows only
+    once its "Customer Agreed in Writing" box (consent) is checked. Quotes are shown in the
+    language the customer wrote them in, never re-worded or translated. -#}
+{%- set shownReviews = [] -%}
+{%- for review in reviews.list %}{% if review.consent %}{% set shownReviews = (shownReviews.push(review), shownReviews) %}{% endif %}{% endfor -%}
+{% if shownReviews.length %}
+<section class="section" aria-labelledby="reviews-heading">
+  <div class="wrapper">
+    <h2 id="reviews-heading" class="section__heading">{{ s.reviewsHeading }}</h2>
+    <div class="card-grid card-grid--3">
+      {% for review in shownReviews %}
+      <figure class="review-card">
+        <blockquote{% if review.language and review.language != lang %} lang="{{ review.language }}"{% endif %}><p>{{ review.text }}</p></blockquote>
+        <figcaption>{{ review.name }}{% if review.source %} · {{ review.source }}{% endif %}{% if review.date %} · <time datetime="{{ review.date }}">{{ review.date | readableDate(lang) }}</time>{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% if business.social.google %}<p class="reviews__leave"><a href="{{ business.social.google }}">{{ s.reviewsLeave }}</a></p>{% endif %}
+  </div>
+</section>
+{% endif %}

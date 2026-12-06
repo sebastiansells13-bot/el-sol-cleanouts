@@ -1,0 +1,6 @@
+{#- Call / text / WhatsApp links, each shown only once its business.json field
+    is filled in. Set `linkClass` before including to style them as buttons. -#}
+{%- set phoneHref = business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') -%}
+{%- if business.phone %}<a class="{{ linkClass }}" href="tel:{{ phoneHref }}">{{ s.call }} {{ business.phone }}</a>{% endif -%}
+{%- if business.phone and business.textMessages %} <a class="{{ linkClass }}" href="sms:{{ phoneHref }}">{{ s.text }}</a>{% endif -%}
+{%- if business.whatsapp %} <a class="{{ linkClass }}" href="https://wa.me/{{ business.whatsapp | replace(' ', '') | replace('+', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ s.whatsapp }}</a>{% endif -%}

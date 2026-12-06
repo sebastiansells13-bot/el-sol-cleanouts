@@ -1,28 +1,45 @@
 ---
 layout: layouts/page.njk
-title: Services
-description: House, business, industrial and storage unit cleanouts in Las Cruces, NM.
-permalink: /services/
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: services
+permalink: "{{ urls[lang].services }}"
+eleventyComputed:
+  title: "{{ strings[lang].servicesTitle | safe }}"
+  seoTitle: "{{ strings[lang].servicesSeoTitle | safe }}"
+  description: "{{ strings[lang].servicesDescription | safe }}"
 ---
+{%- set s = strings[lang] -%}
+{%- set u = urls[lang] -%}
+{%- set svc = services_es if lang == "es" else services -%}
 <header class="page-header">
-  <div class="wrapper">
-    <h1>Cleanout services</h1>
-    <p class="page-header__lede">Whatever the space and whatever is in it, El Sol clears it out and leaves it ready for what's next.</p>
+  <div class="wrapper page-header__text">
+    <h1>{{ s.servicesPageHeading }}</h1>
+    <p class="page-header__lede">{{ s.servicesPageLede }}</p>
   </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
 
 <div class="wrapper service-list">
-  {% for service in services.list %}
-  <section class="service-detail" id="{{ service.title | slugify }}" aria-labelledby="{{ service.title | slugify }}-heading">
+  {% for service in svc.list %}
+  {%- set sid = service.title | slugify or ("service-" + loop.index) %}
+  <section class="service-detail" id="{{ sid }}">
     <div class="service-detail__icon">{% set iconName = service.icon %}{% include "components/icon.njk" %}</div>
     <div>
-      <h2 id="{{ service.title | slugify }}-heading">{{ service.title }}</h2>
+      <h2>{{ service.title }}</h2>
       <p>{{ service.description }}</p>
       {% if service.includes.length %}
       <ul class="checklist">
         {% for item in service.includes %}<li>{{ item }}</li>{% endfor %}
       </ul>
       {% endif %}
+      {%- set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
+      {%- if detail %}
+      <p class="service-detail__more"><a href="{{ u.services }}{{ detail.slug }}/">{{ s.learnMoreAbout }} {{ detail.title | lower }}</a></p>
+      {%- endif %}
     </div>
   </section>
   {% endfor %}

@@ -21,7 +21,8 @@ Keep it up to date as the site diverges from the template.
 Client: **El Sol Cleanouts**, a new house, business, industrial and storage-unit
 cleanout company in Las Cruces, NM. No custom domain yet: the site is served from
 `https://sebastiansells13-bot.github.io/el-sol-cleanouts/` (empty `CNAME`). When a domain is
-bought, set `CNAME`, the sitemap `hostname` in `eleventy.config.cjs`, and `metadata.url`.
+bought, set `CNAME`, `metadata.url` and `metadata.origin` (the sitemap and hreflang links
+are built from `origin`; the feed and JSON-LD from `url`).
 
 - `src/_data/business.json` owns the business name, contact details, hours, service
   area, Formspree ID and social links. Templates hide any blank field. Never fill in a
@@ -35,6 +36,78 @@ bought, set `CNAME`, the sitemap `hostname` in `eleventy.config.cjs`, and `metad
 - Don't add unconfirmed claims: licensed/insured, "free" estimates, donation or recycling
   partners, years in business, reviews or testimonials. Add them only when the client
   confirms them.
+- **The site is bilingual (English at `/`, Spanish at `/es/`, with Spanish slugs:
+  `/es/servicios/`, `/es/nosotros/`, `/es/preguntas/`, `/es/noticias/`, `/es/contacto/`,
+  `/es/privacidad/`).** `src/_data/urls.json` is the one map of every page's URL in
+  both languages. Each page template is paginated over `src/_data/languages.json`
+  (`alias: lang`, `addAllPagesToCollections: true`), declares a `pageKey`, and sets
+  `permalink: "{{ urls[lang].<pageKey> }}"`. Links use `urls[lang].<key>` (templates
+  set `u = urls[lang]`), never a hardcoded path. `base.njk` uses `pageKey` to find the
+  other-language URL for the switch and `hreflang`. Interface text lives in
+  `src/_data/strings.json` (`en`/`es`) and `navigation.json` (keys into urls.json).
+  It's template text, not in the CMS. CMS copy has a Spanish twin file: `home_es.json`,
+  `services_es.json`, `about_es.json`, `faq_es.json`, plus `taglineEs`/`serviceAreaEs`/
+  `hoursEs` in `business.json`, `roleEs`/`bioEs` on crew members, and `altEs`/`captionEs`
+  on gallery photos. Spanish news posts live in `src/posts/es/` (directory data sets
+  `lang: es` and an `/es/noticias/` permalink). A shared `translationKey` pairs a post
+  with its translation. A post without a twin gets a switch link to the other news page
+  but no `hreflang`.
+  To add a page: add its key to both languages in `urls.json`, paginate it the same way,
+  add its strings to **both** languages in `strings.json`, and add a nav entry if needed.
+- Spanish copy uses formal "usted" and border-region vocabulary: "cotización" (not
+  "presupuesto") for an estimate, "bodega (storage)" for a storage unit, "desocupar" for
+  a cleanout. Keep new copy consistent. Never machine-translate client edits. The
+  client writes both versions in the CMS.
+- **Service landing pages** (`/services/estate-cleanouts/`, `/services/storage-unit-cleanouts/`
+  and their Spanish twins under `/es/servicios/`) are data-driven:
+  `service_pages.json` / `service_pages_es.json` (CMS "Service Pages") are flattened by
+  `src/_data/servicePageList.js` and paginated by one template, `src/service-page.njk`.
+  Twins pair by `key` and set `translationUrl`. A `services.json` entry links to its
+  page through `detailKey` (the `servicePageFor` filter). Adding a page is a CMS edit:
+  same `key` in both files, a slug each. `servicePageList.js` normalizes slugs and drops
+  blank or duplicate ones so a CMS typo can't break the build; a page with no twin gets
+  `noHreflang`. Optional fields: `sendUs` (what to send for an estimate), `ctaText`, and
+  `related` (another page's key, rendered as a "Related:" link). Each page emits FAQPage
+  JSON-LD plus a `@graph` of the LocalBusiness `@id`, a Service and a BreadcrumbList.
+  "Other cleanouts" lists sibling landing pages first, then services without a page.
+  Keep a landing page's `title` equal to its `services.json` title when it's the same
+  service (storage), so the Service Area list shows it once; estate is the extra page.
+- **Front matter escaping**: `eleventyComputed` string values end in `| safe`, because
+  the layout escapes them again on output. Without it `&` renders as `&amp;amp;`.
+- **Service area** (`/service-area/`, `/es/area-de-servicio/`, `src/service-area.njk`) lists
+  `business.serviceTowns` (CMS "Communities Served"). It was seeded with communities
+  next to Las Cruces (Mesilla, Doña Ana, University Park, Organ, Fairacres) to match the
+  existing "Las Cruces and nearby communities" wording. The client must confirm the
+  list. Describe places only; no demographics or stats.
+- **Reviews** (`reviews.json`, CMS "Reviews", `components/reviews.njk`) render only when
+  the list has entries, and each review shows only when its `consent` box ("Customer
+  Agreed in Writing") is checked; `date` is optional. Reviews must be real, client-supplied, and quoted verbatim in
+  the language written (`language` sets the `lang` attribute). There is no AggregateRating
+  markup, and don't add any without a real review source.
+- **Mobile quick-contact bar** (`components/mobile-bar.njk`): fixed to the bottom below
+  48rem on every page except Contact. It shows Get an estimate always, and Call/Text once
+  `phone`/`textMessages` are set, using the short `callShort`/`textShort`/`estimateShort`
+  strings. `body.has-mobile-bar` reserves space for it, and `scroll-padding-bottom` keeps
+  keyboard focus from hiding behind it (WCAG 2.4.11). It's hidden on screens under 30rem
+  tall and in print. Text links carry a "Message and data rates may apply" note.
+- `src/privacy.njk` is a privacy notice describing exactly what the site does: the
+  Formspree form, and no analytics, cookies or ads. Adding any third-party service
+  (analytics, maps, embeds, fonts from a CDN) means updating it in both languages.
+- Storage-unit and estate copy says the crew confirms the customer has the right to clear
+  the unit or estate (rental agreement or estate paperwork). Keep that if the copy is
+  rewritten. A persona legal review flagged clearing "abandoned" units as a risk.
+- `gallery.json` (CMS "Job Photos") and the hero `trust` list render only real,
+  client-supplied content. The gallery section is hidden while the list is empty. Never
+  seed either with stock photos or unconfirmed claims.
+- Phone-based buttons (Call, Text, WhatsApp) come from `components/contact-links.njk`
+  and appear only when `phone`, `textMessages` and `whatsapp` are set in `business.json`.
+- Focus rings: the global terracotta outline is swapped for cream on the CTA band and
+  sun gold on dark plum (end of `components.scss`). Keep that if you add a new dark or
+  accent-colored section.
+- The sitemap (`src/sitemap.xml.njk`) and `robots.txt` are plain templates that build
+  absolute URLs with `htmlBaseUrl(metadata.origin)`. The sitemap plugin is not used,
+  because it breaks on paginated templates. `check-publish` fails if either still says
+  `example.com`.
 - The Organ Mountains SVG (`components/organ-mountains.njk`) is the brand's centerpiece.
   See [DESIGN.md](documentation/DESIGN.md) before changing it or the palette.
 

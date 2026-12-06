@@ -1,7 +1,8 @@
+{%- set h = home_es if lang == "es" else home -%}
 <section class="cta-band" aria-labelledby="cta-heading">
   <div class="wrapper">
-    <h2 id="cta-heading">{{ home.closingHeading }}</h2>
-    <p>{{ home.closingText }}</p>
-    <a class="button" href="/contact/">{{ home.ctaLabel }}</a>
+    <h2 id="cta-heading">{{ h.closingHeading }}</h2>
+    <p>{{ h.closingText }}</p>
+    <a class="button" href="{{ urls[lang].contact }}">{{ h.ctaLabel }}</a>
   </div>
 </section>

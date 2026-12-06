@@ -1,7 +1,8 @@
 # El Sol Cleanouts
 
 Website for **El Sol Cleanouts**: house, business, industrial and storage unit cleanouts
-in Las Cruces, New Mexico. The design is built around the sun rising over the Organ Mountains.
+in Las Cruces, New Mexico, in English and Spanish (`/es/`). The design is built around the
+sun rising over the Organ Mountains.
 
 Built from [client-site-starter](https://github.com/sebastiansells13-bot/client-site-starter):
 Eleventy 3 + Nunjucks, [Pages CMS](https://app.pagescms.org/edit/sebastiansells13-bot/el-sol-cleanouts)

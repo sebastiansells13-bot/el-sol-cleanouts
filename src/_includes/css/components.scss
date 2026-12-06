@@ -1,47 +1,105 @@
+@use "sass:color";
+@use "variables" as *;
+
 // ---------- Header ----------
+// Phones: logo + language switch on one row, nav as one swipeable row below.
+// 64rem+: everything on one row, and the header sticks (below that the
+// Spanish nav can wrap, which would make a sticky header cover too much).
 .site-header {
-  // Sticky only where the nav fits on one row; on phones it would cover a third of the screen.
-  @media (min-width: 48rem) {
+  background: rgba($color-bg, 0.97);
+  border-bottom: 1px solid $color-border;
+  padding: 0.6rem 0 0.25rem;
+
+  @media (min-width: 64rem) {
     position: sticky;
     top: 0;
     z-index: 10;
+    padding: 0.75rem 0;
   }
+}
 
-  background: rgba($color-bg, 0.96);
-  border-bottom: 1px solid $color-border;
-  padding: 0.75rem 0;
+.site-header__inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "brand switch"
+    "nav nav";
+  align-items: center;
+  gap: 0.25rem 1rem;
 
-  .wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
+  @media (min-width: 64rem) {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "brand nav switch";
+    gap: 1.5rem;
   }
+}
 
-  .site-header__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: $font-heading;
-    font-weight: 700;
-    font-size: 1.3rem;
-    text-decoration: none;
-    color: $color-text;
+.site-header__brand {
+  grid-area: brand;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-decoration: none;
+  color: $color-text;
+  min-width: 0;
+
+  @media (max-width: 24rem) {
+    font-size: 1.1rem;
+    gap: 0.4rem;
   }
+}
 
-  nav ul {
+.lang-switch {
+  grid-area: switch;
+  justify-self: end;
+  color: $color-text;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid $color-text;
+  border-radius: 999px;
+  padding: 0.3rem 0.85rem;
+  min-height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+
+  &:hover {
+    background: $color-text;
+    color: $color-on-dark;
+  }
+}
+
+.site-nav {
+  grid-area: nav;
+  min-width: 0;
+
+  ul {
     list-style: none;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
+    gap: 0 1.25rem;
     margin: 0;
     padding: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    // Fade the right edge so it's clear more links scroll into view.
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+
+    @media (min-width: 64rem) {
+      justify-content: flex-end;
+      overflow: visible;
+      mask-image: none;
+    }
   }
 
-  nav a {
+  li {
+    flex: none;
+  }
+
+  a {
     display: inline-block;
-    padding: 0.35rem 0;
+    padding: 0.55rem 0;
     text-decoration: none;
     color: $color-text;
     font-weight: 600;
@@ -75,8 +133,8 @@
   transition: background-color 0.15s;
 
   &:hover {
-    background: darken($color-accent, 8%);
-    border-color: darken($color-accent, 8%);
+    background: color.adjust($color-accent, $lightness: -8%);
+    border-color: color.adjust($color-accent, $lightness: -8%);
   }
 }
 
@@ -120,6 +178,7 @@
 
   .hero__actions {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.75rem;
@@ -161,9 +220,41 @@
   }
 }
 
+// Trust strip under the hero buttons: honest, confirmed facts only.
+.trust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+
+  li::before {
+    content: "";
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: $color-accent;
+    vertical-align: 0.1em;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero .button {
+    min-width: 15rem;
+  }
+}
+
 // ---------- Sections ----------
+// padding-block, not padding: .section often sits on the same element as
+// .wrapper, and a shorthand here would wipe out the wrapper's side gutters.
 .section {
-  padding: clamp(3rem, 7vw, 5rem) 0;
+  padding-block: clamp(3rem, 7vw, 5rem);
 }
 
 .section__heading {
@@ -207,6 +298,7 @@
 }
 
 .service-card {
+  position: relative;
   display: block;
   background: $color-dark-2;
   color: $color-on-dark;
@@ -220,12 +312,18 @@
     color: $color-on-dark;
   }
 
-  .icon {
+  .service-card__icon {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background: $color-dark;
     color: $color-sun-light;
   }
 
   h3 {
-    margin: 0.75rem 0 0.5rem;
+    margin: 0.85rem 0 0.5rem;
     font-size: 1.35rem;
   }
 
@@ -233,8 +331,30 @@
     margin: 0;
   }
 
-  &:hover {
-    background: lighten($color-dark-2, 5%);
+  .service-card__link {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: $radius;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    &:focus-visible::after {
+      outline: 3px solid $color-sun-light;
+      outline-offset: 3px;
+    }
+  }
+
+  &:hover,
+  &:focus-within {
+    background: color.adjust($color-dark-2, $lightness: 5%);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -348,12 +468,26 @@
 // ---------- Page header (inner pages) ----------
 .page-header {
   background: linear-gradient(180deg, #fdf3dc 0%, #f8d9a8 100%);
-  padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 5vw, 3rem);
-  border-bottom: 4px solid $color-dark-2;
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+
+  .page-header__text {
+    padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  }
 
   h1 {
     font-size: clamp(2rem, 5vw, 3rem);
     margin: 0 0 0.5rem;
+  }
+
+  .page-header__ridge {
+    color: $color-dark-2;
+    line-height: 0;
+
+    .mountains--footer {
+      display: block;
+      width: 100%;
+      height: clamp(1.5rem, 3vw, 2rem);
+    }
   }
 
   .page-header__lede {
@@ -479,17 +613,56 @@
     padding: 1.1rem 1.25rem;
     font-weight: 700;
     font-size: 1.1rem;
-    list-style-position: outside;
-    margin-left: 1rem;
+    list-style-position: inside;
   }
 
   p {
     margin: 0;
-    padding: 0 1.25rem 1.25rem 2.25rem;
+    padding: 0 1.25rem 1.25rem;
+  }
+}
+
+// ---------- Gallery (renders only once real job photos exist) ----------
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+
+.gallery__item {
+  margin: 0;
+
+  img {
+    border-radius: $radius;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    color: $color-muted;
+    font-size: 0.95rem;
   }
 }
 
 // ---------- Contact ----------
+.form__req {
+  font-weight: 400;
+  color: $color-muted;
+  font-size: 0.9em;
+}
+
+.form__hint {
+  color: $color-muted;
+  font-size: 0.95rem;
+}
+
+.notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
 .form {
   p {
     margin: 0 0 1rem;
@@ -551,7 +724,7 @@
   .mountains--footer {
     display: block;
     width: 100%;
-    height: 4.5rem;
+    height: clamp(3rem, 8vw, 4.5rem);
     margin-bottom: -1px;
     // Dusk sky behind the ridge, echoing the hero.
     background: linear-gradient(180deg, $color-bg 0%, #f6c48e 70%, #eaa07c 100%);
@@ -618,5 +791,179 @@
     a + a {
       margin-left: 1rem;
     }
+  }
+}
+
+// ---------- Service landing pages, service area ----------
+.page-header__actions {
+  margin: 1.25rem 0 0;
+}
+
+.page-header .eyebrow {
+  margin-bottom: 0.6rem;
+
+  a {
+    color: $color-text;
+  }
+}
+
+.service-page {
+  .prose h2 {
+    margin: 2.25rem 0 0.6rem;
+  }
+
+  .prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .area-card {
+    border-top: 4px solid $color-sun;
+  }
+
+  .area-card__subheading {
+    margin-top: 1.75rem;
+    font-size: 1.15rem;
+  }
+}
+
+.service-detail__more {
+  margin: 1rem 0 0;
+  font-weight: 700;
+}
+
+.checklist--single {
+  grid-template-columns: 1fr;
+}
+
+.link-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  padding: 0;
+  margin: 0;
+  font-weight: 700;
+}
+
+.link-list--stacked {
+  flex-direction: column;
+}
+
+.town-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+
+  li {
+    background: $color-surface;
+    border: 2px solid $color-border;
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    font-weight: 600;
+  }
+}
+
+// ---------- Reviews (render only once real reviews exist) ----------
+.review-card {
+  margin: 0;
+  background: $color-surface;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  border-top: 4px solid $color-sun;
+  padding: 1.5rem;
+
+  blockquote {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+  }
+
+  figcaption {
+    color: $color-muted;
+    font-weight: 600;
+  }
+}
+
+.reviews__leave {
+  margin: 1.5rem 0 0;
+  font-weight: 700;
+}
+
+// ---------- Mobile quick-contact bar ----------
+.mobile-bar {
+  display: none;
+}
+
+// Hidden on short (landscape phone) screens, where it would cover too much.
+@media (max-width: 47.99rem) and (min-height: 30rem) {
+  .has-mobile-bar {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+
+  // Keep keyboard focus from landing behind the bar (WCAG 2.4.11).
+  html:has(.has-mobile-bar) {
+    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+
+  .mobile-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 20;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: $color-dark;
+    border-top: 1px solid rgba($color-on-dark, 0.18);
+    box-shadow: 0 -4px 16px rgba($color-dark, 0.25);
+  }
+
+  .mobile-bar__link {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border-radius: 999px;
+    border: 2px solid $color-on-dark;
+    color: $color-on-dark;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.2;
+
+    &:focus-visible {
+      outline-color: $color-sun-light;
+    }
+  }
+
+  .mobile-bar__link--primary {
+    flex: 2;
+    background: $color-accent;
+    border-color: $color-accent;
+  }
+}
+
+// ---------- Focus on dark and accent backgrounds ----------
+// The global terracotta ring disappears on the terracotta CTA band and is
+// too faint on dark plum, so switch it per background.
+.cta-band :focus-visible {
+  outline-color: $color-on-dark;
+}
+
+.section--dark :focus-visible,
+.site-footer :focus-visible {
+  outline-color: $color-sun-light;
+}
+
+@media print {
+  .mobile-bar {
+    display: none !important;
+  }
+
+  .has-mobile-bar {
+    padding-bottom: 0 !important;
   }
 }

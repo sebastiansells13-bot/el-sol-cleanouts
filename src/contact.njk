@@ -1,14 +1,27 @@
 ---
 layout: layouts/page.njk
-title: Contact
-description: Request an estimate for a house, business, industrial or storage unit cleanout in Las Cruces, NM.
-permalink: /contact/
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+pageKey: contact
+permalink: "{{ urls[lang].contact }}"
+eleventyComputed:
+  title: "{{ strings[lang].contactTitle | safe }}"
+  description: "{{ strings[lang].contactDescription | safe }}"
 ---
+{%- set s = strings[lang] -%}
+{%- set u = urls[lang] -%}
+{%- set svc = services_es if lang == "es" else services -%}
+{%- set area = business.serviceAreaEs if (lang == "es" and business.serviceAreaEs) else business.serviceArea -%}
+{%- set hours = business.hoursEs if (lang == "es" and business.hoursEs) else business.hours -%}
 <header class="page-header">
-  <div class="wrapper">
-    <h1>Request an estimate</h1>
-    <p class="page-header__lede">Tell us what needs to go and where. We'll get back to you with an estimate.</p>
+  <div class="wrapper page-header__text">
+    <h1>{{ s.contactHeading }}</h1>
+    <p class="page-header__lede">{{ s.contactLede }}</p>
   </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
 
 <div class="wrapper split section">
@@ -17,37 +30,52 @@ permalink: /contact/
     {#- Inbox-only form per METHODOLOGY.md: plain POST to Formspree, works
         without JavaScript; Formspree drops anything that fills _gotcha. -#}
     <form class="form" action="https://formspree.io/f/{{ business.formspreeId }}" method="POST">
-      <p><label for="f-name">Name</label><input id="f-name" type="text" name="name" autocomplete="name" required></p>
-      <p><label for="f-phone">Phone</label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></p>
-      <p><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" required></p>
+      <p><label for="f-name">{{ s.formName }} <span class="form__req">({{ s.required }})</span></label><input id="f-name" type="text" name="name" autocomplete="name" required></p>
+      <p><label for="f-phone">{{ s.formPhone }}</label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></p>
+      <p><label for="f-email">{{ s.formEmail }} <span class="form__req">({{ s.required }})</span></label><input id="f-email" type="email" name="email" autocomplete="email" required></p>
       <p>
-        <label for="f-type">Type of cleanout</label>
-        <select id="f-type" name="cleanout_type">
-          {% for service in services.list %}<option>{{ service.title }}</option>{% endfor %}
-          <option>Not sure / other</option>
+        <label for="f-method">{{ s.formContactMethod }}</label>
+        <select id="f-method" name="contact_method">
+          <option>{{ s.formContactCall }}</option>
+          <option>{{ s.formContactText }}</option>
+          <option>{{ s.formContactEmail }}</option>
         </select>
       </p>
-      <p><label for="f-location">Location (city or neighborhood)</label><input id="f-location" type="text" name="location"></p>
-      <p><label for="f-message">What needs to go?</label><textarea id="f-message" name="message" rows="5" required></textarea></p>
+      <p>
+        <label for="f-type">{{ s.formType }}</label>
+        <select id="f-type" name="cleanout_type">
+          <option value="">{{ s.formTypePrompt }}</option>
+          {% for service in svc.list %}<option>{{ service.title }}</option>{% endfor %}
+          <option>{{ s.formTypeOther }}</option>
+        </select>
+      </p>
+      <p><label for="f-location">{{ s.formLocation }}</label><input id="f-location" type="text" name="location" autocomplete="address-level2"></p>
+      <p><label for="f-timeline">{{ s.formTimeline }}</label><input id="f-timeline" type="text" name="timeline"></p>
+      <p><label for="f-message">{{ s.formMessage }} <span class="form__req">({{ s.required }})</span></label><textarea id="f-message" name="message" rows="5" required aria-describedby="f-photos"></textarea></p>
+      <p id="f-photos" class="form__hint">{{ s.formPhotosHint }}</p>
+      <input type="hidden" name="language" value="{{ s.langName }}">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-      <button class="button" type="submit">Send request</button>
+      <button class="button" type="submit">{{ s.formSubmit }}</button>
+      <p class="form__hint">{{ s.formConsentBefore }} <a href="{{ u.privacy }}">{{ s.privacyTitle }}</a>.</p>
     </form>
     {% else %}
     <div class="notice">
-      <h2>Online estimate requests are coming soon</h2>
-      <p>{% if business.phone or business.email %}In the meantime, reach us by phone or email.{% else %}Phone and email details will be posted here shortly.{% endif %}</p>
+      <h2>{{ s.formSoonHeading }}</h2>
+      <p>{% if business.phone or business.email %}{{ s.formSoonWithContact }}{% else %}{{ s.formSoonNoContact }}{% endif %}</p>
+      {% if business.phone or business.whatsapp %}<p class="notice__actions">{% set linkClass = "button button--ghost" %}{% include "components/contact-links.njk" %}</p>{% endif %}
     </div>
     {% endif %}
   </div>
 
   <aside class="area-card" aria-labelledby="details-heading">
-    <h2 id="details-heading">Contact details</h2>
+    <h2 id="details-heading">{{ s.detailsHeading }}</h2>
     <dl class="contact-details">
-      {% if business.phone %}<dt>Phone</dt><dd><a href="tel:{{ business.phone | replace(' ', '') }}">{{ business.phone }}</a></dd>{% endif %}
-      {% if business.email %}<dt>Email</dt><dd><a href="mailto:{{ business.email }}">{{ business.email }}</a></dd>{% endif %}
-      {% if business.hours %}<dt>Hours</dt><dd>{{ business.hours }}</dd>{% endif %}
-      <dt>Based in</dt><dd>{{ business.city }}</dd>
-      <dt>Service area</dt><dd>{{ business.serviceArea }}</dd>
+      {% if business.phone %}<dt>{{ s.phone }}</dt><dd><a href="tel:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.phone }}</a>{% if business.textMessages %} · <a href="sms:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ s.text }}</a><br><small class="muted">{{ s.ratesApply }}</small>{% endif %}</dd>{% endif %}
+      {% if business.whatsapp %}<dt>{{ s.whatsapp }}</dt><dd><a href="https://wa.me/{{ business.whatsapp | replace(' ', '') | replace('+', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.whatsapp }}</a></dd>{% endif %}
+      {% if business.email %}<dt>{{ s.email }}</dt><dd><a href="mailto:{{ business.email }}">{{ business.email }}</a></dd>{% endif %}
+      {% if hours %}<dt>{{ s.hours }}</dt><dd>{{ hours }}</dd>{% endif %}
+      <dt>{{ s.basedIn }}</dt><dd>{{ business.city }}</dd>
+      <dt>{{ s.serviceAreaLabel }}</dt><dd>{{ area }} · <a href="{{ u.area }}">{{ s.areaLink }}</a></dd>
     </dl>
   </aside>
 </div>

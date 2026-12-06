@@ -1,0 +1,54 @@
+{
+  "list": [
+    {
+      "title": "Desocupación de casas",
+      "icon": "house",
+      "summary": "Casas completas, cuartos, garajes, áticos y cobertizos.",
+      "description": "¿Se muda, se cambia a algo más pequeño, está resolviendo una herencia o entregando una casa de renta? Usted nos dice qué se queda y nosotros sacamos lo demás, desde un garaje lleno hasta una casa entera.",
+      "includes": [
+        "Casas completas o cuartos individuales",
+        "Garajes, áticos, cobertizos y patios",
+        "Herencias y mudanzas",
+        "Retiro de muebles y electrodomésticos"
+      ],
+      "detailKey": "estate"
+    },
+    {
+      "title": "Desocupación de negocios",
+      "icon": "business",
+      "summary": "Oficinas, tiendas y restaurantes, en el horario que le convenga.",
+      "description": "¿Va a cerrar, cambiarse de local o remodelar? Retiramos muebles, exhibidores, equipo e inventario sobrante, y dejamos el local listo para el próximo inquilino.",
+      "includes": [
+        "Muebles y cubículos de oficina",
+        "Exhibidores y estantería de tiendas",
+        "Inventario sobrante y cajas de archivo",
+        "Desocupación al terminar el contrato de renta"
+      ]
+    },
+    {
+      "title": "Desocupación industrial",
+      "icon": "industrial",
+      "summary": "Almacenes, talleres, patios y obras.",
+      "description": "Espacios grandes, montones grandes. Sacamos tarimas, racks, chatarra y escombro de almacenes, talleres, patios y obras, y dejamos el piso barrido.",
+      "includes": [
+        "Almacenes y talleres",
+        "Tarimas, racks y estantería",
+        "Chatarra y escombro en general",
+        "Limpieza de patios y terrenos"
+      ]
+    },
+    {
+      "title": "Desocupación de bodegas",
+      "icon": "storage",
+      "summary": "Vacíe su bodega y deje de pagar renta.",
+      "description": "Deje de pagar renta por una bodega (storage) que no usa. La vaciamos, apartamos lo que usted quiera conservar y la dejamos barrida para que pueda entregarla. Antes le pediremos el contrato de renta o los papeles de la herencia, para confirmar que la unidad es suya.",
+      "includes": [
+        "Desocupación total o parcial",
+        "Apartamos lo que quiera conservar",
+        "Bodegas heredadas, con los papeles de la herencia",
+        "Unidades de cualquier tamaño"
+      ],
+      "detailKey": "storage"
+    }
+  ]
+}

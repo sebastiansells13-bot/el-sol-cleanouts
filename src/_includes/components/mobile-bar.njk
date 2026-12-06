@@ -1,0 +1,11 @@
+{#- Phone-width quick-contact bar fixed to the bottom of the screen. Hidden on
+    the contact page (the form is right there) and from 48rem up. Call/Text
+    appear only once business.phone (and textMessages) are set. -#}
+{%- if pageKey != "contact" -%}
+{%- set phoneHref = business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') -%}
+<nav class="mobile-bar" aria-label="{{ s.mobileBarLabel }}">
+  {% if business.phone %}<a class="mobile-bar__link" href="tel:{{ phoneHref }}">{{ s.callShort }}</a>{% endif %}
+  {% if business.phone and business.textMessages %}<a class="mobile-bar__link" href="sms:{{ phoneHref }}">{{ s.textShort }}</a>{% endif %}
+  <a class="mobile-bar__link mobile-bar__link--primary" href="{{ urls[lang].contact }}">{{ s.estimateShort }}</a>
+</nav>
+{%- endif -%}
