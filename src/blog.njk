@@ -1,20 +1,28 @@
 ---
 layout: layouts/page.njk
-title: News
-description: News and updates from El Sol Cleanouts in Las Cruces, NM.
-permalink: /blog/
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ '/es' if lang == 'es' else '' }}/blog/"
+eleventyComputed:
+  title: "{{ strings[lang].newsTitle }}"
+  description: "{{ strings[lang].newsDescription }}"
 ---
+{%- set s = strings[lang] -%}
+{%- set p = "/es" if lang == "es" else "" -%}
 <header class="page-header">
   <div class="wrapper">
-    <h1>News</h1>
+    <h1>{{ s.newsTitle }}</h1>
   </div>
 </header>
 <div class="wrapper section">
   <ul class="post-list">
-    {% for post in collections.posts | reverse %}
+    {% for post in collections.posts | byLang(lang) | reverse %}
     <li>
       <a href="{{ post.url }}">{{ post.data.title }}</a><br>
-      <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+      <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate(lang) }}</time>
     </li>
     {% endfor %}
   </ul>

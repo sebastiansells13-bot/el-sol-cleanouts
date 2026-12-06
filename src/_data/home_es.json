@@ -1,0 +1,23 @@
+{
+  "heroEyebrow": "Las Cruces, Nuevo México",
+  "heroHeading": "Un nuevo comienzo, desde cero.",
+  "heroText": "El Sol desocupa casas, negocios, espacios industriales y bodegas (storage), para que usted pueda dedicarse a lo que importa.",
+  "ctaLabel": "Pida una cotización",
+  "stepsHeading": "Cómo funciona",
+  "steps": [
+    {
+      "title": "Cuéntenos sobre el trabajo",
+      "text": "Llámenos, escríbanos o envíe el formulario con lo que hay que sacar y dónde está. Las fotos ayudan."
+    },
+    {
+      "title": "Reciba una cotización clara",
+      "text": "Le damos el precio por adelantado, según la cantidad de cosas y el tiempo que tomará."
+    },
+    {
+      "title": "Nosotros lo desocupamos",
+      "text": "Nuestro equipo llega el día que usted elija, saca todo y deja el espacio barrido."
+    }
+  ],
+  "closingHeading": "¿Listo para empezar de nuevo?",
+  "closingText": "Díganos qué hay que sacar. Le responderemos con una cotización."
+}

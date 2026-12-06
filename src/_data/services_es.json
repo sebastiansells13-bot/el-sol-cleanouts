@@ -1,0 +1,52 @@
+{
+  "list": [
+    {
+      "title": "Desocupación de casas",
+      "icon": "house",
+      "summary": "Casas completas, cuartos, garajes, áticos y cobertizos.",
+      "description": "¿Se muda, se cambia a algo más pequeño, está resolviendo una herencia o preparando una casa de renta para el próximo inquilino? Sacamos todo lo que usted ya no quiere conservar, desde un garaje lleno hasta una casa entera, para que pueda enfocarse en lo que sigue.",
+      "includes": [
+        "Casas completas o cuartos individuales",
+        "Garajes, áticos, cobertizos y patios",
+        "Herencias y mudanzas",
+        "Retiro de muebles y electrodomésticos"
+      ]
+    },
+    {
+      "title": "Desocupación de negocios",
+      "icon": "business",
+      "summary": "Oficinas, tiendas y restaurantes, en el horario que le convenga.",
+      "description": "¿Va a cerrar, cambiarse de local o remodelar? Retiramos muebles, exhibidores, equipo e inventario sobrante de oficinas y locales comerciales, trabajando en su horario para que el espacio quede listo para lo que sigue.",
+      "includes": [
+        "Muebles y cubículos de oficina",
+        "Exhibidores y estantería de tiendas",
+        "Inventario sobrante y cajas de archivo",
+        "Desocupación al terminar el contrato de renta"
+      ]
+    },
+    {
+      "title": "Desocupación industrial",
+      "icon": "industrial",
+      "summary": "Almacenes, talleres, patios y obras.",
+      "description": "Los espacios grandes necesitan un equipo capaz de manejar mucho volumen. Desocupamos almacenes, talleres, patios y obras: tarimas, racks, chatarra y escombro en general, y dejamos el lugar barrido y listo.",
+      "includes": [
+        "Almacenes y talleres",
+        "Tarimas, racks y estantería",
+        "Chatarra y escombro en general",
+        "Limpieza de patios y terrenos"
+      ]
+    },
+    {
+      "title": "Desocupación de bodegas (storage)",
+      "icon": "storage",
+      "summary": "Vacíe su bodega (storage) rápido y deje de pagar renta.",
+      "description": "Ya sea una bodega que tiene desde hace años o una que heredó, sacamos todo, apartamos lo que usted quiera conservar y dejamos la unidad vacía para que pueda entregarla.",
+      "includes": [
+        "Desocupación total o parcial",
+        "Apartamos lo que quiera conservar",
+        "Bodegas abandonadas o heredadas",
+        "Unidades de cualquier tamaño"
+      ]
+    }
+  ]
+}

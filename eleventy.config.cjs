@@ -5,7 +5,6 @@ const pluginRss = require("@11ty/eleventy-plugin-rss").default;
 const pluginNavigation = require("@11ty/eleventy-navigation");
 const markdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
-const sitemap = require("@quasibit/eleventy-plugin-sitemap");
 const { HtmlBasePlugin } = require("@11ty/eleventy");
 const { imageSize } = require("./lib/image-size.cjs");
 
@@ -36,12 +35,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(pluginNavigation);
-  eleventyConfig.addPlugin(sitemap, {
-    sitemap: {
-      // Set this to the client's real production domain before launch.
-      hostname: "https://sebastiansells13-bot.github.io/el-sol-cleanouts",
-    },
-  });
 
   eleventyConfig.setUseGitIgnore(false);
   eleventyConfig.ignores.add("**/.DS_Store");
@@ -52,8 +45,15 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addLayoutAlias("page", "layouts/page.njk");
   eleventyConfig.addLayoutAlias("post", "layouts/post.njk");
 
-  eleventyConfig.addFilter("readableDate", (dateObj) =>
-    DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("dd LLL yyyy")
+  eleventyConfig.addFilter("readableDate", (dateObj, lang = "en") =>
+    DateTime.fromJSDate(dateObj, { zone: "utc" })
+      .setLocale(lang)
+      .toFormat(lang === "es" ? "d 'de' LLLL 'de' yyyy" : "LLLL d, yyyy")
+  );
+
+  // Posts in one language (posts default to "en"; src/posts/es/ sets "es").
+  eleventyConfig.addFilter("byLang", (items, lang = "en") =>
+    (items || []).filter((item) => (item.data.lang || "en") === lang)
   );
 
   // https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string

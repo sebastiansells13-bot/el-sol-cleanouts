@@ -22,6 +22,22 @@ You can update the site's text without touching any code.
 - **News Posts:** announcements and finished jobs. Add a title, date, short description,
   optional cover photo, and the text.
 
+### English and Spanish
+
+The site has an English version and a Spanish version (`/es/`). Visitors switch with the
+**Español / English** button in the menu.
+
+- Sections marked **(Español)**, like **Home Page (Español)**, **Services (Español)**,
+  **About Page (Español)** and **FAQ (Español)**, hold the Spanish text. When you change
+  something in English, make the same change in the Spanish section, or the two
+  versions will drift apart.
+- In **Business Info**, the fields marked "(Spanish)" are the Spanish tagline, service
+  area and hours. Phone, email and social links are shared by both versions.
+- **News Posts (Español)** holds Spanish posts. To link a post with its translation, give
+  both the same **Translation Key** (for example `launch`). The language button then
+  jumps between them.
+- Nothing is translated automatically. Whatever you type is what visitors see.
+
 The **Formspree Form ID** field turns on the estimate request form on the Contact page.
 Leave it for your developer to set up.
 

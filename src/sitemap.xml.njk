@@ -3,4 +3,18 @@ permalink: /sitemap.xml
 layout: null
 eleventyExcludeFromCollections: true
 ---
-{% sitemap collections.all %}
+{#- Hand-rolled instead of @quasibit/eleventy-plugin-sitemap: that plugin reads
+    templateContent of paginated templates too early, and every page here is
+    paginated over `languages` to build its /es/ twin. htmlBaseUrl adds the
+    GitHub Pages path prefix (if any) and makes the URL absolute. -#}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+{%- if item.url and not item.data.eleventyExcludeFromCollections %}
+  <url>
+    <loc>{{ item.url | htmlBaseUrl(metadata.origin) }}</loc>
+    <lastmod>{{ item.date | htmlDateString }}</lastmod>
+  </url>
+{%- endif %}
+{%- endfor %}
+</urlset>

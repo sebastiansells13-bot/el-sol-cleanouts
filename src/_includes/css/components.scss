@@ -59,6 +59,19 @@
   flex: none;
 }
 
+// Language switch: a small outlined pill at the end of the nav.
+.site-header nav .lang-switch a {
+  border: 2px solid $color-text;
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+
+  &:hover {
+    background: $color-text;
+    color: $color-on-dark;
+    border-color: $color-text;
+  }
+}
+
 // ---------- Buttons ----------
 .button {
   display: inline-block;

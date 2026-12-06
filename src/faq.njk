@@ -1,18 +1,27 @@
 ---
 layout: layouts/page.njk
-title: FAQ
-description: Answers to common questions about cleanouts with El Sol in Las Cruces, NM.
-permalink: /faq/
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ '/es' if lang == 'es' else '' }}/faq/"
+eleventyComputed:
+  title: "{{ strings[lang].faqTitle }}"
+  description: "{{ strings[lang].faqDescription }}"
 ---
+{%- set s = strings[lang] -%}
+{%- set p = "/es" if lang == "es" else "" -%}
+{%- set fq = faq_es if lang == "es" else faq -%}
 <header class="page-header">
   <div class="wrapper">
-    <h1>Frequently asked questions</h1>
-    <p class="page-header__lede">Don't see your question here? <a href="/contact/">Get in touch</a>.</p>
+    <h1>{{ s.faqHeading }}</h1>
+    <p class="page-header__lede">{{ s.faqLedeBefore }} <a href="{{ p }}/contact/">{{ s.faqLedeLink }}</a>.</p>
   </div>
 </header>
 
 <div class="wrapper faq section">
-  {% for item in faq.list %}
+  {% for item in fq.list %}
   <details class="faq__item"{% if loop.first %} open{% endif %}>
     <summary>{{ item.question }}</summary>
     <p>{{ item.answer }}</p>

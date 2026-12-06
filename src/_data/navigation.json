@@ -1,8 +1,18 @@
-[
-  { "text": "Home", "url": "/" },
-  { "text": "Services", "url": "/services/" },
-  { "text": "About", "url": "/about/" },
-  { "text": "FAQ", "url": "/faq/" },
-  { "text": "News", "url": "/blog/" },
-  { "text": "Contact", "url": "/contact/" }
-]
+{
+  "en": [
+    { "text": "Home", "url": "/" },
+    { "text": "Services", "url": "/services/" },
+    { "text": "About", "url": "/about/" },
+    { "text": "FAQ", "url": "/faq/" },
+    { "text": "News", "url": "/blog/" },
+    { "text": "Contact", "url": "/contact/" }
+  ],
+  "es": [
+    { "text": "Inicio", "url": "/es/" },
+    { "text": "Servicios", "url": "/es/services/" },
+    { "text": "Nosotros", "url": "/es/about/" },
+    { "text": "Preguntas", "url": "/es/faq/" },
+    { "text": "Noticias", "url": "/es/blog/" },
+    { "text": "Contacto", "url": "/es/contact/" }
+  ]
+}

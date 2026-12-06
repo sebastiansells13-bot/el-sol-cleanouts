@@ -3,7 +3,7 @@ layout: layouts/base.njk
 ---
 <article class="wrapper post section prose">
   <h1>{{ title }}</h1>
-  <time datetime="{{ date | htmlDateString }}">{{ date | readableDate }}</time>
+  <time datetime="{{ date | htmlDateString }}">{{ date | readableDate(lang) }}</time>
   {% if image %}<img src="{{ image }}" alt="" {% imageSize image %} fetchpriority="high">{% endif %}
   <div class="post-body">
     {{ content | safe }}

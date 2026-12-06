@@ -1,24 +1,28 @@
+{%- set p = "/es" if lang == "es" else "" -%}
+{%- set svc = services_es if lang == "es" else services -%}
+{%- set tagline = business.taglineEs if (lang == "es" and business.taglineEs) else business.tagline -%}
+{%- set area = business.serviceAreaEs if (lang == "es" and business.serviceAreaEs) else business.serviceArea -%}
 <footer class="site-footer">
   {% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}
   <div class="site-footer__inner">
     <div class="wrapper site-footer__grid">
       <div>
         <p class="site-footer__brand">{% include "components/logo-mark.njk" %} {{ business.name }}</p>
-        <p>{{ business.tagline }}</p>
+        <p>{{ tagline }}</p>
       </div>
       <div>
-        <h2 class="site-footer__heading">Contact</h2>
+        <h2 class="site-footer__heading">{{ s.footerContact }}</h2>
         <ul class="site-footer__list">
           {% if business.phone %}<li><a href="tel:{{ business.phone | replace(' ', '') }}">{{ business.phone }}</a></li>{% endif %}
           {% if business.email %}<li><a href="mailto:{{ business.email }}">{{ business.email }}</a></li>{% endif %}
-          <li>{{ business.serviceArea }}</li>
-          <li><a href="/contact/">Request an estimate</a></li>
+          <li>{{ area }}</li>
+          <li><a href="{{ p }}/contact/">{{ s.requestEstimate }}</a></li>
         </ul>
       </div>
       <div>
-        <h2 class="site-footer__heading">Services</h2>
+        <h2 class="site-footer__heading">{{ s.footerServices }}</h2>
         <ul class="site-footer__list">
-          {% for service in services.list %}<li><a href="/services/#{{ service.title | slugify }}">{{ service.title }}</a></li>{% endfor %}
+          {% for service in svc.list %}<li><a href="{{ p }}/services/#{{ service.title | slugify }}">{{ service.title }}</a></li>{% endfor %}
         </ul>
       </div>
     </div>

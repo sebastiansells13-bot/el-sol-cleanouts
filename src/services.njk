@@ -1,22 +1,32 @@
 ---
 layout: layouts/page.njk
-title: Services
-description: House, business, industrial and storage unit cleanouts in Las Cruces, NM.
-permalink: /services/
+pagination:
+  data: languages
+  size: 1
+  alias: lang
+  addAllPagesToCollections: true
+permalink: "{{ '/es' if lang == 'es' else '' }}/services/"
+eleventyComputed:
+  title: "{{ strings[lang].servicesTitle }}"
+  description: "{{ strings[lang].servicesDescription }}"
 ---
+{%- set s = strings[lang] -%}
+{%- set p = "/es" if lang == "es" else "" -%}
+{%- set svc = services_es if lang == "es" else services -%}
 <header class="page-header">
   <div class="wrapper">
-    <h1>Cleanout services</h1>
-    <p class="page-header__lede">Whatever the space and whatever is in it, El Sol clears it out and leaves it ready for what's next.</p>
+    <h1>{{ s.servicesPageHeading }}</h1>
+    <p class="page-header__lede">{{ s.servicesPageLede }}</p>
   </div>
 </header>
 
 <div class="wrapper service-list">
-  {% for service in services.list %}
-  <section class="service-detail" id="{{ service.title | slugify }}" aria-labelledby="{{ service.title | slugify }}-heading">
+  {% for service in svc.list %}
+  {%- set sid = service.title | slugify %}
+  <section class="service-detail" id="{{ sid }}" aria-labelledby="{{ sid }}-heading">
     <div class="service-detail__icon">{% set iconName = service.icon %}{% include "components/icon.njk" %}</div>
     <div>
-      <h2 id="{{ service.title | slugify }}-heading">{{ service.title }}</h2>
+      <h2 id="{{ sid }}-heading">{{ service.title }}</h2>
       <p>{{ service.description }}</p>
       {% if service.includes.length %}
       <ul class="checklist">

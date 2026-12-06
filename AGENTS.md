@@ -21,7 +21,8 @@ Keep it up to date as the site diverges from the template.
 Client: **El Sol Cleanouts**, a new house, business, industrial and storage-unit
 cleanout company in Las Cruces, NM. No custom domain yet: the site is served from
 `https://sebastiansells13-bot.github.io/el-sol-cleanouts/` (empty `CNAME`). When a domain is
-bought, set `CNAME`, the sitemap `hostname` in `eleventy.config.cjs`, and `metadata.url`.
+bought, set `CNAME`, `metadata.url` and `metadata.origin` (the sitemap and hreflang links
+are built from `origin`; the feed and JSON-LD from `url`).
 
 - `src/_data/business.json` owns the business name, contact details, hours, service
   area, Formspree ID and social links. Templates hide any blank field. Never fill in a
@@ -35,6 +36,27 @@ bought, set `CNAME`, the sitemap `hostname` in `eleventy.config.cjs`, and `metad
 - Don't add unconfirmed claims: licensed/insured, "free" estimates, donation or recycling
   partners, years in business, reviews or testimonials. Add them only when the client
   confirms them.
+- **The site is bilingual (English at `/`, Spanish at `/es/`).** Every page template
+  is paginated over `src/_data/languages.json` (`alias: lang`,
+  `addAllPagesToCollections: true`), so one `.njk` file builds both `/services/` and
+  `/es/services/`. Interface text (headings, labels, form fields, nav) lives in
+  `src/_data/strings.json` (`en`/`es`) and `navigation.json` (`en`/`es`). It's template
+  text, not in the CMS. CMS copy has a Spanish twin file: `home_es.json`,
+  `services_es.json`, `about_es.json`, `faq_es.json`, plus `taglineEs`/`serviceAreaEs`/
+  `hoursEs` in `business.json` and `roleEs`/`bioEs` on crew members. Spanish news posts
+  live in `src/posts/es/` (directory data sets `lang: es` and an `/es/posts/` permalink).
+  A shared `translationKey` pairs a post with its translation for the header switch.
+  `base.njk` works out the other-language URL and the `hreflang` links.
+  When adding a page: paginate it the same way, add its strings to **both** languages
+  in `strings.json`, and add a nav entry to both lists. Build internal links with the
+  `p` prefix (`{{ p }}/contact/`), never a bare `/contact/`, or Spanish visitors
+  get bounced to English.
+- Spanish copy uses formal "usted" and border-region vocabulary: "cotización" (not
+  "presupuesto") for an estimate, "bodega (storage)" for a storage unit, "desocupar" for
+  a cleanout. Keep new copy consistent. Never machine-translate client edits. The
+  client writes both versions in the CMS.
+- The sitemap is a plain template (`src/sitemap.xml.njk`), not the sitemap plugin: the plugin breaks on
+  paginated templates.
 - The Organ Mountains SVG (`components/organ-mountains.njk`) is the brand's centerpiece.
   See [DESIGN.md](documentation/DESIGN.md) before changing it or the palette.
 

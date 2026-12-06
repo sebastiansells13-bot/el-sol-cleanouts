@@ -1,0 +1,9 @@
+{
+  "list": [
+    { "question": "¿Cuánto cuesta una desocupación?", "answer": "Depende de la cantidad de cosas que hay que sacar, qué tipo de cosas son y qué tan fácil es llegar al espacio. Envíenos una descripción o fotos y le daremos una cotización antes de empezar cualquier trabajo." },
+    { "question": "¿En qué zonas trabajan?", "answer": "Tenemos sede en Las Cruces y trabajamos en los alrededores. Si no está seguro de si llegamos a su zona, pregúntenos." },
+    { "question": "¿Tengo que estar presente durante la desocupación?", "answer": "No siempre. En muchos trabajos solo se necesita que alguien nos abra y nos indique qué se queda. Acordamos los detalles con usted al programar el servicio." },
+    { "question": "¿Qué pasa con las cosas que se llevan?", "answer": "Separamos las cosas mientras trabajamos. Lo que usted quiera conservar se aparta, y lo demás se lo llevamos para desecharlo." },
+    { "question": "¿Hay algo que no puedan llevarse?", "answer": "Los materiales peligrosos, como pintura, químicos, combustible y asbesto, requieren un manejo especial. Díganos qué tiene y le diremos qué podemos llevarnos." }
+  ]
+}

@@ -1,15 +1,16 @@
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">{{ s.skip }}</a>
 <header class="site-header">
   <div class="wrapper">
-    <a class="site-header__brand" href="/">
+    <a class="site-header__brand" href="{{ '/es/' if lang == 'es' else '/' }}">
       {% include "components/logo-mark.njk" %}
       <span>{{ business.name or metadata.title }}</span>
     </a>
-    <nav aria-label="Main">
+    <nav aria-label="{{ s.navLabel }}">
       <ul>
-        {% for item in navigation %}
+        {% for item in navigation[lang] %}
         <li><a href="{{ item.url }}"{% if page.url == item.url %} class="is-active" aria-current="page"{% endif %}>{{ item.text }}</a></li>
         {% endfor %}
+        <li class="lang-switch"><a href="{{ otherUrl }}" lang="{{ otherLang }}" hreflang="{{ otherLang }}" title="{{ s.switchTitle }}">{{ s.switchLabel }}</a></li>
       </ul>
     </nav>
   </div>
