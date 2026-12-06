@@ -1,9 +1,28 @@
 {
   "list": [
-    { "question": "How much does a cleanout cost?", "answer": "It depends on how much there is to remove, what kind of items they are, and how easy the space is to get to. Send us a description or photos and we'll give you an estimate before any work starts." },
-    { "question": "What areas do you serve?", "answer": "We're based in Las Cruces and serve the surrounding area. If you're not sure whether we come out to you, just ask." },
-    { "question": "Do I need to be there during the cleanout?", "answer": "Not always. Many jobs only need someone to let us in and point out anything that stays. We'll work out the details with you when we schedule." },
-    { "question": "What happens to the things you haul away?", "answer": "We sort items as we go. Anything you want to keep is set aside, and the rest is hauled away for disposal." },
-    { "question": "Is there anything you can't take?", "answer": "Hazardous materials such as paint, chemicals, fuel and asbestos need special handling. Let us know what you have and we'll tell you what we can take." }
+    {
+      "question": "How much does a cleanout cost?",
+      "answer": "It depends on how much there is to remove, what kind of items they are, and how easy the space is to get to. Send a description or a few photos and we'll give you an estimate before any work starts. If the job turns out different from what we discussed, we'll talk with you before the price changes."
+    },
+    {
+      "question": "Do I need to be there during the cleanout?",
+      "answer": "Not always. Many jobs only need someone to let us in and point out anything that stays. We'll work out the details with you when we schedule."
+    },
+    {
+      "question": "What areas do you serve?",
+      "answer": "We're based in Las Cruces and serve the surrounding area. If you're not sure whether we come out to you, just ask."
+    },
+    {
+      "question": "What happens to the things you haul away?",
+      "answer": "We sort items as we go. Anything you want to keep is set aside, and the rest is hauled away for disposal."
+    },
+    {
+      "question": "Is there anything you can't take?",
+      "answer": "Hazardous materials such as paint, chemicals, fuel, batteries and asbestos need special handling, and we may not be able to take them. Tell us what you have before we give you an estimate, so the job is planned correctly."
+    },
+    {
+      "question": "Can you clear out an estate or a storage unit that isn't in my name?",
+      "answer": "We need to know the items are yours to remove. For an estate, that means the personal representative or the heirs. For a storage unit, it means the renter or someone with the paperwork to act for them. We'll ask before we start."
+    }
   ]
 }

@@ -5,19 +5,21 @@ pagination:
   size: 1
   alias: lang
   addAllPagesToCollections: true
-permalink: "{{ '/es' if lang == 'es' else '' }}/about/"
+pageKey: about
+permalink: "{{ urls[lang].about }}"
 eleventyComputed:
   title: "{{ strings[lang].aboutTitle }}"
   description: "{{ strings[lang].aboutDescription }}"
 ---
 {%- set s = strings[lang] -%}
-{%- set p = "/es" if lang == "es" else "" -%}
+{%- set u = urls[lang] -%}
 {%- set ab = about_es if lang == "es" else about -%}
 <header class="page-header">
-  <div class="wrapper">
+  <div class="wrapper page-header__text">
     <h1>{{ ab.heading }}</h1>
     <p class="page-header__lede">{{ ab.intro }}</p>
   </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
 
 <div class="wrapper prose section">

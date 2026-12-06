@@ -18,7 +18,7 @@ eleventyExcludeFromCollections: true
     <link href="{{ absolutePostUrl }}{{ post.url }}"/>
     <updated>{{ post.date | dateToRfc3339 }}</updated>
     <id>{{ absolutePostUrl }}{{ post.url }}</id>
-    <content type="html">{{ post.templateContent | escape }}</content>
+    <content type="html">{{ post.content | transformWithHtmlBase(metadata.origin, post.url) | escape }}</content>
   </entry>
   {%- endfor %}
 </feed>

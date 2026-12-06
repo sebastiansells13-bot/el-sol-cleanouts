@@ -5,28 +5,31 @@ pagination:
   size: 1
   alias: lang
   addAllPagesToCollections: true
-permalink: "{{ '/es' if lang == 'es' else '' }}/services/"
+pageKey: services
+permalink: "{{ urls[lang].services }}"
 eleventyComputed:
   title: "{{ strings[lang].servicesTitle }}"
+  seoTitle: "{{ strings[lang].servicesSeoTitle }}"
   description: "{{ strings[lang].servicesDescription }}"
 ---
 {%- set s = strings[lang] -%}
-{%- set p = "/es" if lang == "es" else "" -%}
+{%- set u = urls[lang] -%}
 {%- set svc = services_es if lang == "es" else services -%}
 <header class="page-header">
-  <div class="wrapper">
+  <div class="wrapper page-header__text">
     <h1>{{ s.servicesPageHeading }}</h1>
     <p class="page-header__lede">{{ s.servicesPageLede }}</p>
   </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
 
 <div class="wrapper service-list">
   {% for service in svc.list %}
-  {%- set sid = service.title | slugify %}
-  <section class="service-detail" id="{{ sid }}" aria-labelledby="{{ sid }}-heading">
+  {%- set sid = service.title | slugify or ("service-" + loop.index) %}
+  <section class="service-detail" id="{{ sid }}">
     <div class="service-detail__icon">{% set iconName = service.icon %}{% include "components/icon.njk" %}</div>
     <div>
-      <h2 id="{{ sid }}-heading">{{ service.title }}</h2>
+      <h2>{{ service.title }}</h2>
       <p>{{ service.description }}</p>
       {% if service.includes.length %}
       <ul class="checklist">

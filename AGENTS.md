@@ -36,27 +36,46 @@ are built from `origin`; the feed and JSON-LD from `url`).
 - Don't add unconfirmed claims: licensed/insured, "free" estimates, donation or recycling
   partners, years in business, reviews or testimonials. Add them only when the client
   confirms them.
-- **The site is bilingual (English at `/`, Spanish at `/es/`).** Every page template
-  is paginated over `src/_data/languages.json` (`alias: lang`,
-  `addAllPagesToCollections: true`), so one `.njk` file builds both `/services/` and
-  `/es/services/`. Interface text (headings, labels, form fields, nav) lives in
-  `src/_data/strings.json` (`en`/`es`) and `navigation.json` (`en`/`es`). It's template
-  text, not in the CMS. CMS copy has a Spanish twin file: `home_es.json`,
+- **The site is bilingual (English at `/`, Spanish at `/es/`, with Spanish slugs:
+  `/es/servicios/`, `/es/nosotros/`, `/es/preguntas/`, `/es/noticias/`, `/es/contacto/`,
+  `/es/privacidad/`).** `src/_data/urls.json` is the one map of every page's URL in
+  both languages. Each page template is paginated over `src/_data/languages.json`
+  (`alias: lang`, `addAllPagesToCollections: true`), declares a `pageKey`, and sets
+  `permalink: "{{ urls[lang].<pageKey> }}"`. Links use `urls[lang].<key>` (templates
+  set `u = urls[lang]`), never a hardcoded path. `base.njk` uses `pageKey` to find the
+  other-language URL for the switch and `hreflang`. Interface text lives in
+  `src/_data/strings.json` (`en`/`es`) and `navigation.json` (keys into urls.json).
+  It's template text, not in the CMS. CMS copy has a Spanish twin file: `home_es.json`,
   `services_es.json`, `about_es.json`, `faq_es.json`, plus `taglineEs`/`serviceAreaEs`/
-  `hoursEs` in `business.json` and `roleEs`/`bioEs` on crew members. Spanish news posts
-  live in `src/posts/es/` (directory data sets `lang: es` and an `/es/posts/` permalink).
-  A shared `translationKey` pairs a post with its translation for the header switch.
-  `base.njk` works out the other-language URL and the `hreflang` links.
-  When adding a page: paginate it the same way, add its strings to **both** languages
-  in `strings.json`, and add a nav entry to both lists. Build internal links with the
-  `p` prefix (`{{ p }}/contact/`), never a bare `/contact/`, or Spanish visitors
-  get bounced to English.
+  `hoursEs` in `business.json`, `roleEs`/`bioEs` on crew members, and `altEs`/`captionEs`
+  on gallery photos. Spanish news posts live in `src/posts/es/` (directory data sets
+  `lang: es` and an `/es/noticias/` permalink). A shared `translationKey` pairs a post
+  with its translation. A post without a twin gets a switch link to the other news page
+  but no `hreflang`.
+  To add a page: add its key to both languages in `urls.json`, paginate it the same way,
+  add its strings to **both** languages in `strings.json`, and add a nav entry if needed.
 - Spanish copy uses formal "usted" and border-region vocabulary: "cotización" (not
   "presupuesto") for an estimate, "bodega (storage)" for a storage unit, "desocupar" for
   a cleanout. Keep new copy consistent. Never machine-translate client edits. The
   client writes both versions in the CMS.
-- The sitemap is a plain template (`src/sitemap.xml.njk`), not the sitemap plugin: the plugin breaks on
-  paginated templates.
+- `src/privacy.njk` is a privacy notice describing exactly what the site does: the
+  Formspree form, and no analytics, cookies or ads. Adding any third-party service
+  (analytics, maps, embeds, fonts from a CDN) means updating it in both languages.
+- Storage-unit and estate copy says the crew confirms the customer has the right to clear
+  the unit or estate (rental agreement or estate paperwork). Keep that if the copy is
+  rewritten. A persona legal review flagged clearing "abandoned" units as a risk.
+- `gallery.json` (CMS "Job Photos") and the hero `trust` list render only real,
+  client-supplied content. The gallery section is hidden while the list is empty. Never
+  seed either with stock photos or unconfirmed claims.
+- Phone-based buttons (Call, Text, WhatsApp) come from `components/contact-links.njk`
+  and appear only when `phone`, `textMessages` and `whatsapp` are set in `business.json`.
+- Focus rings: the global terracotta outline is swapped for cream on the CTA band and
+  sun gold on dark plum (end of `components.scss`). Keep that if you add a new dark or
+  accent-colored section.
+- The sitemap (`src/sitemap.xml.njk`) and `robots.txt` are plain templates that build
+  absolute URLs with `htmlBaseUrl(metadata.origin)`. The sitemap plugin is not used,
+  because it breaks on paginated templates. `check-publish` fails if either still says
+  `example.com`.
 - The Organ Mountains SVG (`components/organ-mountains.njk`) is the brand's centerpiece.
   See [DESIGN.md](documentation/DESIGN.md) before changing it or the palette.
 

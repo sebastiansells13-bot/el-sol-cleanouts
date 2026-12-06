@@ -1,10 +1,19 @@
 {
   "heading": "Sobre El Sol",
-  "intro": "El Sol es una empresa de desocupación y limpieza con sede en Las Cruces, Nuevo México, y lleva el nombre del sol que sale cada mañana sobre las montañas Organ.",
-  "body": "<p>Cada desocupación es un nuevo comienzo: una casa lista para vender, un local listo para su próximo inquilino, una bodega que por fin puede dejar de pagar. Nuestro trabajo es ayudarle a llegar ahí con el menor estrés posible.</p><p>Llegamos cuando decimos que vamos a llegar, le damos un precio claro por adelantado y dejamos el espacio limpio. Ya sea un solo garaje o un almacén entero, tratamos cada trabajo, y todo lo que hay en él, con cuidado.</p>",
+  "intro": "El Sol es un equipo de desocupación de Las Cruces, y lleva el nombre del sol que sale cada mañana sobre las montañas Organ.",
+  "body": "<p>Cada desocupación es un nuevo comienzo: una casa lista para vender, un local listo para su próximo inquilino, una bodega que por fin puede dejar de pagar. Nuestro trabajo es ayudarle a llegar ahí con el menor estrés posible.</p><p>Las Cruces es nuestro hogar. Le damos un horario de llegada claro y un precio directo antes de empezar, y si algo del trabajo cambia, le avisamos antes de que cambie el precio. Ya sea un solo garaje o un almacén entero, dejamos el espacio barrido y listo para lo que sigue.</p>",
   "values": [
-    { "title": "Locales", "text": "Con sede en Las Cruces, trabajando en la comunidad donde vivimos." },
-    { "title": "Claros", "text": "Una cotización clara antes de empezar, sin sorpresas." },
-    { "title": "Cuidadosos", "text": "Apartamos lo que usted quiera conservar y respetamos su espacio." }
+    {
+      "title": "De aquí",
+      "text": "Con sede en Las Cruces, trabajando en la comunidad donde vivimos."
+    },
+    {
+      "title": "Precios claros",
+      "text": "Una cotización clara antes de empezar. Si el trabajo cambia, le avisamos primero."
+    },
+    {
+      "title": "Usted decide",
+      "text": "Usted nos dice qué se queda; lo demás se va."
+    }
   ]
 }

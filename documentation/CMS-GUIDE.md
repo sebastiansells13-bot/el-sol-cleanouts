@@ -10,13 +10,23 @@ You can update the site's text without touching any code.
 ## 2. What you can edit
 
 - **Business Info:** business name, phone, email, hours, service area, social links.
-  Phone, email and hours only appear on the site once you fill them in.
+  Phone, email and hours only appear on the site once you fill them in. Turn on
+  **Accepts Text Messages** to add a "Text" button next to the phone number, and fill in
+  **WhatsApp Number** to add a WhatsApp button. Add your **Google Business Profile** link
+  under Social Links once it's set up.
+- **Home Page → Trust Points:** the short facts under the main buttons. Only add things
+  that are true and you can back up. Add "Licensed & insured" or "Free estimates" only
+  once they are.
 - **Home Page:** the big headline, intro, the "How it works" steps, and the banner
   at the bottom of each page.
 - **Services:** the four cleanout types. Each has a short summary (home page card), a
   full description and bullet points (Services page), and an icon.
 - **About Page:** your intro, story, and the three "What you can count on" points.
 - **FAQ:** add, edit, reorder or remove questions.
+- **Job Photos:** before/after or finished-job photos. The "Recent jobs" section on the
+  home page appears once you add the first photo. Only use photos of your own jobs, and
+  ask the customer first. Fill in the photo description, which is read aloud to visitors
+  who can't see the image.
 - **Crew:** optional. Add team members with a photo and short bio, and they appear on
   the About page.
 - **News Posts:** announcements and finished jobs. Add a title, date, short description,
@@ -36,6 +46,8 @@ The site has an English version and a Spanish version (`/es/`). Visitors switch 
 - **News Posts (Español)** holds Spanish posts. To link a post with its translation, give
   both the same **Translation Key** (for example `launch`). The language button then
   jumps between them.
+- The Spanish pages have Spanish web addresses (`/es/servicios/`, `/es/contacto/` and
+  so on). Ask your developer if you want one changed.
 - Nothing is translated automatically. Whatever you type is what visitors see.
 
 The **Formspree Form ID** field turns on the estimate request form on the Contact page.
@@ -62,3 +74,11 @@ don't see them right away.
 
 If something looks wrong after saving, contact your developer rather than editing files
 directly on GitHub.
+
+## 6. Privacy notice
+
+The site has a privacy notice (linked in the footer and under the estimate form). It
+describes exactly what the site does today: the estimate form is processed by Formspree,
+and the site has no ads, analytics or cookies. If you ever want to add something like
+Google Analytics, a chat widget or an embedded map, ask your developer. The notice has to
+be updated first.

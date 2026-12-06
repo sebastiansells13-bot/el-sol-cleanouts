@@ -8,4 +8,4 @@ layout: layouts/post.njk
 ---
 El Sol Cleanouts ya está aceptando trabajos en Las Cruces y sus alrededores.
 
-Desocupamos casas, negocios, espacios industriales y bodegas, desde un solo garaje hasta un almacén entero. Si tiene un espacio que necesita vaciar, [comuníquese con nosotros](/es/contact/) y le daremos una cotización.
+Desocupamos casas, negocios, espacios industriales y bodegas, desde un solo garaje hasta un almacén entero. Si tiene un espacio que necesita vaciar, [mándenos una descripción o unas fotos](/es/contacto/) y le daremos una cotización.

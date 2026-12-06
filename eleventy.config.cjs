@@ -68,7 +68,10 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("slugify", (str) => {
     if (!str) return "";
-    return str
+    // Strip accents first so "Desocupación" → "desocupacion", not "desocupaci-n".
+    return String(str)
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/['’]/g, "")
       .replace(/[^a-z0-9]+/g, "-")

@@ -1,4 +1,4 @@
 {
   "lang": "es",
-  "permalink": "/es/posts/{{ page.fileSlug }}/"
+  "permalink": "/es/noticias/{{ page.fileSlug }}/"
 }

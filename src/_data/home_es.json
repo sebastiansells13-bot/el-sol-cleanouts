@@ -1,23 +1,29 @@
 {
   "heroEyebrow": "Las Cruces, Nuevo México",
-  "heroHeading": "Un nuevo comienzo, desde cero.",
-  "heroText": "El Sol desocupa casas, negocios, espacios industriales y bodegas (storage), para que usted pueda dedicarse a lo que importa.",
+  "heroHeading": "Desocupación en Las Cruces, de principio a fin.",
+  "heroText": "Desocupamos casas, negocios, almacenes y bodegas (storage) en todo Las Cruces. Usted nos dice qué se va; nosotros lo sacamos.",
   "ctaLabel": "Pida una cotización",
+  "trust": [
+    "Con sede en Las Cruces",
+    "Precio antes de empezar",
+    "English y español"
+  ],
   "stepsHeading": "Cómo funciona",
   "steps": [
     {
       "title": "Cuéntenos sobre el trabajo",
-      "text": "Llámenos, escríbanos o envíe el formulario con lo que hay que sacar y dónde está. Las fotos ayudan."
+      "text": "Llámenos, mándenos un mensaje o envíe el formulario con lo que hay que sacar y dónde está. Unas fotos nos ayudan a darle precio."
     },
     {
       "title": "Reciba una cotización clara",
-      "text": "Le damos el precio por adelantado, según la cantidad de cosas y el tiempo que tomará."
+      "text": "Le damos el precio antes de empezar, según lo que hay y el tiempo que tomará."
     },
     {
       "title": "Nosotros lo desocupamos",
-      "text": "Nuestro equipo llega el día que usted elija, saca todo y deja el espacio barrido."
+      "text": "El día que acordemos, sacamos todo y dejamos el espacio barrido."
     }
   ],
-  "closingHeading": "¿Listo para empezar de nuevo?",
-  "closingText": "Díganos qué hay que sacar. Le responderemos con una cotización."
+  "galleryHeading": "Trabajos recientes",
+  "closingHeading": "Díganos qué hay que sacar.",
+  "closingText": "Mándenos una descripción breve o unas fotos. Le responderemos con una cotización."
 }

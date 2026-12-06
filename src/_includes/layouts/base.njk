@@ -2,21 +2,26 @@
 {%- set s = strings[lang] -%}
 {%- set otherLang = "en" if lang == "es" else "es" -%}
 {#- URL of this page in the other language. Pages built from the shared
-    templates mirror each other under /es/; posts pair up by translationKey
-    and fall back to the other language's news page. -#}
+    templates name their pageKey (see urls.json); posts pair up by
+    translationKey and otherwise fall back to the other language's news page,
+    in which case no hreflang is emitted (it isn't a translation). -#}
+{%- set isPost = tags and "posts" in tags -%}
+{%- set hasTwin = true -%}
 {%- if translationUrl -%}
   {%- set otherUrl = translationUrl -%}
-{%- elif tags and "posts" in tags -%}
-  {%- set otherUrl = ("/blog/" if lang == "es" else "/es/blog/") -%}
+{%- elif isPost -%}
+  {%- set otherUrl = urls[otherLang].blog -%}
+  {%- set hasTwin = false -%}
   {%- if translationKey -%}
     {%- for post in collections.posts -%}
-      {%- if post.data.translationKey == translationKey and post.data.lang == otherLang %}{% set otherUrl = post.url %}{% endif -%}
+      {%- if post.data.translationKey == translationKey and post.data.lang == otherLang %}{% set otherUrl = post.url %}{% set hasTwin = true %}{% endif -%}
     {%- endfor -%}
   {%- endif -%}
-{%- elif lang == "es" -%}
-  {%- set otherUrl = page.url | replace("/es/", "/", 1) -%}
+{%- elif pageKey -%}
+  {%- set otherUrl = urls[otherLang][pageKey] -%}
 {%- else -%}
-  {%- set otherUrl = "/es" + page.url -%}
+  {%- set otherUrl = urls[otherLang].home -%}
+  {%- set hasTwin = false -%}
 {%- endif -%}
 {%- set enUrl = otherUrl if lang == "es" else page.url -%}
 {%- set esUrl = page.url if lang == "es" else otherUrl -%}
@@ -25,37 +30,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle %}{% if title and not isHome %}{{ title }} · {{ business.name }}{% else %}{{ business.name }} · {{ s.homeTitleSuffix }} {{ business.city }}{% endif %}{% endset %}
+  {%- set svcData = services_es if lang == "es" else services -%}
+  {%- set pageTitle %}{% if isHome %}{{ s.homeTitle }} | {{ business.name }}{% elif seoTitle %}{{ seoTitle }} | {{ business.name }}{% elif title %}{{ title }} | {{ business.name }}{% else %}{{ business.name }}{% endif %}{% endset %}
   {%- set pageDescription = description or s.siteDescription %}
-  <title>{{ pageTitle }}</title>
+  {%- set canonicalUrl = page.url | htmlBaseUrl(metadata.origin) %}
+  {%- set socialImage = "/img/social-card.png" | htmlBaseUrl(metadata.origin) %}
+  <title>{{ pageTitle | safe }}</title>
   <meta name="description" content="{{ pageDescription }}">
+  {%- if page.url != "/404.html" %}
+  <link rel="canonical" href="{{ canonicalUrl }}">
+  {%- endif %}
   <meta name="theme-color" content="#2E2236">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:url" content="{{ canonicalUrl }}">
+  <meta property="og:title" content="{{ pageTitle | safe }}">
   <meta property="og:description" content="{{ pageDescription }}">
   <meta property="og:site_name" content="{{ business.name }}">
+  <meta property="og:image" content="{{ socialImage }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ s.socialImageAlt }}">
   <meta property="og:locale" content="{{ 'es_US' if lang == 'es' else 'en_US' }}">
-  {%- if not noTranslation %}
+  <meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'es' else 'es_US' }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- if hasTwin and not noTranslation %}
   <link rel="alternate" hreflang="en" href="{{ enUrl | htmlBaseUrl(metadata.origin) }}">
   <link rel="alternate" hreflang="es" href="{{ esUrl | htmlBaseUrl(metadata.origin) }}">
   <link rel="alternate" hreflang="x-default" href="{{ enUrl | htmlBaseUrl(metadata.origin) }}">
   {%- endif %}
   <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{{ assetPaths.stylesheet }}">
+  {%- if lang == "en" %}
   <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ business.name }}">
-  {%- if isHome and lang == "en" %}
+  {%- endif %}
+  {%- if isHome %}
+  {%- set homeUrl = "/" | htmlBaseUrl(metadata.origin) %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+    "@id": {{ (homeUrl + "#business") | dump | safe }},
     "name": {{ business.name | dump | safe }},
-    "description": {{ metadata.description | dump | safe }},
-    "url": {{ metadata.url | dump | safe }},
+    "description": {{ s.siteDescription | dump | safe }},
+    "url": {{ canonicalUrl | dump | safe }},
+    "image": {{ socialImage | dump | safe }},
     {% if business.phone %}"telephone": {{ business.phone | dump | safe }},{% endif %}
     {% if business.email %}"email": {{ business.email | dump | safe }},{% endif %}
-    "areaServed": {{ business.serviceArea | dump | safe }},
+    "inLanguage": {{ lang | dump | safe }},
     "knowsLanguage": ["en", "es"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Las Cruces", "addressRegion": "NM", "addressCountry": "US" }
+    "address": { "@type": "PostalAddress", "addressLocality": "Las Cruces", "addressRegion": "NM", "addressCountry": "US" },
+    "areaServed": [
+      { "@type": "City", "name": "Las Cruces", "containedInPlace": { "@type": "State", "name": "New Mexico" } },
+      { "@type": "AdministrativeArea", "name": "Doña Ana County" }
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": {{ s.servicesTitle | dump | safe }},
+      "itemListElement": [
+        {%- for service in svcData.list %}
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ service.title | dump | safe }}, "description": {{ service.summary | dump | safe }} } }{% if not loop.last %},{% endif %}
+        {%- endfor %}
+      ]
+    }
+  }
+  </script>
+  {%- endif %}
+  {%- if pageKey == "faq" %}
+  {%- set fq = faq_es if lang == "es" else faq %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": {{ lang | dump | safe }},
+    "mainEntity": [
+      {%- for item in fq.list %}
+      { "@type": "Question", "name": {{ item.question | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ item.answer | dump | safe }} } }{% if not loop.last %},{% endif %}
+      {%- endfor %}
+    ]
   }
   </script>
   {%- endif %}

@@ -93,6 +93,10 @@ async function checkPlaceholders() {
   if (sitemap.includes("https://example.com")) {
     fail("sitemap.xml still uses https://example.com — set the hostname in eleventy.config.cjs");
   }
+  const robots = await readFile(path.join(OUTPUT_DIR, "robots.txt"), "utf8").catch(() => "");
+  if (robots.includes("https://example.com")) {
+    fail("robots.txt still points at https://example.com — check src/robots.txt.njk");
+  }
 
   const business = JSON.parse(await readFile("src/_data/business.json", "utf8"));
   if (business.name === "Client Business Name") {

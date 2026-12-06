@@ -5,19 +5,21 @@ pagination:
   size: 1
   alias: lang
   addAllPagesToCollections: true
-permalink: "{{ '/es' if lang == 'es' else '' }}/faq/"
+pageKey: faq
+permalink: "{{ urls[lang].faq }}"
 eleventyComputed:
   title: "{{ strings[lang].faqTitle }}"
   description: "{{ strings[lang].faqDescription }}"
 ---
 {%- set s = strings[lang] -%}
-{%- set p = "/es" if lang == "es" else "" -%}
+{%- set u = urls[lang] -%}
 {%- set fq = faq_es if lang == "es" else faq -%}
 <header class="page-header">
-  <div class="wrapper">
+  <div class="wrapper page-header__text">
     <h1>{{ s.faqHeading }}</h1>
-    <p class="page-header__lede">{{ s.faqLedeBefore }} <a href="{{ p }}/contact/">{{ s.faqLedeLink }}</a>.</p>
+    <p class="page-header__lede">{{ s.faqLedeBefore }} <a href="{{ u.contact }}">{{ s.faqLedeLink }}</a>.</p>
   </div>
+  <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
 
 <div class="wrapper faq section">

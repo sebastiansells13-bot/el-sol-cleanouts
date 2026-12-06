@@ -1,0 +1,22 @@
+{
+  "en": {
+    "home": "/",
+    "services": "/services/",
+    "about": "/about/",
+    "faq": "/faq/",
+    "blog": "/blog/",
+    "contact": "/contact/",
+    "privacy": "/privacy/",
+    "posts": "/posts/"
+  },
+  "es": {
+    "home": "/es/",
+    "services": "/es/servicios/",
+    "about": "/es/nosotros/",
+    "faq": "/es/preguntas/",
+    "blog": "/es/noticias/",
+    "contact": "/es/contacto/",
+    "privacy": "/es/privacidad/",
+    "posts": "/es/noticias/"
+  }
+}
