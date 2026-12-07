@@ -1,0 +1,158 @@
+{
+  "_note": "Print copy for marketing/build.mjs. Only claims the website already makes: no prices, 'free', 'same-day', 'licensed/insured', years, stats or response times. Business details (name, phone, email, towns) come from src/_data/business.json, not from here.",
+  "en": {
+    "descriptor": "Junk removal & cleanouts · Las Cruces, NM",
+    "servicesShort": "House · Estate · Business|Industrial · Storage",
+    "bilingual": "English y español",
+    "scan": "Scan for an estimate",
+    "priceFirst": "You see the price before any work starts.",
+    "callOrText": "Call or text",
+    "call": "Call",
+    "flyer": {
+      "headline": "Junk removal and cleanouts, handled.",
+      "lede": "Houses, estates, businesses, industrial spaces and storage units. Point out what stays, and we clear the rest.",
+      "servicesHeading": "What we clear out",
+      "services": [
+        {
+          "icon": "house",
+          "title": "House cleanouts",
+          "text": "Whole homes, single rooms, garages, attics and sheds."
+        },
+        {
+          "icon": "estate",
+          "title": "Estate cleanouts",
+          "text": "Settling an estate? Tell us what the family keeps. We clear the rest."
+        },
+        {
+          "icon": "business",
+          "title": "Business cleanouts",
+          "text": "Offices, retail spaces and restaurants, scheduled around your hours."
+        },
+        {
+          "icon": "industrial",
+          "title": "Industrial cleanouts",
+          "text": "Warehouses, shops, yards and job sites."
+        },
+        {
+          "icon": "storage",
+          "title": "Storage unit cleanouts",
+          "text": "Emptied, sorted and broom-clean."
+        }
+      ],
+      "stepsHeading": "How it works",
+      "steps": [
+        {
+          "title": "Tell us about the job",
+          "text": "What needs to go and where. A few photos help us price it."
+        },
+        {
+          "title": "Get a clear estimate",
+          "text": "You see the price before any work starts."
+        },
+        {
+          "title": "We clear it out",
+          "text": "We load everything out and sweep up."
+        }
+      ],
+      "ctaHeading": "Get an estimate",
+      "ctaText": "Scan the code and send a few photos and the address.",
+      "townsLabel": "Serving",
+      "smallPrint": "For estates and storage units, we'll ask for paperwork showing the items are yours to clear.",
+      "tab": "Scan for an estimate"
+    },
+    "postcard": {
+      "headline": "Turnover on a deadline? Hand us the clutter.",
+      "sub": "Cleanouts for listings, rentals and estates in Las Cruces.",
+      "body": "We empty the property, sweep up and leave it ready for the next step.",
+      "bullets": [
+        "Move-outs and rental turnovers",
+        "Houses getting ready to list",
+        "Estate cleanouts, handled with care",
+        "Garages, sheds and storage units"
+      ],
+      "line": "Send photos and the address. You see the price before any work starts.",
+      "otherLang": "Hablamos español: también atendemos a sus clientes en español.",
+      "postage": "Postage"
+    },
+    "magnet": {
+      "line1": "Junk removal & cleanouts",
+      "line2": "Retiro de cosas · Hablamos español",
+      "phoneProof": "Phone number goes here"
+    }
+  },
+  "es": {
+    "descriptor": "Desocupación y retiro de cosas · Las Cruces, NM",
+    "servicesShort": "Casas · Herencias · Negocios|Industrial · Bodegas",
+    "bilingual": "Hablamos español e inglés",
+    "scan": "Escanee para una cotización",
+    "priceFirst": "Usted conoce el precio antes de empezar.",
+    "callOrText": "Llame o mande un texto",
+    "call": "Llame",
+    "flyer": {
+      "headline": "Desocupación y retiro de cosas, sin complicaciones.",
+      "lede": "Casas, herencias, negocios, talleres y bodegas (storage). Usted nos dice qué se queda y nosotros sacamos lo demás.",
+      "servicesHeading": "Lo que desocupamos",
+      "services": [
+        {
+          "icon": "house",
+          "title": "Casas",
+          "text": "Casas completas, cuartos, garajes, áticos y cobertizos."
+        },
+        {
+          "icon": "estate",
+          "title": "Herencias",
+          "text": "Apartamos lo que la familia conserva y sacamos lo demás."
+        },
+        {
+          "icon": "business",
+          "title": "Negocios",
+          "text": "Oficinas, tiendas y restaurantes, en el horario que le convenga."
+        },
+        {
+          "icon": "industrial",
+          "title": "Industrial",
+          "text": "Almacenes, talleres, patios y obras."
+        },
+        {
+          "icon": "storage",
+          "title": "Bodegas (storage)",
+          "text": "Vaciamos, ordenamos y dejamos todo barrido."
+        }
+      ],
+      "stepsHeading": "Cómo funciona",
+      "steps": [
+        {
+          "title": "Díganos qué hay que sacar",
+          "text": "Qué se va y dónde. Unas fotos ayudan a calcular el precio."
+        },
+        {
+          "title": "Reciba una cotización clara",
+          "text": "Usted conoce el precio antes de empezar."
+        },
+        {
+          "title": "Nosotros lo desocupamos",
+          "text": "Sacamos todo y dejamos el espacio barrido."
+        }
+      ],
+      "ctaHeading": "Pida una cotización",
+      "ctaText": "Escanee el código y mándenos unas fotos y la dirección.",
+      "townsLabel": "Trabajamos en",
+      "smallPrint": "Para herencias y bodegas, le pediremos los papeles que muestren que usted puede autorizar el trabajo.",
+      "tab": "Pida una cotización"
+    },
+    "postcard": {
+      "headline": "¿Su cliente necesita la casa vacía? Nosotros la desocupamos.",
+      "sub": "Casas de renta, herencias y propiedades en venta en Las Cruces.",
+      "body": "Vaciamos la propiedad, barremos y la dejamos lista para el siguiente paso.",
+      "bullets": [
+        "Casas de renta cuando el inquilino se va",
+        "Casas listas para poner en venta",
+        "Herencias, con cuidado",
+        "Garajes, cobertizos y bodegas (storage)"
+      ],
+      "line": "Mándenos fotos y la dirección. Usted conoce el precio antes de empezar.",
+      "otherLang": "We speak English too.",
+      "postage": "Franqueo"
+    }
+  }
+}

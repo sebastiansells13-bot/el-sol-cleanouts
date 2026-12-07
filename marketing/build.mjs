@@ -1,0 +1,317 @@
+// Builds the El Sol Cleanouts print kit: HTML -> print PDFs (with 0.125in
+// bleed) + JPG previews (trimmed). Run: npm run marketing
+//
+// Business details come from src/_data/business.json, art from the site's own
+// SVG components, copy from marketing/copy.json. When business.json has no
+// phone and no formspreeId, the estimate QR leads to a "coming soon" page, so
+// every file is written with a -PROOF suffix (the magnet needs a phone either way).
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { chromium } from "playwright";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(here, "..");
+const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
+const json = (p) => JSON.parse(read(p));
+
+const business = json("src/_data/business.json");
+const metadata = json("src/_data/metadata.json");
+const copy = json("marketing/copy.json");
+
+const BLEED = 0.125; // inches
+const siteUrl = metadata.url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const hasPhone = Boolean(business.phone);
+const estimateLive = hasPhone || Boolean(business.formspreeId);
+
+// ---------- art, lifted from the site components ----------
+const stripNunjucks = (s) => s.replace(/\{#[\s\S]*?#\}/g, "").replace(/\{%[\s\S]*?%\}/g, "");
+const mountainsSrc = read("src/_includes/components/organ-mountains.njk");
+const footerRidge = mountainsSrc.match(/<svg class="mountains mountains--footer"[\s\S]*?<\/svg>/)[0];
+const heroSvg = stripNunjucks(mountainsSrc.match(/<svg class="mountains" viewBox="0 0 1440 360"[\s\S]*?<\/svg>/)[0]);
+const markSvg = stripNunjucks(read("src/_includes/components/logo-mark.njk")).trim();
+const iconSrc = read("src/_includes/components/icon.njk");
+const qr = (lang) => fs.readFileSync(path.join(here, `assets/qr-estimate-${lang}.svg`), "utf8");
+
+function hero({ viewBox = "0 0 1440 360", align = "xMidYMax slice", rr = 470, birds = true } = {}) {
+  let svg = heroSvg.replace('viewBox="0 0 1440 360"', `viewBox="${viewBox}"`).replace(/preserveAspectRatio="[^"]*"/, `preserveAspectRatio="${align}"`);
+  svg = svg.replace('class="mountains"', `class="art" style="--rr:${rr}px"`);
+  if (!birds) svg = svg.replace(/class="rr rr--a"/, 'class="rr rr--a" style="display:none"');
+  return svg;
+}
+function icon(name) {
+  const body = iconSrc.match(new RegExp(`iconName == "${name}" %\\}([\\s\\S]*?)\\{%`));
+  const fallback = iconSrc.match(/\{% else %\}([\s\S]*?)\{% endif %\}/)[1];
+  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${(body ? body[1] : fallback).trim()}</svg>`;
+}
+const mark = (reversed = false) => (reversed ? markSvg.replace(/#4E3558/g, "#FBF3E4") : markSvg).replace('class="logo-mark"', 'class="mark"');
+
+// ---------- shared pieces ----------
+const fontDir = pathToFileURL(path.join(root, "node_modules/@fontsource-variable")).href;
+const baseCss = `
+@font-face{font-family:"Bitter";font-weight:100 900;src:url("${fontDir}/bitter/files/bitter-latin-wght-normal.woff2") format("woff2-variations");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Bitter";font-weight:100 900;src:url("${fontDir}/bitter/files/bitter-latin-ext-wght-normal.woff2") format("woff2-variations");unicode-range:U+0100-024F}
+@font-face{font-family:"Figtree";font-weight:300 900;src:url("${fontDir}/figtree/files/figtree-latin-wght-normal.woff2") format("woff2-variations");unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:"Figtree";font-weight:300 900;src:url("${fontDir}/figtree/files/figtree-latin-ext-wght-normal.woff2") format("woff2-variations");unicode-range:U+0100-024F}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Figtree",sans-serif;color:#2E2236;background:#888}
+h1,h2,h3,.wordmark{font-family:"Bitter",serif;letter-spacing:-0.01em;line-height:1.1}
+.sheet{position:relative;overflow:hidden;background:#FBF6EE;break-after:page}
+.sheet:last-child{break-after:auto}
+.art{display:block;width:100%;height:100%}
+.art .rr--a{transform:translateX(var(--rr))}
+.art .rr--b,.art .rr__run{display:none}
+.mark{display:block;flex:none}
+.qr{background:#fff;color:#2E2236;border-radius:.06in;line-height:0;flex:none}
+.qr svg{width:100%;height:100%;display:block}
+.icon{display:block}
+.slot{display:flex;flex-direction:column;justify-content:center}
+.slot__label{font-weight:600;opacity:.85}
+.slot__number{font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.slot--cta{flex-direction:row;align-items:center;justify-content:flex-start;gap:.35em;font-weight:800}
+.proof-slot{border:2px dashed currentColor;border-radius:.2in;display:grid;place-items:center;font-weight:700;opacity:.6}
+`;
+
+// Fixed-size contact slot: phone once business.json has one, otherwise an
+// arrow pointing at the QR (never "Phone: ____").
+function slot(c, { arrow = "→" } = {}) {
+  if (hasPhone) {
+    const label = business.textMessages ? c.callOrText : c.call;
+    return `<div class="slot"><span class="slot__label">${label}</span><span class="slot__number">${business.phone}</span>${business.email ? `<span class="slot__email">${business.email}</span>` : ""}</div>`;
+  }
+  return arrow === "←"
+    ? `<div class="slot slot--cta"><span aria-hidden="true">${arrow}</span><span>${c.scan}</span></div>`
+    : `<div class="slot slot--cta"><span>${c.scan}</span><span aria-hidden="true">${arrow}</span></div>`;
+}
+
+function sheet(wIn, hIn, inner, cls = "") {
+  return `<section class="sheet ${cls}" style="width:${wIn + 2 * BLEED}in;height:${hIn + 2 * BLEED}in" data-trim="${wIn}x${hIn}">${inner}</section>`;
+}
+function doc(wIn, hIn, css, sheets, lang = "en") {
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>@page{size:${wIn + 2 * BLEED}in ${hIn + 2 * BLEED}in;margin:0}${baseCss}${css}</style></head><body>${sheets.join("")}</body></html>`;
+}
+const towns = (lang) => business.serviceTowns.join(" · ");
+
+// ---------- 1. business card (3.5 x 2), bilingual, two-sided ----------
+function businessCard() {
+  const en = copy.en, es = copy.es;
+  const css = `
+.card-front .top{position:absolute;left:0;right:0;top:${BLEED + 0.2}in;display:flex;flex-direction:column;align-items:center;text-align:center}
+.card-front .lockup{display:flex;align-items:center;gap:.09in}
+.card-front .mark{width:.6in;height:.4in}
+.card-front .wordmark{font-weight:800;font-size:17pt}
+.card-front .desc{margin-top:.07in;font-size:8pt;font-weight:600}
+.card-front .desc-es{font-size:8pt;color:#5C4A62;margin-top:.02in}
+.card-front .band{position:absolute;left:0;right:0;bottom:0;height:${0.86 + BLEED}in}
+.card-back{background:#2E2236;color:#FBF3E4}
+.card-back .safe{position:absolute;inset:${BLEED + 0.19}in}
+.card-back .lockup{display:flex;align-items:center;gap:.07in}
+.card-back .mark{width:.39in;height:.26in}
+.card-back .wordmark{font-weight:800;font-size:11pt}
+.card-back .svc{font-size:8.5pt;line-height:1.35}
+.card-back .svc-es{display:block;margin-top:.05in}
+.card-back .svc-es{opacity:.85}
+.card-back .bi{font-size:8.5pt;font-weight:700;color:#F9C74F;margin-top:.08in}
+.card-back .slot{margin-top:.1in;font-size:10.5pt;color:#fff}
+.card-back .slot__number{font-size:12pt}
+.card-back .qr{position:absolute;right:0;top:0;width:.86in;height:.86in;padding:.075in}
+.card-back .qr-es{position:absolute;right:0;top:.92in;width:.86in;text-align:center;font-size:7pt;line-height:1.2;opacity:.9}
+.card-back .url{position:absolute;left:0;bottom:0;font-size:7pt;letter-spacing:.01em;opacity:.9}`;
+  const front = sheet(3.5, 2, `
+  <div class="top">
+    <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
+    <p class="desc">${en.descriptor}</p>
+    <p class="desc-es" lang="es">${es.descriptor.split(" · ")[0]}</p>
+  </div>
+  <div class="band">${hero({ viewBox: "230 85 820 275", align: "xMidYMin slice", birds: false })}</div>`, "card-front");
+  const back = sheet(3.5, 2, `
+  <div class="safe">
+    <p class="svc">${en.servicesShort.replace("|", "<br>")}<span class="svc-es" lang="es">${es.servicesShort.replace("|", "<br>")}</span></p>
+    <p class="bi">${en.bilingual}</p>
+    ${slot(en, { arrow: "→" })}
+    <div class="qr">${qr("en")}</div>
+    ${hasPhone ? "" : `<p class="qr-es" lang="es">${es.scan}</p>`}
+    <p class="url">${siteUrl}</p>
+  </div>`, "card-back");
+  return { name: "business-card", w: 3.5, h: 2, html: doc(3.5, 2, css, [front, back]) };
+}
+
+// ---------- 2. flyer (letter), EN + ES, plain or with tear-off tabs ----------
+function flyer(lang, tabs = false) {
+  const c = copy[lang], f = c.flyer;
+  const heroH = tabs ? 3.75 : 3.95;
+  const css = `
+.hero{position:absolute;left:0;right:0;top:0;height:${heroH + BLEED}in;background:linear-gradient(180deg,#FDF3DC 0%,#FBE3B8 40%,#F6C48E 72%,#EAA07C 100%)}
+.hero .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${tabs ? 1.3 : 1.5}in}
+.hero .text{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + 0.4}in}
+.lockup{display:flex;align-items:center;gap:.12in}
+.hero .mark{width:.6in;height:.4in}
+.hero .wordmark{font-weight:800;font-size:17pt}
+.hero h1{font-weight:800;font-size:${lang === "es" ? 28 : 31}pt;line-height:1.05;margin-top:.2in;max-width:${lang === "es" ? 6.4 : 5.6}in;letter-spacing:-0.015em}
+.hero .lede{font-size:12.5pt;line-height:1.4;margin-top:.1in;max-width:${lang === "es" ? 5.6 : 4.9}in}
+.body{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + heroH + (tabs ? 0.22 : 0.3)}in}
+h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:${tabs ? 0.12 : 0.16}in .35in;margin-bottom:${tabs ? 0.22 : 0.3}in}
+.svc{display:flex;gap:.13in;align-items:flex-start}
+.svc .ic{flex:none;width:.44in;height:.44in;border-radius:50%;background:#4E3558;color:#F9C74F;display:grid;place-items:center}
+.svc .icon{width:.27in;height:.27in}
+.svc h3{font-size:12pt;font-weight:700}
+.svc p{font-size:10pt;line-height:1.3;margin-top:.02in;color:#3D2E45}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.3in;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:.48in}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:.36in;height:.36in;border-radius:50%;background:#F3A33A;display:grid;place-items:center;font:700 14pt "Bitter",serif;color:#2E2236}
+.steps h3{font-size:11.5pt;font-weight:700}
+.steps p{font-size:10pt;line-height:1.3;margin-top:.03in;color:#3D2E45}
+.cta{position:absolute;left:0;right:0;bottom:${tabs ? 1.5 + BLEED : 0.72 + BLEED}in;height:${tabs ? 1.7 : 2.05}in;background:#B5400F;color:#fff}
+.cta .in{position:absolute;inset:0 ${BLEED + 0.5}in;display:flex;align-items:center;justify-content:space-between;gap:.4in}
+.cta h2{font-size:24pt;margin:0 0 .06in;color:#fff}
+.cta p{font-size:11.5pt;line-height:1.35;max-width:4.6in}
+.cta .price{font-weight:700;margin-top:.04in}
+.cta .slot{margin-top:.12in;font-size:13pt;color:#fff}
+.cta .slot__number{font-size:20pt}
+.cta .qr{width:${tabs ? 1.3 : 1.45}in;height:${tabs ? 1.3 : 1.45}in;padding:.11in}
+.foot{position:absolute;left:0;right:0;bottom:0;height:${0.72 + BLEED}in;background:#2E2236;color:#FBF3E4}
+.foot .ridge{position:absolute;left:0;right:0;top:-0.3in;height:.32in;color:#2E2236}
+.foot .ridge svg{display:block;width:100%;height:100%}
+.foot .in{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:.13in;font-size:9.5pt;line-height:1.4}
+.foot b{color:#F9C74F}
+.foot .small{font-size:8pt;opacity:.85}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:${1.5 + BLEED}in;background:#fff;border-top:1px dashed #8A7A80}
+.tabs .row{position:absolute;left:${BLEED + 0.25}in;right:${BLEED + 0.25}in;top:.14in;bottom:${BLEED + 0.22}in;display:grid;grid-template-columns:repeat(8,1fr)}
+.tab{border-left:1px dashed #8A7A80;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 .04in}
+.tab:first-child{border-left:0}
+.tab .qr{width:.74in;height:.74in;padding:.055in}
+.tab b{display:block;font:800 8.5pt "Bitter",serif;margin-top:.05in}
+.tab span{display:block;font-size:8pt;line-height:1.2;margin-top:.02in}
+.scissors{position:absolute;left:${BLEED + 0.02}in;top:-.1in;font-size:9pt;background:#fff;padding:0 .04in;color:#5C4A62}
+.tabs-note{position:absolute;right:${BLEED + 0.5}in;top:-0.26in;font-size:8pt;color:#5C4A62}`;
+  const svcs = f.services.map((s) => `<div class="svc"><span class="ic">${icon(s.icon)}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></div>`).join("");
+  const steps = f.steps.map((s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`).join("");
+  const tabRow = Array.from({ length: 8 }, () => `<div class="tab"><div class="qr">${qr(lang)}</div><b>${business.name}</b><span>${hasPhone ? business.phone : f.tab}</span></div>`).join("");
+  const inner = `
+  <div class="hero">
+    <div class="art-wrap">${hero({ rr: 300 })}</div>
+    <div class="text">
+      <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
+      <h1>${f.headline}</h1>
+      <p class="lede">${f.lede}</p>
+    </div>
+  </div>
+  <div class="body">
+    <h2>${f.servicesHeading}</h2>
+    <div class="services">${svcs}</div>
+    <h2>${f.stepsHeading}</h2>
+    <ol class="steps">${steps}</ol>
+  </div>
+  <div class="cta"><div class="in">
+    <div><h2>${f.ctaHeading}</h2><p>${f.ctaText}</p><p class="price">${c.priceFirst}<br>${c.bilingual}.</p>${hasPhone ? slot(c) : ""}</div>
+    <div class="qr">${qr(lang)}</div>
+  </div></div>
+  ${tabs
+    ? `<div class="tabs"><span class="scissors" aria-hidden="true">✂</span><div class="row">${tabRow}</div></div>`
+    : `<div class="foot"><div class="ridge">${footerRidge}</div><div class="in"><b>${f.townsLabel}:</b> ${towns(lang)} · ${siteUrl}<br><span class="small">${f.smallPrint}</span></div></div>`}`;
+  return { name: `flyer${tabs ? "-tearoff" : ""}-${lang}`, w: 8.5, h: 11, html: doc(8.5, 11, css, [sheet(8.5, 11, inner)], lang) };
+}
+
+// ---------- 3. postcard (6 x 4) for realtors / property managers ----------
+function postcard(lang) {
+  const c = copy[lang], p = c.postcard;
+  const css = `
+.front{background:linear-gradient(180deg,#FDF3DC 0%,#FBE3B8 40%,#F6C48E 72%,#EAA07C 100%)}
+.front .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${2.05 + BLEED}in}
+.front .text{position:absolute;left:${BLEED + 0.3}in;right:${BLEED + 0.3}in;top:${BLEED + 0.28}in}
+.lockup{display:flex;align-items:center;gap:.08in}
+.front .mark{width:.48in;height:.32in}
+.front .wordmark{font-weight:800;font-size:13pt}
+.front h1{font-weight:800;font-size:${lang === "es" ? 17 : 19}pt;line-height:1.08;margin-top:.14in;max-width:4.9in}
+.front .sub{font-size:10pt;margin-top:.06in;font-weight:600}
+.back{background:#fff}
+.back .left{position:absolute;left:${BLEED + 0.25}in;top:${BLEED + 0.25}in;bottom:${BLEED + 0.25}in;width:2.65in}
+.back .mark{width:.39in;height:.26in}
+.back .wordmark{font-weight:800;font-size:10.5pt}
+.back .body{font-size:8.5pt;line-height:1.35;margin-top:.08in}
+.back ul{font-size:8.5pt;line-height:1.35;margin:.05in 0 0 .14in}
+.back .line{font-size:8pt;line-height:1.35;margin-top:.06in;font-weight:600}
+.back .cta{margin-top:.16in;display:flex;align-items:center;gap:.12in}
+.back .qr{width:.9in;height:.9in;padding:.075in;border:1px solid #E3D3BD}
+.back .slot{font-size:9pt;color:#B5400F}
+.back .slot__number{font-size:12pt;color:#2E2236}
+.back .other{font-size:7.5pt;color:#5C4A62;margin-top:.04in;font-weight:600}
+.back .url{position:absolute;left:0;bottom:0;font-size:7pt;color:#5C4A62}
+.back .divider{position:absolute;left:${BLEED + 3.05}in;top:${BLEED + 0.35}in;bottom:${BLEED + 0.8}in;border-left:1px solid #E3D3BD}
+.back .postage{position:absolute;right:${BLEED + 0.25}in;top:${BLEED + 0.25}in;width:.8in;height:.95in;border:1px dashed #B8A9AE;display:grid;place-items:center;font-size:7pt;color:#8A7A80;text-transform:uppercase;letter-spacing:.06em}`;
+  const front = sheet(6, 4, `
+  <div class="art-wrap">${hero({ viewBox: "260 0 860 360", rr: 470 })}</div>
+  <div class="text"><div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div><h1>${p.headline}</h1><p class="sub">${p.sub}</p></div>`, "front");
+  const back = sheet(6, 4, `
+  <div class="left">
+    <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
+    <p class="body">${p.body}</p>
+    <ul>${p.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+    <p class="line">${p.line}</p>
+    <div class="cta"><div class="qr">${qr(lang)}</div><div>${slot(c, { arrow: "←" })}<p class="other" lang="${lang === "en" ? "es" : "en"}">${p.otherLang}</p></div></div>
+    <p class="url">${siteUrl}</p>
+  </div>
+  <div class="divider"></div>
+  <div class="postage">${p.postage}</div>`, "back");
+  return { name: `postcard-${lang}`, w: 6, h: 4, html: doc(6, 4, css, [front, back], lang) };
+}
+
+// ---------- 4. vehicle magnet (24 x 12), bilingual, phone required ----------
+function magnet() {
+  const m = copy.en.magnet;
+  const css = `
+.mag .safe{position:absolute;left:${BLEED + 0.9}in;right:${BLEED + 0.9}in;top:${BLEED + 0.7}in}
+.mag .lockup{display:flex;align-items:center;gap:.5in}
+.mag .mark{width:5.7in;height:3.8in}
+.mag .wordmark{font-weight:800;font-size:150pt;letter-spacing:-0.02em}
+.mag .l1{font-size:100pt;font-weight:700;margin-top:.15in;line-height:1.1}
+.mag .l2{font-size:84pt;font-weight:700;color:#B5400F;line-height:1.15}
+.mag .phone{margin-top:.25in;height:1.6in;font-size:110pt}
+.mag .phone .slot__label{display:none}
+.mag .proof-slot{height:1.9in;width:16in;font-size:64pt;border-width:6px;margin-top:.25in;color:#5C4A62}
+.mag .band{position:absolute;left:0;right:0;bottom:0;height:${2.1 + BLEED}in}`;
+  const phone = hasPhone ? `<div class="phone">${slot(copy.en)}</div>` : `<div class="proof-slot">${m.phoneProof}</div>`;
+  const inner = `
+  <div class="safe">
+    <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
+    <p class="l1">${m.line1}</p>
+    <p class="l2" lang="es">${m.line2}</p>
+    ${phone}
+  </div>
+  <div class="band">${hero({ viewBox: "0 250 1440 110", rr: 980 })}</div>`;
+  return { name: "vehicle-magnet", w: 24, h: 12, html: doc(24, 12, css, [sheet(24, 12, inner, "mag")]), needsPhone: true };
+}
+
+// ---------- render ----------
+const pieces = [businessCard(), flyer("en"), flyer("es"), flyer("en", true), flyer("es", true), postcard("en"), postcard("es"), magnet()];
+const outBuild = path.join(here, "build");
+const outPrint = path.join(here, "print");
+const outPrev = path.join(here, "previews");
+for (const d of [outBuild, outPrint, outPrev]) fs.mkdirSync(d, { recursive: true });
+for (const d of [outPrint, outPrev]) for (const f of fs.readdirSync(d)) fs.rmSync(path.join(d, f));
+
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
+for (const piece of pieces) {
+  const proof = piece.needsPhone ? !hasPhone : !estimateLive;
+  const base = piece.name + (proof ? "-PROOF" : "");
+  const htmlPath = path.join(outBuild, piece.name + ".html");
+  fs.writeFileSync(htmlPath, piece.html);
+  const dpi = Math.min(300, 1800 / piece.w);
+  const page = await browser.newPage({ deviceScaleFactor: dpi / 96, viewport: { width: Math.ceil((piece.w + 2 * BLEED) * 96), height: Math.ceil((piece.h + 2 * BLEED) * 96 * 2) } });
+  await page.goto(pathToFileURL(htmlPath).href);
+  await page.evaluate(() => document.fonts.ready);
+  await page.pdf({ path: path.join(outPrint, base + ".pdf"), preferCSSPageSize: true, printBackground: true });
+  const sheets = await page.$$(".sheet");
+  for (const [i, el] of sheets.entries()) {
+    const box = await el.boundingBox();
+    const b = BLEED * 96;
+    const side = sheets.length > 1 ? (i === 0 ? "-front" : "-back") : "";
+    await page.screenshot({ path: path.join(outPrev, `${base}${side}.jpg`), type: "jpeg", quality: 82, clip: { x: box.x + b, y: box.y + b, width: box.width - 2 * b, height: box.height - 2 * b } });
+  }
+  await page.close();
+  console.log(`${proof ? "PROOF " : "ready "} ${base}.pdf  (${piece.w} x ${piece.h} in + ${BLEED}in bleed)`);
+}
+await browser.close();
+if (!estimateLive) console.log("\nNo phone or formspreeId in src/_data/business.json: the QR leads to a 'coming soon' contact page. Files are marked -PROOF; don't send them to print yet.");
