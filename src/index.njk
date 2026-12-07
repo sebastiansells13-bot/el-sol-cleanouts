@@ -43,7 +43,7 @@ permalink: "{{ urls[lang].home }}"
           stretches over the whole card through .service-card__link::after. -#}
       <article class="service-card">
         <span class="service-card__icon">{% set iconName = service.icon %}{% include "components/icon.njk" %}</span>
-        <h3><a class="service-card__link" href="{{ u.services }}#{{ sid }}">{{ service.title }}</a></h3>
+        <h3><a class="service-card__link" href="{{ u.services }}#{{ sid }}">{{ service.shortTitle or service.title }}</a></h3>
         <p>{{ service.summary }}</p>
       </article>
       {% endfor %}

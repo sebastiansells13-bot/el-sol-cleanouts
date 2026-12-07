@@ -46,7 +46,7 @@ eleventyComputed:
         <label for="f-type">{{ s.formType }}</label>
         <select id="f-type" name="cleanout_type">
           <option value="">{{ s.formTypePrompt }}</option>
-          {% for service in svc.list %}<option>{{ service.title }}</option>{% endfor %}
+          {% for service in svc.list %}<option>{{ service.shortTitle or service.title }}</option>{% endfor %}
           <option>{{ s.formTypeOther }}</option>
         </select>
       </p>
