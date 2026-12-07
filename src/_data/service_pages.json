@@ -5,13 +5,14 @@
       "slug": "estate-cleanouts",
       "icon": "house",
       "title": "Estate Cleanouts",
+      "shortTitle": "Estate",
       "seoTitle": "Estate Cleanouts in Las Cruces, NM",
       "description": "Estate cleanouts and junk removal in Las Cruces, NM. We clear a loved one's home, set aside what the family keeps, and haul away the rest.",
       "heading": "Estate cleanouts in Las Cruces",
       "intro": "Clearing out a loved one's home is hard enough. We handle the heavy lifting so your family can focus on each other.",
       "sections": [
         {
-          "heading": "How an estate cleanout works in Las Cruces",
+          "heading": "How we clear an estate in Las Cruces",
           "text": "Walk through the home with us, in person or over the phone, and point out anything the family wants to keep. We set those things aside, load out the rest, and leave the house swept and ready to sell, rent or hand back."
         },
         {
@@ -19,12 +20,12 @@
           "text": "Important papers and family photos often turn up in drawers and boxes. Tell us what to watch for and we'll do our best to set it aside. Please also check drawers and boxes yourself before we start, and tell us about anything irreplaceable."
         },
         {
-          "heading": "Who can approve the cleanout",
-          "text": "Before we start, we'll ask who is handling the estate, usually the personal representative or the heirs, and confirm that they have approved the cleanout."
+          "heading": "Who can approve the work",
+          "text": "Before we start, we'll ask who is handling the estate, usually the personal representative or the heirs, and confirm that they have approved the work."
         }
       ],
       "includes": [
-        "Whole-house and partial estate cleanouts",
+        "Whole-house and partial estate jobs",
         "Setting aside what the family keeps",
         "Furniture, appliances and household items",
         "Garages, sheds and yards"
@@ -53,13 +54,14 @@
       "slug": "storage-unit-cleanouts",
       "icon": "storage",
       "title": "Storage Unit Cleanouts",
+      "shortTitle": "Storage units",
       "seoTitle": "Storage Unit Cleanouts in Las Cruces, NM",
       "description": "Storage unit cleanouts and junk removal in Las Cruces, NM. We empty the unit, set aside what you keep, and leave it broom-clean.",
       "heading": "Storage unit cleanouts in Las Cruces",
       "intro": "Paying every month for a unit full of things you don't need? We empty it so you can close it out.",
       "sections": [
         {
-          "heading": "How a storage unit cleanout works",
+          "heading": "How we empty a storage unit",
           "text": "Tell us which facility and how big the unit is, and send a few photos if you can. On the scheduled day we set aside anything you want to keep, haul out the rest, and leave the unit broom-clean."
         },
         {
@@ -76,7 +78,7 @@
         }
       ],
       "includes": [
-        "Full or partial unit cleanouts",
+        "Full or partial units",
         "Setting aside what you want to keep",
         "Inherited units, with estate paperwork",
         "Units of any size"

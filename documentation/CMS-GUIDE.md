@@ -19,7 +19,9 @@ You can update the site's text without touching any code.
   once they are.
 - **Home Page:** the big headline, intro, the "How it works" steps, and the banner
   at the bottom of each page.
-- **Services:** the four cleanout types. Each has a short summary (home page card), a
+- **Services:** the four service types. Each has an optional short label (like "House" or
+  "Storage units", used in the footer, home page cards and lists; blank uses the full name),
+  a short summary (home page card), a
   full description and bullet points (Services page), and an icon.
 - **About Page:** your intro, story, and the three "What you can count on" points.
 - **FAQ:** add, edit, reorder or remove questions.

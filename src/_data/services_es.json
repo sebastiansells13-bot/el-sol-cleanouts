@@ -2,6 +2,7 @@
   "list": [
     {
       "title": "Desocupación de casas",
+      "shortTitle": "Casas",
       "icon": "house",
       "summary": "Casas completas, cuartos, garajes, áticos y cobertizos.",
       "description": "¿Se muda, se cambia a algo más pequeño, está resolviendo una herencia o entregando una casa de renta? Usted nos dice qué se queda y nosotros sacamos lo demás, desde un garaje lleno hasta una casa entera.",
@@ -15,6 +16,7 @@
     },
     {
       "title": "Desocupación de negocios",
+      "shortTitle": "Negocios",
       "icon": "business",
       "summary": "Oficinas, tiendas y restaurantes, en el horario que le convenga.",
       "description": "¿Va a cerrar, cambiarse de local o remodelar? Retiramos muebles, exhibidores, equipo e inventario sobrante, y dejamos el local listo para el próximo inquilino.",
@@ -27,6 +29,7 @@
     },
     {
       "title": "Desocupación industrial",
+      "shortTitle": "Industrial",
       "icon": "industrial",
       "summary": "Almacenes, talleres, patios y obras.",
       "description": "Espacios grandes, montones grandes. Sacamos tarimas, racks, chatarra y escombro de almacenes, talleres, patios y obras, y dejamos el piso barrido.",
@@ -39,6 +42,7 @@
     },
     {
       "title": "Desocupación de bodegas",
+      "shortTitle": "Bodegas",
       "icon": "storage",
       "summary": "Vaciada, ordenada y barrida.",
       "description": "Deje de pagar renta por una bodega (storage) que no usa. La vaciamos, apartamos lo que usted quiera conservar y la dejamos barrida para que pueda entregarla. Antes le pediremos el contrato de renta o los papeles de la herencia, para confirmar que la unidad es suya.",

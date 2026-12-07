@@ -25,10 +25,10 @@
           {%- for service in svc.list %}
           {%- set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
           {%- if detail and detail.title == service.title %}
-          <li><a href="{{ u.services }}{{ detail.slug }}/">{{ service.title }}</a></li>
+          <li><a href="{{ u.services }}{{ detail.slug }}/">{{ service.shortTitle or service.title }}</a></li>
           {%- else %}
-          <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.title }}</a></li>
-          {%- if detail %}<li><a href="{{ u.services }}{{ detail.slug }}/">{{ detail.title }}</a></li>{% endif %}
+          <li><a href="{{ u.services }}#{{ service.title | slugify or ('service-' + loop.index) }}">{{ service.shortTitle or service.title }}</a></li>
+          {%- if detail %}<li><a href="{{ u.services }}{{ detail.slug }}/">{{ detail.shortTitle or detail.title }}</a></li>{% endif %}
           {%- endif %}
           {%- endfor %}
         </ul>

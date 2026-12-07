@@ -2,19 +2,21 @@
   "list": [
     {
       "title": "House Cleanouts",
+      "shortTitle": "House",
       "icon": "house",
       "summary": "Whole homes, single rooms, garages, attics and sheds.",
       "description": "Moving, downsizing, settling an estate or turning over a rental? Point out what stays, and we haul out the rest, from one packed garage to an entire house.",
       "includes": [
-        "Whole-house and single-room cleanouts",
+        "Whole-house and single-room jobs",
         "Garages, attics, sheds and yards",
-        "Estate and move-out cleanouts",
+        "Estate and move-out jobs",
         "Furniture and appliance removal"
       ],
       "detailKey": "estate"
     },
     {
       "title": "Business Cleanouts",
+      "shortTitle": "Business",
       "icon": "business",
       "summary": "Offices, retail spaces and restaurants, scheduled around your hours.",
       "description": "Closing, relocating or remodeling? We remove furniture, fixtures, equipment and leftover inventory, and leave the space ready for the next tenant.",
@@ -22,11 +24,12 @@
         "Office furniture and cubicles",
         "Retail fixtures and shelving",
         "Leftover inventory and records boxes",
-        "Move-out and lease-end cleanouts"
+        "Move-out and lease-end jobs"
       ]
     },
     {
       "title": "Industrial Cleanouts",
+      "shortTitle": "Industrial",
       "icon": "industrial",
       "summary": "Warehouses, shops, yards and job sites.",
       "description": "Big spaces, big piles. We clear pallets, racking, scrap and general debris from warehouses, workshops, yards and job sites, and leave the floor swept.",
@@ -39,11 +42,12 @@
     },
     {
       "title": "Storage Unit Cleanouts",
+      "shortTitle": "Storage units",
       "icon": "storage",
       "summary": "Emptied, sorted and broom-clean.",
       "description": "Stop paying rent on a unit you don't use. We empty it, set aside anything you want to keep, and leave it broom-clean so you can close it out. First we'll ask for the rental agreement or estate paperwork, to confirm the unit is yours to clear.",
       "includes": [
-        "Full or partial unit cleanouts",
+        "Full or partial units",
         "Set aside items you want to keep",
         "Inherited units, with estate paperwork",
         "Units of any size"
