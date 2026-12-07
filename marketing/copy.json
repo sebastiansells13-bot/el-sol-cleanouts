@@ -71,7 +71,8 @@
         "Garages, sheds and storage units"
       ],
       "line": "Send photos and the address. You see the price before any work starts.",
-      "otherLang": "Hablamos español: también atendemos a sus clientes en español.",
+      "otherLang": "Hablamos español con sus clientes.",
+      "frontHint": "Scan the code on the back for an estimate →",
       "postage": "Postage"
     },
     "magnet": {
@@ -152,6 +153,7 @@
       ],
       "line": "Mándenos fotos y la dirección. Usted conoce el precio antes de empezar.",
       "otherLang": "We speak English too.",
+      "frontHint": "Escanee el código al reverso para una cotización →",
       "postage": "Franqueo"
     }
   }

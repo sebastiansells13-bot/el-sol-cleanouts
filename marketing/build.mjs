@@ -60,6 +60,7 @@ h1,h2,h3,.wordmark{font-family:"Bitter",serif;letter-spacing:-0.01em;line-height
 .sheet{position:relative;overflow:hidden;background:#FBF6EE;break-after:page}
 .sheet:last-child{break-after:auto}
 .art{display:block;width:100%;height:100%}
+.art .mountains__rays{display:none}
 .art .rr--a{transform:translateX(var(--rr))}
 .art .rr--b,.art .rr__run{display:none}
 .mark{display:block;flex:none}
@@ -97,13 +98,13 @@ const towns = (lang) => business.serviceTowns.join(" · ");
 function businessCard() {
   const en = copy.en, es = copy.es;
   const css = `
-.card-front .top{position:absolute;left:0;right:0;top:${BLEED + 0.2}in;display:flex;flex-direction:column;align-items:center;text-align:center}
+.card-front .top{position:absolute;left:0;right:0;top:${BLEED + 0.34}in;display:flex;flex-direction:column;align-items:center;text-align:center}
 .card-front .lockup{display:flex;align-items:center;gap:.09in}
 .card-front .mark{width:.6in;height:.4in}
 .card-front .wordmark{font-weight:800;font-size:17pt}
 .card-front .desc{margin-top:.07in;font-size:8pt;font-weight:600}
 .card-front .desc-es{font-size:8pt;color:#5C4A62;margin-top:.02in}
-.card-front .band{position:absolute;left:0;right:0;bottom:0;height:${0.86 + BLEED}in}
+.card-front .band{position:absolute;left:0;right:0;bottom:0;height:${0.62 + BLEED}in}
 .card-back{background:#2E2236;color:#FBF3E4}
 .card-back .safe{position:absolute;inset:${BLEED + 0.19}in}
 .card-back .lockup{display:flex;align-items:center;gap:.07in}
@@ -124,7 +125,7 @@ function businessCard() {
     <p class="desc">${en.descriptor}</p>
     <p class="desc-es" lang="es">${es.descriptor.split(" · ")[0]}</p>
   </div>
-  <div class="band">${hero({ viewBox: "230 85 820 275", align: "xMidYMin slice", birds: false })}</div>`, "card-front");
+  <div class="band">${hero({ viewBox: "0 40 1440 286", align: "xMidYMin slice", birds: false })}</div>`, "card-front");
   const back = sheet(3.5, 2, `
   <div class="safe">
     <p class="svc">${en.servicesShort.replace("|", "<br>")}<span class="svc-es" lang="es">${es.servicesShort.replace("|", "<br>")}</span></p>
@@ -140,30 +141,32 @@ function businessCard() {
 // ---------- 2. flyer (letter), EN + ES, plain or with tear-off tabs ----------
 function flyer(lang, tabs = false) {
   const c = copy[lang], f = c.flyer;
-  const heroH = tabs ? 3.75 : 3.95;
+  const heroH = tabs ? 4.22 : 4.4;
   const css = `
 .hero{position:absolute;left:0;right:0;top:0;height:${heroH + BLEED}in;background:linear-gradient(180deg,#FDF3DC 0%,#FBE3B8 40%,#F6C48E 72%,#EAA07C 100%)}
-.hero .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${tabs ? 1.3 : 1.5}in}
-.hero .text{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + 0.4}in}
+.hero .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${tabs ? 2.0 : 2.1}in}
+.hero .art-wrap .mountains__rays,.hero .art .mountains__rays{display:none}
+.hero .text{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + 0.3}in}
 .lockup{display:flex;align-items:center;gap:.12in}
 .hero .mark{width:.6in;height:.4in}
 .hero .wordmark{font-weight:800;font-size:17pt}
-.hero h1{font-weight:800;font-size:${lang === "es" ? 28 : 31}pt;line-height:1.05;margin-top:.2in;max-width:${lang === "es" ? 6.4 : 5.6}in;letter-spacing:-0.015em}
-.hero .lede{font-size:12.5pt;line-height:1.4;margin-top:.1in;max-width:${lang === "es" ? 5.6 : 4.9}in}
-.body{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + heroH + (tabs ? 0.22 : 0.3)}in}
-h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:${tabs ? 0.12 : 0.16}in .35in;margin-bottom:${tabs ? 0.22 : 0.3}in}
+.hero h1{font-weight:800;font-size:${lang === "es" ? 28 : 31}pt;line-height:1.05;margin-top:.12in;max-width:${lang === "es" ? 6.4 : 5.6}in;letter-spacing:-0.015em}
+.hero .lede{font-size:12.5pt;line-height:1.35;margin-top:.06in;max-width:${lang === "es" ? 5.6 : 4.9}in}
+.body{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + heroH + (tabs ? 0.14 : 0.18)}in}
+h2{font-size:16pt;font-weight:800;margin-bottom:.08in}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:${tabs ? 0.08 : 0.1}in .35in;margin-bottom:${tabs ? 0.12 : 0.16}in}
+.svc:nth-child(5){grid-column:1/-1}
 .svc{display:flex;gap:.13in;align-items:flex-start}
 .svc .ic{flex:none;width:.44in;height:.44in;border-radius:50%;background:#4E3558;color:#F9C74F;display:grid;place-items:center}
 .svc .icon{width:.27in;height:.27in}
 .svc h3{font-size:12pt;font-weight:700}
-.svc p{font-size:10pt;line-height:1.3;margin-top:.02in;color:#3D2E45}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.3in;list-style:none;counter-reset:s}
+.svc p{text-wrap:pretty;font-size:10pt;line-height:1.3;margin-top:.02in;color:#3D2E45}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.2in;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding-left:.48in}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:.36in;height:.36in;border-radius:50%;background:#F3A33A;display:grid;place-items:center;font:700 14pt "Bitter",serif;color:#2E2236}
 .steps h3{font-size:11.5pt;font-weight:700}
 .steps p{font-size:10pt;line-height:1.3;margin-top:.03in;color:#3D2E45}
-.cta{position:absolute;left:0;right:0;bottom:${tabs ? 1.5 + BLEED : 0.72 + BLEED}in;height:${tabs ? 1.7 : 2.05}in;background:#B5400F;color:#fff}
+.cta{position:absolute;left:0;right:0;bottom:${tabs ? 1.5 + BLEED : 0.86 + BLEED}in;height:${tabs ? 1.55 : 1.85}in;background:#B5400F;color:#fff}
 .cta .in{position:absolute;inset:0 ${BLEED + 0.5}in;display:flex;align-items:center;justify-content:space-between;gap:.4in}
 .cta h2{font-size:24pt;margin:0 0 .06in;color:#fff}
 .cta p{font-size:11.5pt;line-height:1.35;max-width:4.6in}
@@ -171,20 +174,21 @@ h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
 .cta .slot{margin-top:.12in;font-size:13pt;color:#fff}
 .cta .slot__number{font-size:20pt}
 .cta .qr{width:${tabs ? 1.3 : 1.45}in;height:${tabs ? 1.3 : 1.45}in;padding:.11in}
-.foot{position:absolute;left:0;right:0;bottom:0;height:${0.72 + BLEED}in;background:#2E2236;color:#FBF3E4}
+.foot{position:absolute;left:0;right:0;bottom:0;height:${0.86 + BLEED}in;background:#2E2236;color:#FBF3E4}
 .foot .ridge{position:absolute;left:0;right:0;top:-0.3in;height:.32in;color:#2E2236}
 .foot .ridge svg{display:block;width:100%;height:100%}
-.foot .in{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:.13in;font-size:9.5pt;line-height:1.4}
+.foot .in{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:.08in;font-size:9pt;line-height:1.35}
 .foot b{color:#F9C74F}
 .foot .small{font-size:8pt;opacity:.85}
+.foot .url{white-space:nowrap}
 .tabs{position:absolute;left:0;right:0;bottom:0;height:${1.5 + BLEED}in;background:#fff;border-top:1px dashed #8A7A80}
-.tabs .row{position:absolute;left:${BLEED + 0.25}in;right:${BLEED + 0.25}in;top:.14in;bottom:${BLEED + 0.22}in;display:grid;grid-template-columns:repeat(8,1fr)}
+.tabs .row{position:absolute;left:${BLEED + 0.25}in;right:${BLEED + 0.25}in;top:.1in;bottom:${BLEED + 0.27}in;display:grid;grid-template-columns:repeat(8,1fr)}
 .tab{border-left:1px dashed #8A7A80;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 .04in}
 .tab:first-child{border-left:0}
-.tab .qr{width:.74in;height:.74in;padding:.055in}
+.tab .qr{width:.7in;height:.7in;padding:.05in}
 .tab b{display:block;font:800 8.5pt "Bitter",serif;margin-top:.05in}
 .tab span{display:block;font-size:8pt;line-height:1.2;margin-top:.02in}
-.scissors{position:absolute;left:${BLEED + 0.02}in;top:-.1in;font-size:9pt;background:#fff;padding:0 .04in;color:#5C4A62}
+.scissors{position:absolute;left:${BLEED + 0.02}in;top:.01in;line-height:1;font-size:9pt;background:#fff;padding:0 .04in;color:#5C4A62}
 .tabs-note{position:absolute;right:${BLEED + 0.5}in;top:-0.26in;font-size:8pt;color:#5C4A62}`;
   const svcs = f.services.map((s) => `<div class="svc"><span class="ic">${icon(s.icon)}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></div>`).join("");
   const steps = f.steps.map((s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`).join("");
@@ -210,7 +214,7 @@ h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
   </div></div>
   ${tabs
     ? `<div class="tabs"><span class="scissors" aria-hidden="true">✂</span><div class="row">${tabRow}</div></div>`
-    : `<div class="foot"><div class="ridge">${footerRidge}</div><div class="in"><b>${f.townsLabel}:</b> ${towns(lang)} · ${siteUrl}<br><span class="small">${f.smallPrint}</span></div></div>`}`;
+    : `<div class="foot"><div class="ridge">${footerRidge}</div><div class="in"><b>${f.townsLabel}:</b> ${towns(lang)}<br><span class="url">${siteUrl}</span><br><span class="small">${f.smallPrint}</span></div></div>`}`;
   return { name: `flyer${tabs ? "-tearoff" : ""}-${lang}`, w: 8.5, h: 11, html: doc(8.5, 11, css, [sheet(8.5, 11, inner)], lang) };
 }
 
@@ -219,7 +223,8 @@ function postcard(lang) {
   const c = copy[lang], p = c.postcard;
   const css = `
 .front{background:linear-gradient(180deg,#FDF3DC 0%,#FBE3B8 40%,#F6C48E 72%,#EAA07C 100%)}
-.front .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${2.05 + BLEED}in}
+.front .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${1.6 + BLEED}in}
+.front .hint{position:absolute;right:${BLEED + 0.25}in;bottom:${BLEED + 0.12}in;font:600 9pt "Figtree",sans-serif;color:#FBF3E4}
 .front .text{position:absolute;left:${BLEED + 0.3}in;right:${BLEED + 0.3}in;top:${BLEED + 0.28}in}
 .lockup{display:flex;align-items:center;gap:.08in}
 .front .mark{width:.48in;height:.32in}
@@ -227,22 +232,23 @@ function postcard(lang) {
 .front h1{font-weight:800;font-size:${lang === "es" ? 17 : 19}pt;line-height:1.08;margin-top:.14in;max-width:4.9in}
 .front .sub{font-size:10pt;margin-top:.06in;font-weight:600}
 .back{background:#fff}
-.back .left{position:absolute;left:${BLEED + 0.25}in;top:${BLEED + 0.25}in;bottom:${BLEED + 0.25}in;width:2.65in}
+.back .left{display:flex;flex-direction:column;position:absolute;left:${BLEED + 0.25}in;top:${BLEED + 0.25}in;bottom:${BLEED + 0.25}in;width:2.65in}
 .back .mark{width:.39in;height:.26in}
 .back .wordmark{font-weight:800;font-size:10.5pt}
 .back .body{font-size:8.5pt;line-height:1.35;margin-top:.08in}
 .back ul{font-size:8.5pt;line-height:1.35;margin:.05in 0 0 .14in}
 .back .line{font-size:8pt;line-height:1.35;margin-top:.06in;font-weight:600}
-.back .cta{margin-top:.16in;display:flex;align-items:center;gap:.12in}
+.back .cta{margin-top:auto;display:flex;align-items:center;gap:.12in}
 .back .qr{width:.9in;height:.9in;padding:.075in;border:1px solid #E3D3BD}
 .back .slot{font-size:9pt;color:#B5400F}
 .back .slot__number{font-size:12pt;color:#2E2236}
 .back .other{font-size:7.5pt;color:#5C4A62;margin-top:.04in;font-weight:600}
-.back .url{position:absolute;left:0;bottom:0;font-size:7pt;color:#5C4A62}
-.back .divider{position:absolute;left:${BLEED + 3.05}in;top:${BLEED + 0.35}in;bottom:${BLEED + 0.8}in;border-left:1px solid #E3D3BD}
+.back .url{margin-top:.1in;font-size:7pt;color:#5C4A62}
+.back .divider{position:absolute;left:${BLEED + 3.05}in;top:${BLEED + 0.35}in;bottom:${BLEED + 0.25}in;border-left:1px solid #E3D3BD}
 .back .postage{position:absolute;right:${BLEED + 0.25}in;top:${BLEED + 0.25}in;width:.8in;height:.95in;border:1px dashed #B8A9AE;display:grid;place-items:center;font-size:7pt;color:#8A7A80;text-transform:uppercase;letter-spacing:.06em}`;
   const front = sheet(6, 4, `
-  <div class="art-wrap">${hero({ viewBox: "260 0 860 360", rr: 470 })}</div>
+  <div class="art-wrap">${hero({ viewBox: "100 20 1240 340", rr: 470 })}</div>
+  <p class="hint">${p.frontHint}</p>
   <div class="text"><div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div><h1>${p.headline}</h1><p class="sub">${p.sub}</p></div>`, "front");
   const back = sheet(6, 4, `
   <div class="left">
@@ -263,15 +269,15 @@ function magnet() {
   const m = copy.en.magnet;
   const css = `
 .mag .safe{position:absolute;left:${BLEED + 0.9}in;right:${BLEED + 0.9}in;top:${BLEED + 0.7}in}
-.mag .lockup{display:flex;align-items:center;gap:.5in}
-.mag .mark{width:5.7in;height:3.8in}
-.mag .wordmark{font-weight:800;font-size:150pt;letter-spacing:-0.02em}
+.mag .lockup{display:flex;align-items:flex-end;gap:.5in}
+.mag .mark{width:4.6in;height:3.05in}
+.mag .wordmark{font-weight:800;font-size:150pt;letter-spacing:-0.02em;line-height:.8}
 .mag .l1{font-size:100pt;font-weight:700;margin-top:.15in;line-height:1.1}
 .mag .l2{font-size:84pt;font-weight:700;color:#B5400F;line-height:1.15}
 .mag .phone{margin-top:.25in;height:1.6in;font-size:110pt}
 .mag .phone .slot__label{display:none}
 .mag .proof-slot{height:1.9in;width:16in;font-size:64pt;border-width:6px;margin-top:.25in;color:#5C4A62}
-.mag .band{position:absolute;left:0;right:0;bottom:0;height:${2.1 + BLEED}in}`;
+.mag .band{position:absolute;left:0;right:0;bottom:0;height:${2.9 + BLEED}in}`;
   const phone = hasPhone ? `<div class="phone">${slot(copy.en)}</div>` : `<div class="proof-slot">${m.phoneProof}</div>`;
   const inner = `
   <div class="safe">
@@ -280,7 +286,7 @@ function magnet() {
     <p class="l2" lang="es">${m.line2}</p>
     ${phone}
   </div>
-  <div class="band">${hero({ viewBox: "0 250 1440 110", rr: 980 })}</div>`;
+  <div class="band">${hero({ viewBox: "0 150 1440 210", rr: 980 })}</div>`;
   return { name: "vehicle-magnet", w: 24, h: 12, html: doc(24, 12, css, [sheet(24, 12, inner, "mag")]), needsPhone: true };
 }
 
