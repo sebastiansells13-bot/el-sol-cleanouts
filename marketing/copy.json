@@ -1,7 +1,7 @@
 {
   "_note": "Print copy for marketing/build.mjs. Only claims the website already makes: no prices, 'free', 'same-day', 'licensed/insured', years, stats or response times. Business details (name, phone, email, towns) come from src/_data/business.json, not from here.",
   "en": {
-    "descriptor": "Junk removal & cleanouts · Las Cruces, NM",
+    "descriptor": "Junk removal · Las Cruces, NM",
     "servicesShort": "House · Estate · Business|Industrial · Storage",
     "bilingual": "English y español",
     "scan": "Scan for an estimate",
@@ -9,33 +9,33 @@
     "callOrText": "Call or text",
     "call": "Call",
     "flyer": {
-      "headline": "Junk removal and cleanouts, handled.",
+      "headline": "Junk removal, handled.",
       "lede": "Houses, estates, businesses, industrial spaces and storage units. Point out what stays, and we clear the rest.",
       "servicesHeading": "What we clear out",
       "services": [
         {
           "icon": "house",
-          "title": "House cleanouts",
+          "title": "Houses",
           "text": "Whole homes, single rooms, garages, attics and sheds."
         },
         {
           "icon": "estate",
-          "title": "Estate cleanouts",
+          "title": "Estates",
           "text": "Settling an estate? Tell us what the family keeps. We clear the rest."
         },
         {
           "icon": "business",
-          "title": "Business cleanouts",
+          "title": "Businesses",
           "text": "Offices, retail spaces and restaurants, scheduled around your hours."
         },
         {
           "icon": "industrial",
-          "title": "Industrial cleanouts",
+          "title": "Industrial spaces",
           "text": "Warehouses, shops, yards and job sites."
         },
         {
           "icon": "storage",
-          "title": "Storage unit cleanouts",
+          "title": "Storage units",
           "text": "Emptied, sorted and broom-clean."
         }
       ],
@@ -62,12 +62,12 @@
     },
     "postcard": {
       "headline": "Turnover on a deadline? Hand us the clutter.",
-      "sub": "Cleanouts for listings, rentals and estates in Las Cruces.",
+      "sub": "Junk removal for listings, rentals and estates in Las Cruces.",
       "body": "We empty the property, sweep up and leave it ready for the next step.",
       "bullets": [
         "Move-outs and rental turnovers",
         "Houses getting ready to list",
-        "Estate cleanouts, handled with care",
+        "Estates, handled with care",
         "Garages, sheds and storage units"
       ],
       "line": "Send photos and the address. You see the price before any work starts.",
@@ -75,7 +75,7 @@
       "postage": "Postage"
     },
     "magnet": {
-      "line1": "Junk removal & cleanouts",
+      "line1": "Junk removal",
       "line2": "Retiro de cosas · Hablamos español",
       "phoneProof": "Phone number goes here"
     }
