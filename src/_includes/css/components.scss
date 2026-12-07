@@ -244,6 +244,110 @@
   }
 }
 
+// Roadrunners in the hero (organ-mountains.njk). Each bird's outer <g> moves
+// along the ground; .rr__run / .rr__stand swap the leg poses in step with it,
+// and the two .rr__step poses alternate quickly while running. Without motion
+// the first bird just stands in the desert and the second isn't drawn.
+.rr--a {
+  transform: translateX(470px);
+}
+
+.rr--b,
+.rr__run {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rr--b,
+  .rr__run {
+    display: inline;
+  }
+
+  .rr,
+  .rr__run,
+  .rr__stand,
+  .rr__head {
+    animation-duration: var(--rr-cycle);
+    animation-delay: var(--rr-delay);
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+  }
+
+  .rr--a {
+    --rr-cycle: 18s;
+    --rr-delay: 2s;
+    animation-name: rr-a-move;
+  }
+
+  .rr--b {
+    --rr-cycle: 26s;
+    --rr-delay: 11s;
+    animation-name: rr-b-move;
+  }
+
+  .rr--a .rr__run { animation-name: rr-a-run; animation-timing-function: step-end; }
+  .rr--a .rr__stand { animation-name: rr-a-stand; animation-timing-function: step-end; }
+  .rr--a .rr__head { animation-name: rr-a-bob; }
+  .rr--b .rr__run { animation-name: rr-b-run; animation-timing-function: step-end; }
+  .rr--b .rr__stand { animation-name: rr-b-stand; animation-timing-function: step-end; }
+  .rr--b .rr__head { animation-name: rr-b-bob; }
+
+  .rr__step {
+    animation: rr-step 0.18s step-end infinite;
+  }
+
+  .rr__step--b {
+    animation-delay: -0.09s;
+  }
+}
+
+@keyframes rr-step {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+// Bird A: runs in, pauses (with a couple of head bobs), runs off.
+@keyframes rr-a-move {
+  0% { transform: translateX(-80px); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+  14%, 30% { transform: translateX(470px); animation-timing-function: cubic-bezier(0.6, 0, 1, 1); }
+  44%, 100% { transform: translateX(1540px); }
+}
+@keyframes rr-a-run {
+  0% { opacity: 1; }
+  13.5% { opacity: 0; }
+  30% { opacity: 1; }
+}
+@keyframes rr-a-stand {
+  0% { opacity: 0; }
+  13.5% { opacity: 1; }
+  30% { opacity: 0; }
+}
+@keyframes rr-a-bob {
+  0%, 17%, 19%, 23%, 25%, 100% { transform: none; }
+  18%, 24% { transform: translate(1px, 2px); }
+}
+
+// Bird B (mirrored, so it faces left): same idea, right to left.
+@keyframes rr-b-move {
+  0% { transform: translateX(1540px); animation-timing-function: cubic-bezier(0.3, 0, 0.4, 1); }
+  12%, 24% { transform: translateX(980px); animation-timing-function: cubic-bezier(0.6, 0, 1, 1); }
+  40%, 100% { transform: translateX(-80px); }
+}
+@keyframes rr-b-run {
+  0% { opacity: 1; }
+  11.5% { opacity: 0; }
+  24% { opacity: 1; }
+}
+@keyframes rr-b-stand {
+  0% { opacity: 0; }
+  11.5% { opacity: 1; }
+  24% { opacity: 0; }
+}
+@keyframes rr-b-bob {
+  0%, 15%, 17%, 100% { transform: none; }
+  16% { transform: translate(1px, 2px); }
+}
+
 // Trust strip under the hero buttons: honest, confirmed facts only.
 .trust {
   list-style: none;
