@@ -7,3 +7,4 @@ docs/
 src/_includes/css/index.css
 test-results/
 playwright-report/
+marketing/build/

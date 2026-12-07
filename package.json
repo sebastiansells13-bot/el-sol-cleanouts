@@ -16,7 +16,9 @@
     "test": "node --test \"tests/unit/*.test.mjs\"",
     "test:browser": "playwright test",
     "watch:eleventy": "cross-env ELEVENTY_ENV=development eleventy --serve",
-    "watch:sass": "npm run sass -- --watch"
+    "watch:sass": "npm run sass -- --watch",
+    "marketing": "node marketing/build.mjs",
+    "marketing:qr": "python3 marketing/scripts/make_qr.py"
   },
   "license": "UNLICENSED",
   "devDependencies": {

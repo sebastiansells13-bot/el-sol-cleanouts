@@ -121,6 +121,14 @@ are built from `origin`; the feed and JSON-LD from `url`).
 - The Organ Mountains SVG (`components/organ-mountains.njk`) is the brand's centerpiece.
   See [DESIGN.md](documentation/DESIGN.md) before changing it or the palette.
 
+- **Print kit** (`marketing/`, not part of the website build): `npm run marketing`
+  renders the business card, flyers (plain and tear-off), realtor postcards and vehicle
+  magnet to `marketing/print/*.pdf` (0.125in bleed) and `marketing/previews/*.jpg`, from
+  `marketing/copy.json`, `business.json` and the site's own SVG components. Files carry a
+  `-PROOF` suffix while there's no phone and no `formspreeId` (the QR would lead to a
+  "coming soon" page). Re-run it after changing business details or the art, and keep
+  `copy.json` to the same no-invented-claims rule as the site. See `marketing/README.md`.
+
 ## Commands
 
 - **Dev**: `npm start` (Sass + Eleventy at http://localhost:8080/)
