@@ -84,6 +84,11 @@ self-host a slab (e.g. Roboto Slab via `@fontsource`) rather than linking Google
   To regenerate: `cd scripts/organ-skyline && python3 horizon.py && python3 to_svg.py 48
   122 48 292`, then paste `paths.json`'s `hero` and `footer` into the two `d` attributes
   (about 6 minutes; the free API allows 1 request a second).
+- **Roadrunners:** two greater roadrunners (New Mexico's state bird), as flat
+  silhouettes on the desert floor of the hero. One dashes in from the left, stops to bob
+  its head and runs off. A smaller one crosses right to left later in the loop. Pure CSS
+  keyframes (`rr-*` in `components.scss`) move each bird and swap its leg poses. With
+  `prefers-reduced-motion`, only the first bird shows, standing still.
 - **Logo mark and favicon:** the sun behind five pointed needles of stepped heights,
   the tallest just right of center, simplified from the traced hero skyline. A
   matching round stroke softens the points.
