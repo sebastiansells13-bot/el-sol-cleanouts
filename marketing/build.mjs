@@ -102,16 +102,21 @@ h1,h2,h3,.wordmark{font-family:"Bitter",serif;letter-spacing:-0.01em;line-height
 .slot{display:flex;flex-direction:column;justify-content:center}
 .slot__label{font-weight:600;opacity:.85}
 .slot__number{font-weight:800;letter-spacing:.01em;white-space:nowrap}
+.slot__email{font-weight:500;white-space:nowrap;opacity:.92}
+.slot--row{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;column-gap:.35em}
+.slot--row .slot__email{flex-basis:100%}
 .slot--cta{flex-direction:row;align-items:center;justify-content:flex-start;gap:.35em;font-weight:800}
 .proof-slot{border:2px dashed currentColor;border-radius:.2in;display:grid;place-items:center;font-weight:700;opacity:.6}
 `;
 
 // Fixed-size contact slot: phone once business.json has one, otherwise an
-// arrow pointing at the QR (never "Phone: ____").
-function slot(c, { arrow = "→" } = {}) {
+// arrow pointing at the QR (never "Phone: ____"). The email line follows the
+// phone when business.json has one (email: false leaves it off, as on the
+// magnet). row: true sets the label on the number's line, to save height.
+function slot(c, { arrow = "→", email = true, row = false } = {}) {
   if (hasPhone) {
     const label = business.textMessages ? c.callOrText : c.call;
-    return `<div class="slot"><span class="slot__label">${label}</span><span class="slot__number">${business.phone}</span>${business.email ? `<span class="slot__email">${business.email}</span>` : ""}</div>`;
+    return `<div class="slot${row ? " slot--row" : ""}"><span class="slot__label">${label}</span><span class="slot__number">${business.phone}</span>${email && business.email ? `<span class="slot__email">${business.email}</span>` : ""}</div>`;
   }
   return arrow === "←"
     ? `<div class="slot slot--cta"><span aria-hidden="true">${arrow}</span><span>${c.scan}</span></div>`
@@ -149,6 +154,7 @@ function businessCard() {
 .card-back .bi{font-size:8.5pt;font-weight:700;color:#F9C74F;margin-top:.08in}
 .card-back .slot{margin-top:.1in;font-size:10.5pt;color:#fff}
 .card-back .slot__number{font-size:12pt}
+.card-back .slot__email{font-size:8.5pt;margin-top:.03in}
 .card-back .qr{position:absolute;right:0;top:0;width:.86in;height:.86in;padding:.075in}
 .card-back .qr-es{position:absolute;right:0;top:.92in;width:.86in;text-align:center;font-size:7pt;line-height:1.2;opacity:.9}
 .card-back .url{position:absolute;left:0;bottom:0;font-size:7pt;letter-spacing:.01em;opacity:.9}`;
@@ -163,7 +169,7 @@ function businessCard() {
   <div class="safe">
     <p class="svc">${en.servicesShort.replace("|", "<br>")}<span class="svc-es" lang="es">${es.servicesShort.replace("|", "<br>")}</span></p>
     <p class="bi">${en.bilingual}</p>
-    ${slot(en, { arrow: "→" })}
+    ${slot(en, { arrow: "→", row: true })}
     <div class="qr">${qr("en")}</div>
     ${hasPhone ? "" : `<p class="qr-es" lang="es">${es.scan}</p>`}
     <p class="url">${siteUrl}</p>
@@ -203,12 +209,16 @@ h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
 .steps h3{font-size:11.5pt;font-weight:700}
 .steps p{font-size:10pt;line-height:1.3;margin-top:.03in;color:#3D2E45}
 .cta{position:absolute;left:0;right:0;bottom:${tabs ? 1.5 + BLEED : 0.72 + BLEED}in;height:${tabs ? 1.7 : 2.05}in;background:#B5400F;color:#fff}
-.cta .in{position:absolute;inset:0 ${BLEED + 0.5}in;display:flex;align-items:center;justify-content:space-between;gap:.4in}
-.cta h2{font-size:24pt;margin:0 0 .06in;color:#fff}
-.cta p{font-size:11.5pt;line-height:1.35;max-width:4.6in}
+.cta .in{position:absolute;inset:0 ${BLEED + 0.5}in ${tabs ? 0 : 0.2}in;display:flex;align-items:center;justify-content:space-between;gap:.4in}
+.cta h2{font-size:${tabs ? 22 : 24}pt;margin:0 0 .06in;color:#fff}
+.cta p{font-size:${tabs ? 11 : 11.5}pt;line-height:1.35;max-width:4.6in}
 .cta .price{font-weight:700;margin-top:.04in}
-.cta .slot{margin-top:.12in;font-size:13pt;color:#fff}
-.cta .slot__number{font-size:20pt}
+.cta .slot{margin-top:${tabs ? 0.08 : 0.12}in;font-size:13pt;color:#fff}
+.cta .slot__number{font-size:${tabs ? 19 : 20}pt}
+.cta .slot__email{flex-basis:auto;margin-left:.12in;padding-left:.2in;border-left:1px solid rgba(255,255,255,.55)}
+html[lang=es] .cta .slot{font-size:11.5pt}
+html[lang=es] .cta .slot__number{font-size:19pt}
+html[lang=es] .cta .slot__email{margin-left:.08in;padding-left:.14in}
 .cta .qr{width:${tabs ? 1.3 : 1.45}in;height:${tabs ? 1.3 : 1.45}in;padding:.11in}
 .foot{position:absolute;left:0;right:0;bottom:0;height:${0.72 + BLEED}in;background:#2E2236;color:#FBF3E4}
 .foot .ridge{position:absolute;left:0;right:0;top:-0.3in;height:.32in;color:#2E2236}
@@ -244,7 +254,7 @@ h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
     <ol class="steps">${steps}</ol>
   </div>
   <div class="cta"><div class="in">
-    <div><h2>${f.ctaHeading}</h2><p>${f.ctaText}</p><p class="price">${c.priceFirst}<br>${c.bilingual}.</p>${hasPhone ? slot(c) : ""}</div>
+    <div><h2>${f.ctaHeading}</h2><p>${f.ctaText}</p><p class="price">${c.priceFirst}<br>${c.bilingual}.</p>${hasPhone ? slot(c, { row: true }) : ""}</div>
     <div class="qr">${qr(lang)}</div>
   </div></div>
   ${tabs
@@ -277,6 +287,7 @@ function postcard(lang) {
 .back .qr{width:.9in;height:.9in;padding:.075in;border:1px solid #E3D3BD}
 .back .slot{font-size:9pt;color:#B5400F}
 .back .slot__number{font-size:12pt;color:#2E2236}
+.back .slot__email{font-size:8.5pt;margin-top:.01in}
 .back .other{font-size:7.5pt;color:#5C4A62;margin-top:.04in;font-weight:600}
 .back .url{position:absolute;left:0;bottom:0;font-size:7pt;color:#5C4A62}
 .back .divider{position:absolute;left:${BLEED + 3.05}in;top:${BLEED + 0.35}in;bottom:${BLEED + 0.8}in;border-left:1px solid #E3D3BD}
@@ -316,7 +327,7 @@ function magnet() {
 .mag .phone .slot__label{display:none}
 .mag .proof-slot{height:1.9in;width:16in;font-size:64pt;border-width:6px;margin-top:.25in;color:#5C4A62}
 .mag .band{position:absolute;left:0;right:0;bottom:0;height:${bandH}in}`;
-  const phone = hasPhone ? `<div class="phone">${slot(copy.en)}</div>` : `<div class="proof-slot">${m.phoneProof}</div>`;
+  const phone = hasPhone ? `<div class="phone">${slot(copy.en, { email: false })}</div>` : `<div class="proof-slot">${m.phoneProof}</div>`;
   const inner = `
   <div class="safe">
     <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
