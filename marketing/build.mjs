@@ -216,6 +216,9 @@ h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
 .cta .slot{margin-top:${tabs ? 0.08 : 0.12}in;font-size:13pt;color:#fff}
 .cta .slot__number{font-size:${tabs ? 19 : 20}pt}
 .cta .slot__email{flex-basis:auto;margin-left:.12in;padding-left:.2in;border-left:1px solid rgba(255,255,255,.55)}
+html[lang=es] .cta .slot{font-size:11.5pt}
+html[lang=es] .cta .slot__number{font-size:19pt}
+html[lang=es] .cta .slot__email{margin-left:.08in;padding-left:.14in}
 .cta .qr{width:${tabs ? 1.3 : 1.45}in;height:${tabs ? 1.3 : 1.45}in;padding:.11in}
 .foot{position:absolute;left:0;right:0;bottom:0;height:${0.72 + BLEED}in;background:#2E2236;color:#FBF3E4}
 .foot .ridge{position:absolute;left:0;right:0;top:-0.3in;height:.32in;color:#2E2236}
