@@ -180,6 +180,19 @@
     margin: 0.6rem 0 0.875rem;
     text-wrap: balance;
     overflow-wrap: break-word;
+
+    // Tablet and up: the English headline is a single line. The size scales
+    // with the viewport so it always fits the text column (capped at 3.5rem);
+    // Spanish is much longer, so it keeps the balanced two-line wrap. No
+    // nowrap: the headline is CMS-editable, and a longer one should wrap
+    // rather than run off the screen.
+    @media (min-width: 48rem) {
+      font-size: clamp(2rem, 4.4vw, 3.5rem);
+
+      &:lang(en) {
+        max-width: none;
+      }
+    }
   }
 
   .hero__lede {
@@ -987,6 +1000,13 @@
 .service-page {
   .prose h2 {
     margin: 2.25rem 0 0.6rem;
+    text-wrap: balance;
+
+    // Two-column layout at tablet widths leaves this column narrow; a slightly
+    // smaller size keeps long (Spanish) headings to two lines instead of three.
+    @media (min-width: 48rem) and (max-width: 63.99rem) {
+      font-size: 1.4rem;
+    }
   }
 
   .prose h2:first-child {

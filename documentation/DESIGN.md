@@ -93,7 +93,7 @@ self-host a slab (e.g. Roboto Slab via `@fontsource`) rather than linking Google
   the tallest just right of center, simplified from the traced hero skyline. A
   matching round stroke softens the points.
 - **Hero layout:** text left-aligned on the logo's edge (eyebrow in accent red, Bitter
-  H1 capped at 13.5em with `text-wrap: balance`, lede capped at 34rem, check-mark trust
+  H1 on one line from 48rem in English (no width cap, size scales with the viewport), balanced over two lines in Spanish and on phones; lede capped at 34rem, check-mark trust
   points). From 48rem the hero fills the first screen (`min-height` from `100svh` minus
   the 4.5rem header) with the range at the bottom, so the mountains are in view on a
   laptop.
