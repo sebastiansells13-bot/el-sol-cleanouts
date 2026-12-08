@@ -15,20 +15,19 @@ The door hanger and yard sign were cut. Cold door-to-door hanging is a poor fit
 for a one-time, need-based service and runs into HOA and neighbor complaints.
 Yard signs need permission and do little before there are jobs to put them at.
 
-## Before printing: why every file says PROOF
+## Before printing
 
-`src/_data/business.json` has no phone number and no `formspreeId` yet. Until
-one of them is set, the QR codes lead to a Contact page that says estimate requests
-are "coming soon", so every file is written with a `-PROOF` suffix. The magnet stays
-a proof until there's a phone number, because a QR on a moving vehicle can't be scanned.
+The phone number and Formspree form ID are in `src/_data/business.json`, so the files
+in `print/` are print-ready (no `-PROOF` suffix). The phone number fills the slot that
+said "Scan for an estimate →" before it was set.
 
-To make the kit print-ready:
+If the phone number and `formspreeId` are both ever cleared, the build marks every
+file `-PROOF` again, because the QR codes would lead to a Contact page that says
+estimate requests are "coming soon". The magnet is a proof whenever there's no phone
+number, because a QR on a moving vehicle can't be scanned.
 
-1. Add `phone` (and `textMessages: true` if the number takes texts) and/or
-   `formspreeId` in Pages CMS → Business Info, or in `src/_data/business.json`.
-2. Run `npm run marketing`. The phone number drops into the same slot that now shows
-   "Scan for an estimate →", so the layouts don't change.
-3. Check `previews/` and send the PDFs in `print/` (no longer `-PROOF`) to the printer.
+After changing the phone number or any print copy, run `npm run marketing`, check
+`previews/`, then send the PDFs in `print/` to the printer.
 
 If the site moves to a custom domain, update `url` in `src/_data/metadata.json`, run
 `npm run marketing:qr` to regenerate the QR codes (needs `pip install reportlab`),
