@@ -33,8 +33,41 @@ const markSvg = stripNunjucks(read("src/_includes/components/logo-mark.njk")).tr
 const iconSrc = read("src/_includes/components/icon.njk");
 const qr = (lang) => fs.readFileSync(path.join(here, `assets/qr-estimate-${lang}.svg`), "utf8");
 
-function hero({ viewBox = "0 0 1440 360", align = "xMidYMax slice", rr = 470, birds = true } = {}) {
-  let svg = heroSvg.replace('viewBox="0 0 1440 360"', `viewBox="${viewBox}"`).replace(/preserveAspectRatio="[^"]*"/, `preserveAspectRatio="${align}"`);
+// The hero art lives in a 1440 x 360 viewBox. Its tallest peak (Organ Needle)
+// tops out at y=48, the sun at y=40 and the sun's rays at about y=15, so every
+// piece shows the art from y=ART_TOP down: the whole range with sky above it,
+// as on the site. hero() takes the art box's size in inches and builds a
+// viewBox with exactly that aspect ratio, so nothing is left for
+// preserveAspectRatio to crop.
+const ART_W = 1440, ART_H = 360, ART_TOP = 12;
+const artHeight = (wIn) => (wIn * (ART_H - ART_TOP)) / ART_W; // box height that fits the art's full width
+// Where each ground layer meets the art's left/right edge. When a box is wider
+// than the art at the scale its height allows, the ground carries on flat from
+// there as open desert, so the range never ends in a hard edge.
+const GROUND = [
+  { find: /<path fill="#C98E9C"[^>]*\/>/, fill: "#C98E9C", left: null, right: 186 },
+  { find: /<path fill="#7A5486"[^>]*\/>/, fill: "#7A5486", left: 199.9, right: 246.9 },
+  { find: /<path fill="#4E3558"[^>]*\/>/, fill: "#4E3558", left: 330, right: 312 },
+  { find: /<g fill="#2E2236">\s*<path [^>]*\/>/, fill: null, left: 338, right: 328 }, // inherits the <g>'s fill
+];
+
+// w, h: the art box in inches. cx: the art x to centre on when the box is
+// narrower than the art. anchor: where the art sits when the box is wider.
+function hero({ w, h, cx = 640, anchor = "center", rr = 470, birds = true }) {
+  const vh = ART_H - ART_TOP;
+  const vw = (vh * w) / h;
+  const x0 = vw <= ART_W
+    ? Math.min(Math.max(cx - vw / 2, 0), ART_W - vw)
+    : anchor === "right" ? ART_W - vw : (ART_W - vw) / 2;
+  const x1 = x0 + vw;
+  const viewBox = [x0, ART_TOP, vw, vh].map((n) => +n.toFixed(2)).join(" ");
+  let svg = heroSvg.replace('viewBox="0 0 1440 360"', `viewBox="${viewBox}"`).replace(/preserveAspectRatio="[^"]*"/, 'preserveAspectRatio="xMidYMax meet"');
+  for (const g of GROUND) {
+    const fill = g.fill ? ` fill="${g.fill}"` : "";
+    const left = x0 < 0 && g.left != null ? `<rect${fill} x="${x0.toFixed(2)}" y="${g.left}" width="${(1 - x0).toFixed(2)}" height="${ART_H - g.left}"/>` : "";
+    const right = x1 > ART_W && g.right != null ? `<rect${fill} x="${ART_W - 1}" y="${g.right}" width="${(x1 - ART_W + 1).toFixed(2)}" height="${ART_H - g.right}"/>` : "";
+    if (left || right) svg = svg.replace(g.find, (m) => m + left + right);
+  }
   svg = svg.replace('class="mountains"', `class="art" style="--rr:${rr}px"`);
   if (!birds) svg = svg.replace(/class="rr rr--a"/, 'class="rr rr--a" style="display:none"');
   return svg;
@@ -96,6 +129,7 @@ const towns = (lang) => business.serviceTowns.join(" · ");
 // ---------- 1. business card (3.5 x 2), bilingual, two-sided ----------
 function businessCard() {
   const en = copy.en, es = copy.es;
+  const bandH = 0.915 + BLEED; // the whole range plus sky, clear of the Spanish line above
   const css = `
 .card-front .top{position:absolute;left:0;right:0;top:${BLEED + 0.2}in;display:flex;flex-direction:column;align-items:center;text-align:center}
 .card-front .lockup{display:flex;align-items:center;gap:.09in}
@@ -103,7 +137,7 @@ function businessCard() {
 .card-front .wordmark{font-weight:800;font-size:17pt}
 .card-front .desc{margin-top:.07in;font-size:8pt;font-weight:600}
 .card-front .desc-es{font-size:8pt;color:#5C4A62;margin-top:.02in}
-.card-front .band{position:absolute;left:0;right:0;bottom:0;height:${0.86 + BLEED}in}
+.card-front .band{position:absolute;left:0;right:0;bottom:0;height:${bandH}in}
 .card-back{background:#2E2236;color:#FBF3E4}
 .card-back .safe{position:absolute;inset:${BLEED + 0.19}in}
 .card-back .lockup{display:flex;align-items:center;gap:.07in}
@@ -124,7 +158,7 @@ function businessCard() {
     <p class="desc">${en.descriptor}</p>
     <p class="desc-es" lang="es">${es.descriptor.split(" · ")[0]}</p>
   </div>
-  <div class="band">${hero({ viewBox: "230 85 820 275", align: "xMidYMin slice", birds: false })}</div>`, "card-front");
+  <div class="band">${hero({ w: 3.5 + 2 * BLEED, h: bandH, birds: false })}</div>`, "card-front");
   const back = sheet(3.5, 2, `
   <div class="safe">
     <p class="svc">${en.servicesShort.replace("|", "<br>")}<span class="svc-es" lang="es">${es.servicesShort.replace("|", "<br>")}</span></p>
@@ -140,15 +174,20 @@ function businessCard() {
 // ---------- 2. flyer (letter), EN + ES, plain or with tear-off tabs ----------
 function flyer(lang, tabs = false) {
   const c = copy[lang], f = c.flyer;
-  const heroH = tabs ? 3.75 : 3.95;
+  // The art band has to be tall enough for the whole range, peaks and sun
+  // included. EN's one-line headline leaves room for the art at full width;
+  // ES's two-line headline leaves less, so its art is a little smaller and the
+  // desert runs on flat at both sides.
+  const artH = lang === "es" ? (tabs ? 1.44 : 1.62) : artHeight(8.5 + 2 * BLEED);
+  const heroH = lang === "es" ? (tabs ? 3.78 : 3.96) : 4.1;
   const css = `
 .hero{position:absolute;left:0;right:0;top:0;height:${heroH + BLEED}in;background:linear-gradient(180deg,#FDF3DC 0%,#FBE3B8 40%,#F6C48E 72%,#EAA07C 100%)}
-.hero .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${tabs ? 1.3 : 1.5}in}
-.hero .text{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + 0.4}in}
+.hero .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${artH}in}
+.hero .text{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + 0.32}in}
 .lockup{display:flex;align-items:center;gap:.12in}
 .hero .mark{width:.6in;height:.4in}
 .hero .wordmark{font-weight:800;font-size:17pt}
-.hero h1{font-weight:800;font-size:${lang === "es" ? 28 : 31}pt;line-height:1.05;margin-top:.2in;max-width:${lang === "es" ? 6.4 : 5.6}in;letter-spacing:-0.015em}
+.hero h1{font-weight:800;font-size:${lang === "es" ? 28 : 31}pt;line-height:1.05;margin-top:.16in;max-width:${lang === "es" ? 6.4 : 5.6}in;letter-spacing:-0.015em}
 .hero .lede{font-size:12.5pt;line-height:1.4;margin-top:.1in;max-width:${lang === "es" ? 5.6 : 4.9}in}
 .body{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + heroH + (tabs ? 0.22 : 0.3)}in}
 h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
@@ -191,7 +230,7 @@ h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
   const tabRow = Array.from({ length: 8 }, () => `<div class="tab"><div class="qr">${qr(lang)}</div><b>${business.name}</b><span>${hasPhone ? business.phone : f.tab}</span></div>`).join("");
   const inner = `
   <div class="hero">
-    <div class="art-wrap">${hero({ rr: 300 })}</div>
+    <div class="art-wrap">${hero({ w: 8.5 + 2 * BLEED, h: artH, rr: 300 })}</div>
     <div class="text">
       <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
       <h1>${f.headline}</h1>
@@ -217,9 +256,10 @@ h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
 // ---------- 3. postcard (6 x 4) for realtors / property managers ----------
 function postcard(lang) {
   const c = copy[lang], p = c.postcard;
+  const artH = 2.325 + BLEED; // the whole range plus sky, clear of the subhead
   const css = `
 .front{background:linear-gradient(180deg,#FDF3DC 0%,#FBE3B8 40%,#F6C48E 72%,#EAA07C 100%)}
-.front .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${2.05 + BLEED}in}
+.front .art-wrap{position:absolute;left:0;right:0;bottom:0;height:${artH}in}
 .front .text{position:absolute;left:${BLEED + 0.3}in;right:${BLEED + 0.3}in;top:${BLEED + 0.28}in}
 .lockup{display:flex;align-items:center;gap:.08in}
 .front .mark{width:.48in;height:.32in}
@@ -242,7 +282,7 @@ function postcard(lang) {
 .back .divider{position:absolute;left:${BLEED + 3.05}in;top:${BLEED + 0.35}in;bottom:${BLEED + 0.8}in;border-left:1px solid #E3D3BD}
 .back .postage{position:absolute;right:${BLEED + 0.25}in;top:${BLEED + 0.25}in;width:.8in;height:.95in;border:1px dashed #B8A9AE;display:grid;place-items:center;font-size:7pt;color:#8A7A80;text-transform:uppercase;letter-spacing:.06em}`;
   const front = sheet(6, 4, `
-  <div class="art-wrap">${hero({ viewBox: "260 0 860 360", rr: 470 })}</div>
+  <div class="art-wrap">${hero({ w: 6 + 2 * BLEED, h: artH, rr: 470 })}</div>
   <div class="text"><div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div><h1>${p.headline}</h1><p class="sub">${p.sub}</p></div>`, "front");
   const back = sheet(6, 4, `
   <div class="left">
@@ -261,6 +301,10 @@ function postcard(lang) {
 // ---------- 4. vehicle magnet (24 x 12), bilingual, phone required ----------
 function magnet() {
   const m = copy.en.magnet;
+  // 24 in is far wider than the art at any height that clears the phone slot,
+  // so the range sits at the right (its peaks right of the slot) and the
+  // desert runs on flat under the text.
+  const bandH = 2.375 + BLEED;
   const css = `
 .mag .safe{position:absolute;left:${BLEED + 0.9}in;right:${BLEED + 0.9}in;top:${BLEED + 0.7}in}
 .mag .lockup{display:flex;align-items:center;gap:.5in}
@@ -271,7 +315,7 @@ function magnet() {
 .mag .phone{margin-top:.25in;height:1.6in;font-size:110pt}
 .mag .phone .slot__label{display:none}
 .mag .proof-slot{height:1.9in;width:16in;font-size:64pt;border-width:6px;margin-top:.25in;color:#5C4A62}
-.mag .band{position:absolute;left:0;right:0;bottom:0;height:${2.1 + BLEED}in}`;
+.mag .band{position:absolute;left:0;right:0;bottom:0;height:${bandH}in}`;
   const phone = hasPhone ? `<div class="phone">${slot(copy.en)}</div>` : `<div class="proof-slot">${m.phoneProof}</div>`;
   const inner = `
   <div class="safe">
@@ -280,7 +324,7 @@ function magnet() {
     <p class="l2" lang="es">${m.line2}</p>
     ${phone}
   </div>
-  <div class="band">${hero({ viewBox: "0 250 1440 110", rr: 980 })}</div>`;
+  <div class="band">${hero({ w: 24 + 2 * BLEED, h: bandH, anchor: "right", rr: 980 })}</div>`;
   return { name: "vehicle-magnet", w: 24, h: 12, html: doc(24, 12, css, [sheet(24, 12, inner, "mag")]), needsPhone: true };
 }
 
