@@ -58,8 +58,9 @@ are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `ur
   "presupuesto") for an estimate, "bodega (storage)" for a storage unit, "desocupar" for
   a cleanout. Keep new copy consistent. Never machine-translate client edits. The
   client writes both versions in the CMS.
-- **Service landing pages** (`/services/estate-cleanouts/`, `/services/storage-unit-cleanouts/`
-  and their Spanish twins under `/es/servicios/`) are data-driven:
+- **Service landing pages** (one per service: `/services/house-cleanouts/`, `business-cleanouts/`,
+  `industrial-cleanouts/`, `storage-unit-cleanouts/`, plus the extra `estate-cleanouts/`, and
+  their Spanish twins under `/es/servicios/`) are data-driven:
   `service_pages.json` / `service_pages_es.json` (CMS "Service Pages") are flattened by
   `src/_data/servicePageList.js` and paginated by one template, `src/service-page.njk`.
   Twins pair by `key` and set `translationUrl`. A `services.json` entry links to its
@@ -71,7 +72,11 @@ are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `ur
   JSON-LD plus a `@graph` of the LocalBusiness `@id`, a Service and a BreadcrumbList.
   "Other cleanouts" lists sibling landing pages first, then services without a page.
   Keep a landing page's `title` equal to its `services.json` title when it's the same
-  service (storage), so the Service Area list shows it once; estate is the extra page.
+  service, so the Service Area list shows it once; estate is the extra page. The home
+  service cards and the footer link to a service's landing page when the titles match,
+  otherwise to its section on `/services/`. A landing page no service points to
+  (estate) is listed by the `servicePageOrphans` filter: in the footer, and on
+  `/services/` under the service whose page names it as `related` (house).
 - **Front matter escaping**: `eleventyComputed` string values end in `| safe`, because
   the layout escapes them again on output. Without it `&` renders as `&amp;amp;`.
 - **Service area** (`/service-area/`, `/es/area-de-servicio/`, `src/service-area.njk`) lists

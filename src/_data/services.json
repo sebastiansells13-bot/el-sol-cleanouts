@@ -12,7 +12,7 @@
         "Estate and move-out jobs",
         "Furniture and appliance removal"
       ],
-      "detailKey": "estate"
+      "detailKey": "house"
     },
     {
       "title": "Business Cleanouts",
@@ -25,20 +25,22 @@
         "Retail fixtures and shelving",
         "Leftover inventory and records boxes",
         "Move-out and lease-end jobs"
-      ]
+      ],
+      "detailKey": "business"
     },
     {
       "title": "Industrial Cleanouts",
       "shortTitle": "Industrial",
       "icon": "industrial",
       "summary": "Warehouses, shops, yards and job sites.",
-      "description": "Big spaces, big piles. We clear pallets, racking, scrap and general debris from warehouses, workshops, yards and job sites, and leave the floor swept.",
+      "description": "Big spaces, big piles. We clear pallets, shelving, scrap and general debris from warehouses, workshops, yards and job sites, and leave the floor swept.",
       "includes": [
         "Warehouses and workshops",
-        "Pallets, racking and shelving",
+        "Pallets and shelving",
         "Scrap and general debris",
         "Yard and lot cleanups"
-      ]
+      ],
+      "detailKey": "industrial"
     },
     {
       "title": "Storage Unit Cleanouts",

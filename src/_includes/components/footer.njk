@@ -31,6 +31,9 @@
           {%- if detail %}<li><a href="{{ u.services }}{{ detail.slug }}/">{{ detail.shortTitle or detail.title }}</a></li>{% endif %}
           {%- endif %}
           {%- endfor %}
+          {%- for extra in servicePageList | servicePageOrphans(lang, svc.list) %}
+          <li><a href="{{ u.services }}{{ extra.slug }}/">{{ extra.shortTitle or extra.title }}</a></li>
+          {%- endfor %}
         </ul>
       </div>
     </div>
