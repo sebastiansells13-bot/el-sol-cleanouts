@@ -68,6 +68,21 @@ module.exports = function (eleventyConfig) {
     return (list || []).filter((p) => p.lang === lang && !used.has(p.key));
   });
 
+  // The extra pages to link under one service's section on /services/: each
+  // orphan goes under the FIRST service (in services.json order) whose landing
+  // page names it as `related`, so it appears once even when several pages
+  // relate to it (house and storage both relate to estate).
+  eleventyConfig.addFilter("servicePageExtrasFor", (list, lang, services, key) => {
+    const pages = (list || []).filter((p) => p.lang === lang);
+    const byKey = new Map(pages.map((p) => [p.key, p]));
+    const used = new Set((services || []).map((s) => s.detailKey).filter(Boolean));
+    return pages.filter((orphan) => {
+      if (used.has(orphan.key)) return false;
+      const home = (services || []).find((s) => byKey.get(s.detailKey)?.related === orphan.key);
+      return home && home.detailKey === key;
+    });
+  });
+
   // Posts in one language (posts default to "en"; src/posts/es/ sets "es").
   eleventyConfig.addFilter("byLang", (items, lang = "en") =>
     (items || []).filter((item) => (item.data.lang || "en") === lang)
