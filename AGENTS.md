@@ -76,7 +76,8 @@ are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `ur
   service cards and the footer link to a service's landing page when the titles match,
   otherwise to its section on `/services/`. A landing page no service points to
   (estate) is listed by the `servicePageOrphans` filter: in the footer, and on
-  `/services/` under the service whose page names it as `related` (house).
+  `/services/` once, under the first service whose page names it as `related` (house;
+  storage relates to estate too, so `servicePageExtrasFor` picks the first).
 - **Front matter escaping**: `eleventyComputed` string values end in `| safe`, because
   the layout escapes them again on output. Without it `&` renders as `&amp;amp;`.
 - **Service area** (`/service-area/`, `/es/area-de-servicio/`, `src/service-area.njk`) lists
