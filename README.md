@@ -8,7 +8,7 @@ Built from [client-site-starter](https://github.com/sebastiansells13-bot/client-
 Eleventy 3 + Nunjucks, [Pages CMS](https://app.pagescms.org/edit/sebastiansells13-bot/el-sol-cleanouts)
 for content editing, and GitHub Actions that test, build and deploy to GitHub Pages.
 
-- [Live site](https://sebastiansells13-bot.github.io/el-sol-cleanouts/)
+- [Live site](https://elsolcleanouts.com/)
 - [Builds and deployments](https://github.com/sebastiansells13-bot/el-sol-cleanouts/actions)
 
 ## Start here

@@ -29,10 +29,10 @@ number, because a QR on a moving vehicle can't be scanned.
 After changing the phone number or any print copy, run `npm run marketing`, check
 `previews/`, then send the PDFs in `print/` to the printer.
 
-If the site moves to a custom domain, update `url` in `src/_data/metadata.json`, run
+The QR codes and the printed web address come from `url` in `src/_data/metadata.json`
+(now `https://elsolcleanouts.com`). If the domain ever changes, update it there, run
 `npm run marketing:qr` to regenerate the QR codes (needs `pip install reportlab`),
-then `npm run marketing`. A short domain would also make the printed web address
-readable on the card and magnet.
+then `npm run marketing`.
 
 ## Commands
 

@@ -19,10 +19,10 @@ Keep it up to date as the site diverges from the template.
 ## Site-specific rules
 
 Client: **El Sol Cleanouts**, a new house, business, industrial and storage-unit
-cleanout company in Las Cruces, NM. No custom domain yet: the site is served from
-`https://sebastiansells13-bot.github.io/el-sol-cleanouts/` (empty `CNAME`). When a domain is
-bought, set `CNAME`, `metadata.url` and `metadata.origin` (the sitemap and hreflang links
-are built from `origin`; the feed and JSON-LD from `url`).
+cleanout company in Las Cruces, NM. The site is served from `https://elsolcleanouts.com/`
+(`CNAME`, so the build uses no path prefix), with DNS at Cloudflare pointing at GitHub
+Pages. `metadata.url` and `metadata.origin` hold the domain (the sitemap and hreflang links
+are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `url`).
 
 - `src/_data/business.json` owns the business name, contact details, hours, service
   area, Formspree ID and social links. Templates hide any blank field. Never fill in a
