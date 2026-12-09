@@ -47,7 +47,166 @@
         "Anything the family wants to keep",
         "Any deadline, such as a closing date"
       ],
-      "related": "storage"
+      "related": "house"
+    },
+    {
+      "key": "house",
+      "slug": "house-cleanouts",
+      "icon": "house",
+      "title": "House Cleanouts",
+      "shortTitle": "House",
+      "seoTitle": "House Cleanouts in Las Cruces, NM",
+      "description": "House cleanouts and junk removal in Las Cruces, NM. Whole homes or a single room, garage, attic or shed. We haul it out and leave it swept.",
+      "heading": "House cleanouts in Las Cruces",
+      "intro": "Moving, downsizing or turning over a rental? Point out what stays, and we'll take care of the rest.",
+      "sections": [
+        {
+          "heading": "Whole house or just one room",
+          "text": "Some jobs are an entire home. Others are one packed garage, an attic or a backyard shed. Tell us what needs to go and we'll plan the job around it."
+        },
+        {
+          "heading": "Moving, downsizing and rental turnover",
+          "text": "People call us before a move, after a move, or when a tenant has left things behind. If you're a landlord or property manager, we can coordinate access and timing with you."
+        },
+        {
+          "heading": "What we take",
+          "text": "Furniture, appliances, boxes, yard debris and general household items. Hazardous materials such as paint, fuel and chemicals need special handling, so tell us if the home has any."
+        }
+      ],
+      "includes": [
+        "Whole-house and single-room jobs",
+        "Garages, attics, sheds and yards",
+        "Move-out and rental turnover jobs",
+        "Furniture and appliance removal"
+      ],
+      "faq": [
+        {
+          "question": "Can you clear a home a tenant left behind?",
+          "answer": "Yes, if you are the owner or the property manager and you approve the work. Tell us about the situation when you ask for an estimate, and we'll go over the details with you."
+        },
+        {
+          "question": "How does pricing work?",
+          "answer": "Send us a few photos and the details of the job, and we'll give you an estimate. We agree on the price with you before any work starts."
+        }
+      ],
+      "ctaText": "Tell us about the home and what needs to go, and we'll give you an estimate.",
+      "sendUs": [
+        "The address and roughly how big the home is",
+        "A few photos of the rooms, garage and yard",
+        "Anything you want to keep",
+        "Any move-out or listing date"
+      ],
+      "related": "estate"
+    },
+    {
+      "key": "business",
+      "slug": "business-cleanouts",
+      "icon": "business",
+      "title": "Business Cleanouts",
+      "shortTitle": "Business",
+      "seoTitle": "Office & Business Cleanouts in Las Cruces, NM",
+      "description": "Office, retail and restaurant cleanouts in Las Cruces, NM. We remove furniture, fixtures and leftovers, and plan around your business hours.",
+      "heading": "Office and business cleanouts in Las Cruces",
+      "intro": "Closing, relocating or remodeling? We clear the space so you can hand it back or start the next project.",
+      "sections": [
+        {
+          "heading": "Offices, retail and restaurants",
+          "text": "We remove desks, cubicles, shelving, display fixtures, kitchen equipment and leftover inventory. Send photos and we'll plan the job around what's in the space."
+        },
+        {
+          "heading": "Scheduled around your hours",
+          "text": "Tell us your hours and we'll plan the job around them."
+        },
+        {
+          "heading": "Landlords and property managers",
+          "text": "Many leases require a space to be returned empty. If a landlord or property manager controls access, we'll coordinate with them, and we'll confirm who approves the work before we start."
+        },
+        {
+          "heading": "What we take",
+          "text": "Furniture, fixtures, equipment, boxes and general debris. Hazardous materials such as paint, fuel and chemicals need special handling, so tell us if the space has any."
+        }
+      ],
+      "includes": [
+        "Office furniture and cubicles",
+        "Retail fixtures and shelving",
+        "Leftover inventory and records boxes",
+        "Move-out and lease-end jobs"
+      ],
+      "faq": [
+        {
+          "question": "Can you work around our business hours?",
+          "answer": "Yes. Tell us when the space is open and when it's easiest for us to work, and we'll plan the job around it."
+        },
+        {
+          "question": "What about old records and files?",
+          "answer": "Tell us up front if there are records boxes. Some papers may need to be kept or shredded, and that decision is yours or your business's to make."
+        },
+        {
+          "question": "How does pricing work?",
+          "answer": "Send us a few photos and the details of the job, and we'll give you an estimate. We agree on the price with you before any work starts."
+        }
+      ],
+      "ctaText": "Tell us about the space and your timeline, and we'll give you an estimate.",
+      "sendUs": [
+        "The business address and type of space",
+        "A few photos of the space and what's in it",
+        "Anything that needs to stay",
+        "Your move-out or lease-end date, and the landlord's contact if there is one"
+      ],
+      "related": "industrial"
+    },
+    {
+      "key": "industrial",
+      "slug": "industrial-cleanouts",
+      "icon": "industrial",
+      "title": "Industrial Cleanouts",
+      "shortTitle": "Industrial",
+      "seoTitle": "Warehouse & Industrial Cleanouts in Las Cruces, NM",
+      "description": "Warehouse and industrial cleanouts in Las Cruces, NM. We clear pallets, shelving, scrap and debris from warehouses, shops, yards and job sites.",
+      "heading": "Warehouse and industrial cleanouts in Las Cruces",
+      "intro": "We clear warehouses, workshops, yards and job sites so you can get back to work.",
+      "sections": [
+        {
+          "heading": "Warehouses, shops and yards",
+          "text": "We clear pallets, shelving, scrap and general debris from warehouses, workshops, storage yards, lots and job sites. For racking, send photos and we'll tell you if we can take it on."
+        },
+        {
+          "heading": "Tell us about the site",
+          "text": "Send photos and tell us how the site is accessed, such as a dock, a gate or a rolling door. Knowing what's there and how we get in helps us plan the job."
+        },
+        {
+          "heading": "What we take",
+          "text": "Pallets, scrap metal, wood and general debris. Hazardous materials such as paint, fuel and chemicals need special handling, so tell us if the site has any."
+        }
+      ],
+      "includes": [
+        "Warehouses and workshops",
+        "Pallets and shelving",
+        "Scrap and general debris",
+        "Yard and lot cleanups"
+      ],
+      "faq": [
+        {
+          "question": "Can you take down racking and shelving?",
+          "answer": "Tell us what kind of racking you have and send photos. We'll let you know when we give you the estimate whether it's a job we can take on."
+        },
+        {
+          "question": "What if there are chemicals or fuel on site?",
+          "answer": "Tell us before we come. Hazardous materials need special handling, so we need to know what's there and what we can and can't take."
+        },
+        {
+          "question": "How does pricing work?",
+          "answer": "Send us a few photos and the details of the job, and we'll give you an estimate. We agree on the price with you before any work starts."
+        }
+      ],
+      "ctaText": "Tell us about the site and what needs to go, and we'll give you an estimate.",
+      "sendUs": [
+        "The site address and type of space",
+        "A few photos of the space, yard or lot",
+        "How we get in, such as a dock or gate",
+        "Your deadline, and anything that needs to stay"
+      ],
+      "related": "business"
     },
     {
       "key": "storage",

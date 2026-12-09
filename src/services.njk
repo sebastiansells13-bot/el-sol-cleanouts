@@ -39,6 +39,11 @@ eleventyComputed:
       {%- set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
       {%- if detail %}
       <p class="service-detail__more"><a href="{{ u.services }}{{ detail.slug }}/">{{ s.learnMoreAbout }} {{ detail.title | lower }}</a></p>
+      {#- An extra page no service owns (estate) is linked from the section
+          whose landing page names it as `related` (house). -#}
+      {%- for extra in servicePageList | servicePageOrphans(lang, svc.list) %}{% if extra.key == detail.related %}
+      <p class="service-detail__more"><a href="{{ u.services }}{{ extra.slug }}/">{{ s.learnMoreAbout }} {{ extra.title | lower }}</a></p>
+      {%- endif %}{% endfor %}
       {%- endif %}
     </div>
   </section>

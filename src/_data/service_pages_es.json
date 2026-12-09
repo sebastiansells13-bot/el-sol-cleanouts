@@ -28,7 +28,7 @@
         "Desocupación total o parcial de la casa",
         "Apartamos lo que la familia conserva",
         "Muebles, electrodomésticos y artículos del hogar",
-        "Garajes, cobertizos y patios"
+        "Garajes, tejabanes y patios"
       ],
       "faq": [
         {
@@ -47,7 +47,166 @@
         "Lo que la familia quiere conservar",
         "Cualquier fecha límite, como el cierre de una venta"
       ],
-      "related": "storage"
+      "related": "house"
+    },
+    {
+      "key": "house",
+      "slug": "desocupacion-de-casas",
+      "icon": "house",
+      "title": "Desocupación de casas",
+      "shortTitle": "Casas",
+      "seoTitle": "Desocupación de casas y retiro de muebles en Las Cruces, NM",
+      "description": "Desocupación de casas y retiro de muebles y cosas viejas en Las Cruces, NM. Una casa entera o solo un cuarto, garaje, tapanco o tejabán. Nos lo llevamos y la dejamos barrida.",
+      "heading": "Desocupación de casas en Las Cruces",
+      "intro": "¿Se muda, se va a mudar a una casa más chica o entrega una casa de renta? Usted nos dice qué se queda y nosotros nos encargamos de lo demás.",
+      "sections": [
+        {
+          "heading": "Una casa entera o solo un cuarto",
+          "text": "Algunos trabajos son una casa completa. Otros son un garaje lleno, un tapanco o un tejabán en el patio. Díganos qué hay que sacar y planeamos el trabajo según eso."
+        },
+        {
+          "heading": "Mudanzas y casas de renta",
+          "text": "Nos llaman antes de una mudanza, después de ella, o cuando un inquilino dejó cosas. Si usted es dueño o administrador de propiedades, podemos coordinar con usted el acceso y los horarios."
+        },
+        {
+          "heading": "Lo que nos llevamos",
+          "text": "Muebles, electrodomésticos, cajas, ramas y desechos del patio, y artículos del hogar en general. Los materiales peligrosos, como pintura, combustible y químicos, requieren un manejo especial; díganos si la casa tiene alguno."
+        }
+      ],
+      "includes": [
+        "Casas completas o cuartos individuales",
+        "Garajes, tapancos, tejabanes y patios",
+        "Mudanzas y casas de renta",
+        "Retiro de muebles y electrodomésticos"
+      ],
+      "faq": [
+        {
+          "question": "¿Pueden desocupar una casa que dejó un inquilino?",
+          "answer": "Sí, si usted es el dueño o el administrador de la propiedad y aprueba el trabajo. Cuéntenos la situación al pedir la cotización y revisamos los detalles con usted."
+        },
+        {
+          "question": "¿Cómo se calcula el precio?",
+          "answer": "Mándenos unas fotos y los detalles del trabajo, y le daremos una cotización. Nos ponemos de acuerdo con usted en el precio antes de empezar."
+        }
+      ],
+      "ctaText": "Cuéntenos sobre la casa y lo que hay que sacar, y le daremos una cotización.",
+      "sendUs": [
+        "La dirección y el tamaño aproximado de la casa",
+        "Unas fotos de los cuartos, el garaje y el patio",
+        "Lo que quiere conservar",
+        "La fecha de mudanza o de venta, si la hay"
+      ],
+      "related": "estate"
+    },
+    {
+      "key": "business",
+      "slug": "desocupacion-de-negocios",
+      "icon": "business",
+      "title": "Desocupación de negocios",
+      "shortTitle": "Negocios",
+      "seoTitle": "Desocupación de oficinas y locales en Las Cruces, NM",
+      "description": "Desocupación de oficinas, tiendas y restaurantes en Las Cruces, NM. Retiramos muebles, exhibidores y sobrantes, y planeamos el trabajo según su horario.",
+      "heading": "Desocupación de negocios en Las Cruces",
+      "intro": "¿Va a cerrar, cambiarse de local o remodelar? Desocupamos el espacio para que pueda entregarlo o empezar el siguiente proyecto.",
+      "sections": [
+        {
+          "heading": "Oficinas, tiendas y restaurantes",
+          "text": "Retiramos escritorios, cubículos, estantería, exhibidores, equipo de cocina e inventario sobrante. Mándenos fotos y planeamos el trabajo según lo que haya en el local."
+        },
+        {
+          "heading": "En el horario que le convenga",
+          "text": "Díganos su horario y planeamos el trabajo según él."
+        },
+        {
+          "heading": "Propietarios y administradores de propiedades",
+          "text": "Muchos contratos de renta exigen entregar el local vacío. Si el propietario o el administrador controla el acceso, coordinamos con ellos, y antes de empezar confirmamos quién aprueba el trabajo."
+        },
+        {
+          "heading": "Lo que nos llevamos",
+          "text": "Muebles, exhibidores, equipo, cajas y desechos en general. Los materiales peligrosos, como pintura, combustible y químicos, requieren un manejo especial; díganos si el local tiene alguno."
+        }
+      ],
+      "includes": [
+        "Muebles y cubículos de oficina",
+        "Exhibidores y estantería de tiendas",
+        "Inventario sobrante y cajas de archivo",
+        "Desocupación al terminar el contrato de renta"
+      ],
+      "faq": [
+        {
+          "question": "¿Pueden trabajar en el horario de nuestro negocio?",
+          "answer": "Sí. Díganos cuándo está abierto el local y cuándo nos queda mejor trabajar, y planeamos el trabajo según eso."
+        },
+        {
+          "question": "¿Y los archivos y papeles viejos?",
+          "answer": "Avísenos desde el principio si hay cajas de archivo. Algunos papeles tal vez haya que conservarlos o triturarlos, y esa decisión le corresponde a usted o a su negocio."
+        },
+        {
+          "question": "¿Cómo se calcula el precio?",
+          "answer": "Mándenos unas fotos y los detalles del trabajo, y le daremos una cotización. Nos ponemos de acuerdo con usted en el precio antes de empezar."
+        }
+      ],
+      "ctaText": "Cuéntenos sobre el local y sus fechas, y le daremos una cotización.",
+      "sendUs": [
+        "La dirección del negocio y el tipo de local",
+        "Unas fotos del local y de lo que hay adentro",
+        "Lo que debe quedarse",
+        "La fecha de entrega del local o fin del contrato, y el contacto del propietario si lo hay"
+      ],
+      "related": "industrial"
+    },
+    {
+      "key": "industrial",
+      "slug": "desocupacion-industrial",
+      "icon": "industrial",
+      "title": "Desocupación industrial",
+      "shortTitle": "Industrial",
+      "seoTitle": "Desocupación de almacenes y talleres en Las Cruces, NM",
+      "description": "Desocupación de almacenes, talleres, patios y obras en Las Cruces, NM. Retiramos tarimas, estantería, chatarra y escombro, y dejamos el piso barrido.",
+      "heading": "Desocupación industrial en Las Cruces",
+      "intro": "Desocupamos almacenes, talleres, patios y obras para que usted pueda volver al trabajo.",
+      "sections": [
+        {
+          "heading": "Almacenes, talleres y patios",
+          "text": "Retiramos tarimas, estantería, chatarra y escombro en general de almacenes, talleres, patios, terrenos y obras. Si tiene racks, mándenos fotos y le decimos si podemos hacer el trabajo."
+        },
+        {
+          "heading": "Cuéntenos del lugar",
+          "text": "Mándenos fotos y díganos cómo se entra, por ejemplo por un andén de carga, un portón o una cortina metálica. Saber qué hay y por dónde entramos nos ayuda a planear el trabajo."
+        },
+        {
+          "heading": "Lo que nos llevamos",
+          "text": "Tarimas, chatarra de metal, madera y escombro en general. Los materiales peligrosos, como pintura, combustible y químicos, requieren un manejo especial; díganos si el lugar tiene alguno."
+        }
+      ],
+      "includes": [
+        "Almacenes y talleres",
+        "Tarimas y estantería",
+        "Chatarra y escombro en general",
+        "Limpieza de patios y terrenos"
+      ],
+      "faq": [
+        {
+          "question": "¿Pueden desarmar racks y estantería?",
+          "answer": "Díganos qué tipo de racks tiene y mándenos fotos. Al darle la cotización le avisamos si es un trabajo que podemos hacer."
+        },
+        {
+          "question": "¿Y si hay químicos o combustible en el lugar?",
+          "answer": "Avísenos antes de ir. Los materiales peligrosos requieren un manejo especial, así que necesitamos saber qué hay y qué podemos y no podemos llevarnos."
+        },
+        {
+          "question": "¿Cómo se calcula el precio?",
+          "answer": "Mándenos unas fotos y los detalles del trabajo, y le daremos una cotización. Nos ponemos de acuerdo con usted en el precio antes de empezar."
+        }
+      ],
+      "ctaText": "Cuéntenos sobre el lugar y lo que hay que sacar, y le daremos una cotización.",
+      "sendUs": [
+        "La dirección y el tipo de espacio",
+        "Unas fotos del espacio, el patio o el terreno",
+        "Cómo se entra, por ejemplo por un andén o un portón",
+        "Su fecha límite y lo que debe quedarse"
+      ],
+      "related": "business"
     },
     {
       "key": "storage",

@@ -4,15 +4,15 @@
       "title": "Desocupación de casas",
       "shortTitle": "Casas",
       "icon": "house",
-      "summary": "Casas completas, cuartos, garajes, áticos y cobertizos.",
-      "description": "¿Se muda, se cambia a algo más pequeño, está resolviendo una herencia o entregando una casa de renta? Usted nos dice qué se queda y nosotros sacamos lo demás, desde un garaje lleno hasta una casa entera.",
+      "summary": "Casas completas, cuartos, garajes, tapancos y tejabanes.",
+      "description": "¿Se muda, se va a mudar a una casa más chica, está resolviendo una herencia o entregando una casa de renta? Usted nos dice qué se queda y nosotros sacamos lo demás, desde un garaje lleno hasta una casa entera.",
       "includes": [
         "Casas completas o cuartos individuales",
-        "Garajes, áticos, cobertizos y patios",
+        "Garajes, tapancos, tejabanes y patios",
         "Herencias y mudanzas",
         "Retiro de muebles y electrodomésticos"
       ],
-      "detailKey": "estate"
+      "detailKey": "house"
     },
     {
       "title": "Desocupación de negocios",
@@ -25,20 +25,22 @@
         "Exhibidores y estantería de tiendas",
         "Inventario sobrante y cajas de archivo",
         "Desocupación al terminar el contrato de renta"
-      ]
+      ],
+      "detailKey": "business"
     },
     {
       "title": "Desocupación industrial",
       "shortTitle": "Industrial",
       "icon": "industrial",
       "summary": "Almacenes, talleres, patios y obras.",
-      "description": "Espacios grandes, montones grandes. Sacamos tarimas, racks, chatarra y escombro de almacenes, talleres, patios y obras, y dejamos el piso barrido.",
+      "description": "Espacios grandes, montones grandes. Sacamos tarimas, estantería, chatarra y escombro de almacenes, talleres, patios y obras, y dejamos el piso barrido.",
       "includes": [
         "Almacenes y talleres",
-        "Tarimas, racks y estantería",
+        "Tarimas y estantería",
         "Chatarra y escombro en general",
         "Limpieza de patios y terrenos"
-      ]
+      ],
+      "detailKey": "industrial"
     },
     {
       "title": "Desocupación de bodegas",

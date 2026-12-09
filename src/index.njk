@@ -39,11 +39,15 @@ permalink: "{{ urls[lang].home }}"
     <div class="card-grid card-grid--4">
       {% for service in svc.list %}
       {%- set sid = service.title | slugify or ("service-" + loop.index) %}
+      {#- Same rule as the footer: a service with its own landing page (same
+          title) links there; otherwise to its section on the Services page. -#}
+      {%- set detail = servicePageList | servicePageFor(lang, service.detailKey) %}
+      {%- set href = (u.services + detail.slug + "/") if (detail and detail.title == service.title) else (u.services + "#" + sid) %}
       {#- The link sits in the heading (accessible name = visible title) and
           stretches over the whole card through .service-card__link::after. -#}
       <article class="service-card">
         <span class="service-card__icon">{% set iconName = service.icon %}{% include "components/icon.njk" %}</span>
-        <h3><a class="service-card__link" href="{{ u.services }}#{{ sid }}">{{ service.shortTitle or service.title }}</a></h3>
+        <h3><a class="service-card__link" href="{{ href }}">{{ service.shortTitle or service.title }}</a></h3>
         <p>{{ service.summary }}</p>
       </article>
       {% endfor %}

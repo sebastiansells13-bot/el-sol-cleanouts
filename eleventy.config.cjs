@@ -60,6 +60,14 @@ module.exports = function (eleventyConfig) {
     (key && (list || []).find((p) => p.lang === lang && p.key === key)) || null
   );
 
+  // Landing pages in one language that no service points to through its
+  // detailKey (today: estate, the extra page). The footer and /services/ use
+  // this so an extra page never loses its links when detailKeys change.
+  eleventyConfig.addFilter("servicePageOrphans", (list, lang, services) => {
+    const used = new Set((services || []).map((s) => s.detailKey).filter(Boolean));
+    return (list || []).filter((p) => p.lang === lang && !used.has(p.key));
+  });
+
   // Posts in one language (posts default to "en"; src/posts/es/ sets "es").
   eleventyConfig.addFilter("byLang", (items, lang = "en") =>
     (items || []).filter((item) => (item.data.lang || "en") === lang)
