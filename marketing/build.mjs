@@ -157,7 +157,7 @@ function businessCard() {
 .card-back .slot__email{font-size:8.5pt;margin-top:.03in}
 .card-back .qr{position:absolute;right:0;top:0;width:.86in;height:.86in;padding:.075in}
 .card-back .qr-es{position:absolute;right:0;top:.92in;width:.86in;text-align:center;font-size:7pt;line-height:1.2;opacity:.9}
-.card-back .url{position:absolute;left:0;bottom:0;font-size:7pt;letter-spacing:.01em;opacity:.9}`;
+.card-back .url{position:absolute;left:0;bottom:0;font-size:9pt;font-weight:700;letter-spacing:.01em;color:#fff}`;
   const front = sheet(3.5, 2, `
   <div class="top">
     <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
@@ -225,6 +225,8 @@ html[lang=es] .cta .slot__email{margin-left:.08in;padding-left:.14in}
 .foot .ridge svg{display:block;width:100%;height:100%}
 .foot .in{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:.13in;font-size:9.5pt;line-height:1.4}
 .foot b{color:#F9C74F}
+.foot .line{display:flex;justify-content:space-between;align-items:baseline;gap:.3in}
+.foot .web{font-size:10.5pt;font-weight:700;white-space:nowrap}
 .foot .small{font-size:8pt;opacity:.85}
 .tabs{position:absolute;left:0;right:0;bottom:0;height:${1.5 + BLEED}in;background:#fff;border-top:1px dashed #8A7A80}
 .tabs .row{position:absolute;left:${BLEED + 0.25}in;right:${BLEED + 0.25}in;top:.14in;bottom:${BLEED + 0.22}in;display:grid;grid-template-columns:repeat(8,1fr)}
@@ -259,7 +261,7 @@ html[lang=es] .cta .slot__email{margin-left:.08in;padding-left:.14in}
   </div></div>
   ${tabs
     ? `<div class="tabs"><span class="scissors" aria-hidden="true">✂</span><div class="row">${tabRow}</div></div>`
-    : `<div class="foot"><div class="ridge">${footerRidge}</div><div class="in"><b>${f.townsLabel}:</b> ${towns(lang)} · ${siteUrl}<br><span class="small">${f.smallPrint}</span></div></div>`}`;
+    : `<div class="foot"><div class="ridge">${footerRidge}</div><div class="in"><div class="line"><span><b>${f.townsLabel}:</b> ${towns(lang)}</span><span class="web">${siteUrl}</span></div><span class="small">${f.smallPrint}</span></div></div>`}`;
   return { name: `flyer${tabs ? "-tearoff" : ""}-${lang}`, w: 8.5, h: 11, html: doc(8.5, 11, css, [sheet(8.5, 11, inner)], lang) };
 }
 
@@ -289,7 +291,7 @@ function postcard(lang) {
 .back .slot__number{font-size:12pt;color:#2E2236}
 .back .slot__email{font-size:8.5pt;margin-top:.01in}
 .back .other{font-size:7.5pt;color:#5C4A62;margin-top:.04in;font-weight:600}
-.back .url{position:absolute;left:0;bottom:0;font-size:7pt;color:#5C4A62}
+.back .url{position:absolute;left:0;bottom:0;font-size:8.5pt;font-weight:700;color:#4E3558}
 .back .divider{position:absolute;left:${BLEED + 3.05}in;top:${BLEED + 0.35}in;bottom:${BLEED + 0.8}in;border-left:1px solid #E3D3BD}
 .back .postage{position:absolute;right:${BLEED + 0.25}in;top:${BLEED + 0.25}in;width:.8in;height:.95in;border:1px dashed #B8A9AE;display:grid;place-items:center;font-size:7pt;color:#8A7A80;text-transform:uppercase;letter-spacing:.06em}`;
   const front = sheet(6, 4, `
@@ -312,28 +314,33 @@ function postcard(lang) {
 // ---------- 4. vehicle magnet (24 x 12), bilingual, phone required ----------
 function magnet() {
   const m = copy.en.magnet;
-  // 24 in is far wider than the art at any height that clears the phone slot,
-  // so the range sits at the right (its peaks right of the slot) and the
-  // desert runs on flat under the text.
+  // 24 in is far wider than the art at any height that clears the text, so the
+  // range sits at the right and the desert runs on flat under the text. Every
+  // line ends above the sun's rays (about 9.6 in down from the top edge).
+  // Read from about 20 ft: the phone has the tallest digits (about 1.9 in), the
+  // web address comes next (about 1.5 in), and "Junk removal" sits beside the
+  // mark under the name to leave room for both.
   const bandH = 2.375 + BLEED;
   const css = `
-.mag .safe{position:absolute;left:${BLEED + 0.9}in;right:${BLEED + 0.9}in;top:${BLEED + 0.7}in}
-.mag .lockup{display:flex;align-items:center;gap:.5in}
-.mag .mark{width:5.7in;height:3.8in}
-.mag .wordmark{font-weight:800;font-size:150pt;letter-spacing:-0.02em}
-.mag .l1{font-size:100pt;font-weight:700;margin-top:.15in;line-height:1.1}
-.mag .l2{font-size:84pt;font-weight:700;color:#B5400F;line-height:1.15}
-.mag .phone{margin-top:.25in;height:1.6in;font-size:110pt}
+.mag .safe{position:absolute;left:${BLEED + 0.9}in;right:${BLEED + 0.9}in;top:${BLEED + 0.45}in}
+.mag .lockup{display:flex;align-items:center;gap:.45in}
+.mag .mark{width:4.35in;height:2.9in}
+.mag .name{display:flex;flex-direction:column}
+.mag .wordmark{font-weight:800;font-size:140pt;letter-spacing:-0.02em;line-height:.95}
+.mag .l1{font-size:92pt;font-weight:700;line-height:1;margin-top:.15in}
+.mag .l2{font-size:76pt;font-weight:700;color:#B5400F;line-height:1.1;margin-top:.1in}
+.mag .phone{margin-top:-.1in;font-size:190pt;line-height:1}
 .mag .phone .slot__label{display:none}
-.mag .proof-slot{height:1.9in;width:16in;font-size:64pt;border-width:6px;margin-top:.25in;color:#5C4A62}
+.mag .web{font-size:156pt;font-weight:700;color:#4E3558;line-height:1;letter-spacing:-0.01em;white-space:nowrap;margin-top:-.26in}
+.mag .proof-slot{height:2.2in;width:16in;font-size:64pt;border-width:6px;margin:.3in 0 .2in;color:#5C4A62}
 .mag .band{position:absolute;left:0;right:0;bottom:0;height:${bandH}in}`;
   const phone = hasPhone ? `<div class="phone">${slot(copy.en, { email: false })}</div>` : `<div class="proof-slot">${m.phoneProof}</div>`;
   const inner = `
   <div class="safe">
-    <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
-    <p class="l1">${m.line1}</p>
+    <div class="lockup">${mark()}<div class="name"><span class="wordmark">${business.name}</span><span class="l1">${m.line1}</span></div></div>
     <p class="l2" lang="es">${m.line2}</p>
     ${phone}
+    <p class="web">${siteUrl}</p>
   </div>
   <div class="band">${hero({ w: 24 + 2 * BLEED, h: bandH, anchor: "right", rr: 980 })}</div>`;
   return { name: "vehicle-magnet", w: 24, h: 12, html: doc(24, 12, css, [sheet(24, 12, inner, "mag")]), needsPhone: true };
