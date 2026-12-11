@@ -178,35 +178,39 @@ function businessCard() {
 }
 
 // ---------- 1b. business card (3.5 x 2), bilingual, one-sided ----------
-// Everything the two-sided card carries that a customer needs on one face:
-// name, what we do in both languages, phone, email, web, QR. The service list
-// is left to the website; the mountains run as a short band along the bottom.
+// What a customer needs on one face: name, what we do in both languages,
+// phone, email, QR and web. The service list is left to the website (use the
+// two-sided card for partner offices). The band is tall enough (0.73in) for the
+// whole range to span the trim, with no flat desert filling the sides.
+// Colors are solid, not opacity, so the printer's RIP can't flatten them.
 function businessCardOneSided() {
   const en = copy.en, es = copy.es;
-  const bandH = 0.5 + BLEED;
+  const bandH = 0.73 + BLEED;
   const css = `
 .card1 .safe{position:absolute;left:${BLEED + 0.16}in;right:${BLEED + 0.16}in;top:${BLEED + 0.15}in}
 .card1 .lockup{display:flex;align-items:center;gap:.07in}
 .card1 .mark{width:.45in;height:.3in}
 .card1 .wordmark{font-weight:800;font-size:13pt}
-.card1 .desc{margin-top:.06in;font-size:7.5pt;font-weight:600}
-.card1 .desc-es{font-size:7.5pt;color:#5C4A62;margin-top:.01in}
-.card1 .slot{margin-top:.08in;font-size:8.5pt}
-.card1 .slot__number{font-size:11pt}
-.card1 .slot__email{font-size:7.5pt;margin-top:.02in}
-.card1 .url{margin-top:.02in;font-size:7.5pt;font-weight:700}
-.card1 .qr{position:absolute;right:0;top:0;width:.74in;height:.74in;padding:.06in;border:1px solid #E4D8C8}
-.card1 .qr-es{position:absolute;right:0;top:.78in;width:.74in;text-align:center;font-size:6pt;line-height:1.2;color:#5C4A62}
+.card1 .desc{margin-top:.06in;font-size:8pt;font-weight:600}
+.card1 .desc-es{font-size:8pt;font-weight:500;color:#4A3A52;margin-top:.01in}
+.card1 .desc-es strong{font-weight:700;color:#4E3558}
+.card1 .slot{margin-top:.1in;font-size:8.5pt}
+.card1 .slot__label{opacity:1;color:#4D4252}
+.card1 .slot__number{font-size:12pt}
+.card1 .slot__email{font-size:8.5pt;font-weight:600;opacity:1;color:#2E2236;margin-top:.02in}
+.card1 .qr{position:absolute;right:0;top:.02in;width:.8in;height:.8in;padding:.085in;border:1px solid #E4D8C8}
+.card1 .under-qr{position:absolute;right:-.08in;top:.87in;width:.96in;text-align:center;line-height:1.25}
+.card1 .scan{font-size:6.5pt;font-weight:600;color:#4D4252}
+.card1 .url{font-size:7pt;font-weight:700;white-space:nowrap}
 .card1 .band{position:absolute;left:0;right:0;bottom:0;height:${bandH}in}`;
   const inner = `
   <div class="safe">
     <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
     <p class="desc">${en.descriptor}</p>
-    <p class="desc-es" lang="es">${es.descriptor.split(" · ")[0]} · ${en.bilingual}</p>
+    <p class="desc-es" lang="es">${es.cardLine} · <strong>${es.speaksSpanish}</strong></p>
     ${slot(en, { arrow: "→", row: true })}
-    ${hasPhone ? `<p class="url">${siteUrl}</p>` : ""}
     <div class="qr">${qr("en")}</div>
-    ${hasPhone ? "" : `<p class="qr-es" lang="es">${es.scan}</p>`}
+    <div class="under-qr"><p class="scan">${en.scan}</p>${hasPhone ? `<p class="url">${siteUrl}</p>` : ""}</div>
   </div>
   <div class="band">${hero({ w: 3.5 + 2 * BLEED, h: bandH, birds: false })}</div>`;
   return { name: "business-card-one-sided", w: 3.5, h: 2, html: doc(3.5, 2, css, [sheet(3.5, 2, inner, "card1")]) };

@@ -6,7 +6,7 @@ website's own data and artwork so the kit always matches the site.
 | Piece | Size | Language | File |
 |---|---|---|---|
 | Business card | 3.5 × 2 in, two-sided | Bilingual (EN front, EN + ES back) | `print/business-card.pdf` |
-| Business card, one-sided | 3.5 × 2 in, one side (blank back) | Bilingual | `print/business-card-one-sided.pdf` |
+| Business card, one-sided | 3.5 × 2 in, one side (blank back) | Bilingual (EN with an ES line) | `print/business-card-one-sided.pdf` |
 | Flyer | US Letter | Separate EN and ES | `print/flyer-en*.pdf`, `print/flyer-es*.pdf` |
 | Tear-off flyer (community boards) | US Letter, 8 QR tabs | Separate EN and ES | `print/flyer-tearoff-*.pdf` |
 | Realtor / property manager postcard | 6 × 4 in, two-sided, mailable | Separate EN and ES | `print/postcard-*.pdf` |
@@ -64,9 +64,13 @@ then `npm run marketing`.
 - The PDFs are RGB with 0.125 in bleed on every side and no crop marks, which is what
   online printers like Vistaprint and most local shops want. Ask for a printed
   proof. Dark plum areas can print lighter or muddier on uncoated stock.
-- Card and postcard: 14–16 pt coated stock, matte or satin. The one-sided card
-  drops the service list (the website has it) and is cheaper to print; order it
-  with a blank back. Flyers: 80–100 lb text.
+- Card and postcard: 14–16 pt coated stock, matte or satin. Flyers: 80–100 lb text.
+- Business cards: the one-sided card is for handing out at jobs. The two-sided
+  card is for realtor, property-manager and attorney offices, where the back's
+  service list does the selling. If you only print one, print the two-sided card.
+  To order the one-sided card, choose one side printed, upload
+  `business-card-one-sided.pdf` as the front and leave the back blank. For the
+  two-sided card, upload `business-card.pdf`: page 1 is the front, page 2 the back.
   Magnet: 30 mil vehicle magnet with rounded corners. Measure the truck door first.
 - Test-scan every QR on the printed proof before the full run.
 - Postcards: leave the right half clear for the address, postage and the USPS
@@ -79,7 +83,7 @@ Start small: about 250 cards and 50 postcards per language. Hand them out for
 
 | Piece | Where | Permission |
 |---|---|---|
-| Business card | Every job, every partner visit | None |
+| Business card | One-sided at every job; two-sided at partner visits | None |
 | Postcard | Hand-deliver to realtor offices, property managers, estate and probate attorneys, title companies | Leave a stack only if the office agrees |
 | Tear-off flyer | Storage facility boards, laundromats, grocery and feed store boards, library and community center boards, church boards | Ask the manager first. Many boards need a staff date stamp |
 | Flyer | Hand to customers, attach to emails as a PDF, leave at partner offices | None |
