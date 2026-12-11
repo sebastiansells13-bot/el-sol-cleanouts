@@ -57,51 +57,51 @@
       "ctaHeading": "Get an estimate",
       "ctaText": "Scan the code and send a few photos and the address.",
       "townsLabel": "Serving",
-      "smallPrint": "For estates and storage units, we'll ask for paperwork showing the items are yours to clear.",
-      "tab": "Scan for an estimate"
+      "smallPrint": "For estates and storage units, we'll ask for paperwork showing the items are yours to clear."
     },
     "postcard": {
       "headline": "Turnover on a deadline? Hand us the clutter.",
       "sub": "Junk removal for listings, rentals and estates in Las Cruces.",
-      "body": "We empty the property, sweep up and leave it ready for the next step.",
+      "body": "We empty the property, sweep up and leave it broom-clean.",
       "bullets": [
         "Move-outs and rental turnovers",
         "Houses getting ready to list",
-        "Estates, handled with care",
+        "Estates, with paperwork confirmed first",
         "Garages, sheds and storage units"
       ],
-      "line": "Send photos and the address. You see the price before any work starts.",
-      "otherLang": "Hablamos español: también atendemos a sus clientes en español.",
+      "line": "Send photos and the address for an estimate. You see the price before any work starts.",
+      "otherLang": "Hablamos español. Atendemos a sus clientes en español.",
       "postage": "Postage"
     },
     "magnet": {
       "line1": "Junk removal",
-      "line2": "Retiro de cosas · Hablamos español",
+      "line2": "Retiro de basura · Hablamos español",
       "phoneProof": "Phone number goes here"
-    }
+    },
+    "tabService": "Junk removal"
   },
   "es": {
-    "descriptor": "Desocupación y retiro de cosas · Las Cruces, NM",
+    "descriptor": "Retiro de basura y desocupación · Las Cruces, NM",
     "servicesShort": "Casas · Herencias · Negocios|Industrial · Bodegas",
     "bilingual": "Hablamos español e inglés",
-    "scan": "Escanee para una cotización",
+    "scan": "Escanee y pida una cotización",
     "priceFirst": "Usted conoce el precio antes de empezar.",
-    "callOrText": "Llame o mande texto",
+    "callOrText": "Llame o mande un texto",
     "call": "Llame",
     "flyer": {
-      "headline": "Desocupación y retiro de cosas, sin complicaciones.",
-      "lede": "Casas, herencias, negocios, talleres y bodegas (storage). Usted nos dice qué se queda y nosotros sacamos lo demás.",
+      "headline": "Retiro de basura y desocupación, sin complicaciones.",
+      "lede": "Casas, herencias, negocios, espacios industriales y bodegas (storage). Usted nos dice qué se queda y nosotros sacamos lo demás.",
       "servicesHeading": "Lo que desocupamos",
       "services": [
         {
           "icon": "house",
           "title": "Casas",
-          "text": "Casas completas, cuartos, garajes, áticos y cobertizos."
+          "text": "Casas completas, cuartos, garajes, tapancos y tejabanes."
         },
         {
           "icon": "estate",
           "title": "Herencias",
-          "text": "Apartamos lo que la familia conserva y sacamos lo demás."
+          "text": "¿Resolviendo una herencia? Díganos qué conserva la familia y sacamos lo demás."
         },
         {
           "icon": "business",
@@ -123,7 +123,7 @@
       "steps": [
         {
           "title": "Díganos qué hay que sacar",
-          "text": "Qué se va y dónde. Unas fotos ayudan a calcular el precio."
+          "text": "Qué hay, cuánto y dónde está. Unas fotos ayudan a calcular el precio."
         },
         {
           "title": "Reciba una cotización clara",
@@ -137,24 +137,24 @@
       "ctaHeading": "Pida una cotización",
       "ctaText": "Escanee el código y mándenos unas fotos y la dirección.",
       "townsLabel": "Trabajamos en",
-      "smallPrint": "Para herencias y bodegas, le pediremos los papeles que muestren que usted puede autorizar el trabajo.",
-      "tab": "Pida una cotización"
+      "smallPrint": "Para herencias y bodegas, le pediremos los papeles que confirmen que usted puede autorizar el retiro."
     },
     "postcard": {
       "headline": "¿Su cliente necesita la casa vacía? Nosotros la desocupamos.",
       "sub": "Casas de renta, herencias y propiedades en venta en Las Cruces.",
-      "body": "Vaciamos la propiedad, barremos y la dejamos lista para el siguiente paso.",
+      "body": "Vaciamos la propiedad y la dejamos barrida.",
       "bullets": [
         "Casas de renta cuando el inquilino se va",
         "Casas listas para poner en venta",
-        "Herencias, con cuidado",
-        "Garajes, cobertizos y bodegas (storage)"
+        "Herencias, con los papeles en regla",
+        "Garajes, tejabanes y bodegas (storage)"
       ],
-      "line": "Mándenos fotos y la dirección. Usted conoce el precio antes de empezar.",
+      "line": "Mándenos unas fotos y la dirección para una cotización. Usted conoce el precio antes de empezar.",
       "otherLang": "We speak English too.",
       "postage": "Franqueo"
     },
     "cardLine": "Retiro de basura",
-    "speaksSpanish": "Hablamos español"
+    "speaksSpanish": "Hablamos español",
+    "tabService": "Retiro de basura"
   }
 }
