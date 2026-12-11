@@ -90,6 +90,7 @@ const baseCss = `
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:"Figtree",sans-serif;color:#2E2236;background:#888}
 h1,h2,h3,.wordmark{font-family:"Bitter",serif;letter-spacing:-0.01em;line-height:1.1}
+h1,h2,h3{text-wrap:balance}
 .sheet{position:relative;overflow:hidden;background:#FBF6EE;break-after:page}
 .sheet:last-child{break-after:auto}
 .art{display:block;width:100%;height:100%}
@@ -100,13 +101,13 @@ h1,h2,h3,.wordmark{font-family:"Bitter",serif;letter-spacing:-0.01em;line-height
 .qr svg{width:100%;height:100%;display:block}
 .icon{display:block}
 .slot{display:flex;flex-direction:column;justify-content:center}
-.slot__label{font-weight:600;opacity:.85}
+.slot__label{font-weight:600}
 .slot__number{font-weight:800;letter-spacing:.01em;white-space:nowrap}
-.slot__email{font-weight:500;white-space:nowrap;opacity:.92}
+.slot__email{font-weight:500;white-space:nowrap}
 .slot--row{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;column-gap:.35em}
 .slot--row .slot__email{flex-basis:100%}
 .slot--cta{flex-direction:row;align-items:center;justify-content:flex-start;gap:.35em;font-weight:800}
-.proof-slot{border:2px dashed currentColor;border-radius:.2in;display:grid;place-items:center;font-weight:700;opacity:.6}
+.proof-slot{border:2px dashed currentColor;border-radius:.2in;display:grid;place-items:center;font-weight:700}
 `;
 
 // Fixed-size contact slot: phone once business.json has one, otherwise an
@@ -150,13 +151,14 @@ function businessCard() {
 .card-back .wordmark{font-weight:800;font-size:11pt}
 .card-back .svc{font-size:8.5pt;line-height:1.35}
 .card-back .svc-es{display:block;margin-top:.05in}
-.card-back .svc-es{opacity:.85}
+.card-back .svc-es{color:#DCD4CA}
+.card-back .slot__label{color:#E0DEE1}
 .card-back .bi{font-size:8.5pt;font-weight:700;color:#F9C74F;margin-top:.08in}
 .card-back .slot{margin-top:.1in;font-size:10.5pt;color:#fff}
 .card-back .slot__number{font-size:12pt}
 .card-back .slot__email{font-size:8.5pt;margin-top:.03in}
-.card-back .qr{position:absolute;right:0;top:0;width:.86in;height:.86in;padding:.075in}
-.card-back .qr-es{position:absolute;right:0;top:.92in;width:.86in;text-align:center;font-size:7pt;line-height:1.2;opacity:.9}
+.card-back .qr{position:absolute;right:0;top:0;width:.86in;height:.86in;padding:.093in}
+.card-back .qr-es{position:absolute;right:-.06in;top:.93in;width:.98in;text-align:center;font-size:6.5pt;font-weight:600;line-height:1.2;color:#DCD4CA}
 .card-back .url{position:absolute;left:0;bottom:0;font-size:9pt;font-weight:700;letter-spacing:.01em;color:#fff}`;
   const front = sheet(3.5, 2, `
   <div class="top">
@@ -171,42 +173,46 @@ function businessCard() {
     <p class="bi">${en.bilingual}</p>
     ${slot(en, { arrow: "→", row: true })}
     <div class="qr">${qr("en")}</div>
-    ${hasPhone ? "" : `<p class="qr-es" lang="es">${es.scan}</p>`}
+    <p class="qr-es">${en.scan}</p>
     <p class="url">${siteUrl}</p>
   </div>`, "card-back");
   return { name: "business-card", w: 3.5, h: 2, html: doc(3.5, 2, css, [front, back]) };
 }
 
 // ---------- 1b. business card (3.5 x 2), bilingual, one-sided ----------
-// Everything the two-sided card carries that a customer needs on one face:
-// name, what we do in both languages, phone, email, web, QR. The service list
-// is left to the website; the mountains run as a short band along the bottom.
+// What a customer needs on one face: name, what we do in both languages,
+// phone, email, QR and web. The service list is left to the website (use the
+// two-sided card for partner offices). The band is tall enough (0.73in) for the
+// whole range to span the trim, with no flat desert filling the sides.
+// Colors are solid, not opacity, so the printer's RIP can't flatten them.
 function businessCardOneSided() {
   const en = copy.en, es = copy.es;
-  const bandH = 0.5 + BLEED;
+  const bandH = 0.73 + BLEED;
   const css = `
 .card1 .safe{position:absolute;left:${BLEED + 0.16}in;right:${BLEED + 0.16}in;top:${BLEED + 0.15}in}
 .card1 .lockup{display:flex;align-items:center;gap:.07in}
 .card1 .mark{width:.45in;height:.3in}
 .card1 .wordmark{font-weight:800;font-size:13pt}
-.card1 .desc{margin-top:.06in;font-size:7.5pt;font-weight:600}
-.card1 .desc-es{font-size:7.5pt;color:#5C4A62;margin-top:.01in}
-.card1 .slot{margin-top:.08in;font-size:8.5pt}
-.card1 .slot__number{font-size:11pt}
-.card1 .slot__email{font-size:7.5pt;margin-top:.02in}
-.card1 .url{margin-top:.02in;font-size:7.5pt;font-weight:700}
-.card1 .qr{position:absolute;right:0;top:0;width:.74in;height:.74in;padding:.06in;border:1px solid #E4D8C8}
-.card1 .qr-es{position:absolute;right:0;top:.78in;width:.74in;text-align:center;font-size:6pt;line-height:1.2;color:#5C4A62}
+.card1 .desc{margin-top:.06in;font-size:8pt;font-weight:600}
+.card1 .desc-es{font-size:8pt;font-weight:500;color:#4A3A52;margin-top:.01in}
+.card1 .desc-es strong{font-weight:700;color:#4E3558}
+.card1 .slot{margin-top:.1in;font-size:8.5pt}
+.card1 .slot__label{color:#4D4252}
+.card1 .slot__number{font-size:12pt}
+.card1 .slot__email{font-size:8.5pt;font-weight:600;color:#2E2236;margin-top:.02in}
+.card1 .qr{position:absolute;right:0;top:.02in;width:.8in;height:.8in;padding:.085in;border:1px solid #E4D8C8}
+.card1 .under-qr{position:absolute;right:-.08in;top:.87in;width:.96in;text-align:center;line-height:1.25}
+.card1 .scan{font-size:7pt;font-weight:600;color:#4D4252}
+.card1 .url{font-size:7pt;font-weight:700;white-space:nowrap}
 .card1 .band{position:absolute;left:0;right:0;bottom:0;height:${bandH}in}`;
   const inner = `
   <div class="safe">
     <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
     <p class="desc">${en.descriptor}</p>
-    <p class="desc-es" lang="es">${es.descriptor.split(" · ")[0]} · ${en.bilingual}</p>
+    <p class="desc-es" lang="es">${es.cardLine} · <strong>${es.speaksSpanish}</strong></p>
     ${slot(en, { arrow: "→", row: true })}
-    ${hasPhone ? `<p class="url">${siteUrl}</p>` : ""}
     <div class="qr">${qr("en")}</div>
-    ${hasPhone ? "" : `<p class="qr-es" lang="es">${es.scan}</p>`}
+    <div class="under-qr"><p class="scan">${en.scan}</p>${hasPhone ? `<p class="url">${siteUrl}</p>` : ""}</div>
   </div>
   <div class="band">${hero({ w: 3.5 + 2 * BLEED, h: bandH, birds: false })}</div>`;
   return { name: "business-card-one-sided", w: 3.5, h: 2, html: doc(3.5, 2, css, [sheet(3.5, 2, inner, "card1")]) };
@@ -244,17 +250,18 @@ h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
 .steps h3{font-size:11.5pt;font-weight:700}
 .steps p{font-size:10pt;line-height:1.3;margin-top:.03in;color:#3D2E45}
 .cta{position:absolute;left:0;right:0;bottom:${tabs ? 1.5 + BLEED : 0.72 + BLEED}in;height:${tabs ? 1.7 : 2.05}in;background:#B5400F;color:#fff}
-.cta .in{position:absolute;inset:0 ${BLEED + 0.5}in ${tabs ? 0 : 0.2}in;display:flex;align-items:center;justify-content:space-between;gap:.4in}
+.cta .in{position:absolute;inset:0 ${BLEED + 0.5}in ${tabs ? 0.04 : 0.2}in;display:flex;align-items:center;justify-content:space-between;gap:.4in}
 .cta h2{font-size:${tabs ? 22 : 24}pt;margin:0 0 .06in;color:#fff}
 .cta p{font-size:${tabs ? 11 : 11.5}pt;line-height:1.35;max-width:4.6in}
 .cta .price{font-weight:700;margin-top:.04in}
 .cta .slot{margin-top:${tabs ? 0.08 : 0.12}in;font-size:13pt;color:#fff}
 .cta .slot__number{font-size:${tabs ? 19 : 20}pt}
-.cta .slot__email{flex-basis:auto;margin-left:.12in;padding-left:.2in;border-left:1px solid rgba(255,255,255,.55)}
-html[lang=es] .cta .slot{font-size:11.5pt}
-html[lang=es] .cta .slot__number{font-size:19pt}
-html[lang=es] .cta .slot__email{margin-left:.08in;padding-left:.14in}
-.cta .qr{width:${tabs ? 1.3 : 1.45}in;height:${tabs ? 1.3 : 1.45}in;padding:.11in}
+.cta .slot__label{color:#F4E2DB}
+.cta .slot__email{color:#fff;flex-basis:auto;margin-left:.12in;padding-left:.2in;border-left:1px solid rgba(255,255,255,.55)}
+html[lang=es] .cta .slot{font-size:10.5pt}
+html[lang=es] .cta .slot__number{font-size:18pt}
+html[lang=es] .cta .slot__email{margin-left:.06in;padding-left:.1in}
+.cta .qr{width:${tabs ? 1.3 : 1.45}in;height:${tabs ? 1.3 : 1.45}in;padding:${tabs ? 0.14 : 0.157}in}
 .foot{position:absolute;left:0;right:0;bottom:0;height:${0.72 + BLEED}in;background:#2E2236;color:#FBF3E4}
 .foot .ridge{position:absolute;left:0;right:0;top:-0.3in;height:.32in;color:#2E2236}
 .foot .ridge svg{display:block;width:100%;height:100%}
@@ -262,19 +269,19 @@ html[lang=es] .cta .slot__email{margin-left:.08in;padding-left:.14in}
 .foot b{color:#F9C74F}
 .foot .line{display:flex;justify-content:space-between;align-items:baseline;gap:.3in}
 .foot .web{font-size:10.5pt;font-weight:700;white-space:nowrap}
-.foot .small{font-size:8pt;opacity:.85}
+.foot .small{font-size:8pt;color:#DCD4CA}
 .tabs{position:absolute;left:0;right:0;bottom:0;height:${1.5 + BLEED}in;background:#fff;border-top:1px dashed #8A7A80}
-.tabs .row{position:absolute;left:${BLEED + 0.25}in;right:${BLEED + 0.25}in;top:.14in;bottom:${BLEED + 0.22}in;display:grid;grid-template-columns:repeat(8,1fr)}
-.tab{border-left:1px dashed #8A7A80;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 .04in}
+.tabs .row{position:absolute;left:${BLEED + 0.25}in;right:${BLEED + 0.25}in;top:0;bottom:0;display:grid;grid-template-columns:repeat(8,1fr)}
+.tab{border-left:1px dashed #8A7A80;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.2in .06in 0}
 .tab:first-child{border-left:0}
-.tab .qr{width:.74in;height:.74in;padding:.055in}
-.tab b{display:block;font:800 8.5pt "Bitter",serif;margin-top:.05in}
-.tab span{display:block;font-size:8pt;line-height:1.2;margin-top:.02in}
-.scissors{position:absolute;left:${BLEED + 0.02}in;top:-.1in;font-size:9pt;background:#fff;padding:0 .04in;color:#5C4A62}
-.tabs-note{position:absolute;right:${BLEED + 0.5}in;top:-0.26in;font-size:8pt;color:#5C4A62}`;
+.tab .qr{width:.74in;height:.74in;padding:.08in}
+.tab b{display:block;font:800 7.5pt "Bitter",serif;margin-top:.04in}
+.tab span{display:block;font-size:8.5pt;font-weight:700;line-height:1.2;margin-top:.02in}
+.tab .tsvc{font-size:7pt;font-weight:500;color:#5C4A62;margin-top:.01in}
+.scissors{position:absolute;left:${BLEED + 0.06}in;top:.03in;font-size:10pt;line-height:1;color:#5C4A62}`;
   const svcs = f.services.map((s) => `<div class="svc"><span class="ic">${icon(s.icon)}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></div>`).join("");
   const steps = f.steps.map((s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`).join("");
-  const tabRow = Array.from({ length: 8 }, () => `<div class="tab"><div class="qr">${qr(lang)}</div><b>${business.name}</b><span>${hasPhone ? business.phone : f.tab}</span></div>`).join("");
+  const tabRow = Array.from({ length: 8 }, () => `<div class="tab"><div class="qr">${qr(lang)}</div><b>${business.name}</b><span>${hasPhone ? business.phone : c.scan}</span><span class="tsvc">${c.tabService}</span></div>`).join("");
   const inner = `
   <div class="hero">
     <div class="art-wrap">${hero({ w: 8.5 + 2 * BLEED, h: artH, rr: 300 })}</div>
@@ -313,25 +320,27 @@ function postcard(lang) {
 .front .wordmark{font-weight:800;font-size:13pt}
 .front h1{font-weight:800;font-size:${lang === "es" ? 17 : 19}pt;line-height:1.08;margin-top:.14in;max-width:4.9in}
 .front .sub{font-size:10pt;margin-top:.06in;font-weight:600}
+.front .fcontact{position:absolute;left:${BLEED + 0.3}in;bottom:${BLEED + 0.72}in;font-size:10.5pt;font-weight:700;color:#FBF3E4;white-space:nowrap}
 .back{background:#fff}
-.back .left{position:absolute;left:${BLEED + 0.25}in;top:${BLEED + 0.25}in;bottom:${BLEED + 0.25}in;width:2.65in}
+.back .left{position:absolute;left:${BLEED + 0.25}in;top:${BLEED + 0.25}in;bottom:${BLEED + 0.7}in;width:2.65in}
 .back .mark{width:.39in;height:.26in}
 .back .wordmark{font-weight:800;font-size:10.5pt}
 .back .body{font-size:8.5pt;line-height:1.35;margin-top:.08in}
 .back ul{font-size:8.5pt;line-height:1.35;margin:.05in 0 0 .14in}
 .back .line{font-size:8pt;line-height:1.35;margin-top:.06in;font-weight:600}
 .back .cta{margin-top:.16in;display:flex;align-items:center;gap:.12in}
-.back .qr{width:.9in;height:.9in;padding:.075in;border:1px solid #E3D3BD}
+.back .qr{width:.9in;height:.9in;padding:.097in;border:1px solid #E4D8C8}
 .back .slot{font-size:9pt;color:#B5400F}
 .back .slot__number{font-size:12pt;color:#2E2236}
-.back .slot__email{font-size:8.5pt;margin-top:.01in}
-.back .other{font-size:7.5pt;color:#5C4A62;margin-top:.04in;font-weight:600}
+.back .slot__email{font-size:8.5pt;margin-top:.01in;color:#4E3558}
+.back .other{font-size:8pt;color:#5C4A62;margin-top:.04in;font-weight:600}
 .back .url{position:absolute;left:0;bottom:0;font-size:8.5pt;font-weight:700;color:#4E3558}
 .back .divider{position:absolute;left:${BLEED + 3.05}in;top:${BLEED + 0.35}in;bottom:${BLEED + 0.8}in;border-left:1px solid #E3D3BD}
-.back .postage{position:absolute;right:${BLEED + 0.25}in;top:${BLEED + 0.25}in;width:.8in;height:.95in;border:1px dashed #B8A9AE;display:grid;place-items:center;font-size:7pt;color:#8A7A80;text-transform:uppercase;letter-spacing:.06em}`;
+.back .postage{position:absolute;right:${BLEED + 0.25}in;top:${BLEED + 0.25}in;width:.8in;height:.95in;border:1px dashed #B8A9AE;display:grid;place-items:center;font-size:7pt;color:#6B5C63;text-transform:uppercase;letter-spacing:.06em}`;
   const front = sheet(6, 4, `
   <div class="art-wrap">${hero({ w: 6 + 2 * BLEED, h: artH, rr: 470 })}</div>
-  <div class="text"><div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div><h1>${p.headline}</h1><p class="sub">${p.sub}</p></div>`, "front");
+  <div class="text"><div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div><h1>${p.headline}</h1><p class="sub">${p.sub}</p></div>
+  ${hasPhone ? `<p class="fcontact">${c.callOrText} ${business.phone} · ${siteUrl}</p>` : ""}`, "front");
   const back = sheet(6, 4, `
   <div class="left">
     <div class="lockup">${mark()}<span class="wordmark">${business.name}</span></div>
@@ -363,7 +372,7 @@ function magnet() {
 .mag .name{display:flex;flex-direction:column}
 .mag .wordmark{font-weight:800;font-size:140pt;letter-spacing:-0.02em;line-height:.95}
 .mag .l1{font-size:92pt;font-weight:700;line-height:1;margin-top:.15in}
-.mag .l2{font-size:76pt;font-weight:700;color:#B5400F;line-height:1.1;margin-top:.1in}
+.mag .l2{font-size:88pt;font-weight:700;color:#B5400F;line-height:1.1;margin-top:.1in}
 .mag .phone{margin-top:-.1in;font-size:190pt;line-height:1}
 .mag .phone .slot__label{display:none}
 .mag .web{font-size:156pt;font-weight:700;color:#4E3558;line-height:1;letter-spacing:-0.01em;white-space:nowrap;margin-top:-.26in}
