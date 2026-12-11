@@ -26,7 +26,7 @@ eleventyComputed:
     <p class="eyebrow"><a href="{{ u.services }}">{{ s.allServices }}</a></p>
     <h1>{{ sp.heading }}</h1>
     <p class="page-header__lede">{{ sp.intro }}</p>
-    <p class="page-header__actions"><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
+    <p class="page-header__actions"><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a>{% if business.phone or business.whatsapp %} {% set linkClass = "button button--ghost" %}{% include "components/contact-links.njk" %}{% endif %}</p>
   </div>
   <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
@@ -68,6 +68,7 @@ eleventyComputed:
       <p>{{ item.answer }}</p>
     </details>
     {% endfor %}
+    <p class="faq__more"><a href="{{ u.faq }}">{{ s.seeFaq }}</a></p>
   </div></div>
 </section>
 {% endif %}
@@ -85,6 +86,7 @@ eleventyComputed:
       {% endif %}{% endfor %}
       <li><a href="{{ u.area }}">{{ s.areaLink }}</a></li>
     </ul>
+    {% if not sp.faq.length %}<p class="faq__more"><a href="{{ u.faq }}">{{ s.seeFaq }}</a></p>{% endif %}
   </div>
 </section>
 

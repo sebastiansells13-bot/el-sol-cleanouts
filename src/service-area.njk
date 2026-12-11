@@ -23,7 +23,7 @@ eleventyComputed:
   <div class="wrapper page-header__text">
     <h1>{{ s.areaHeading }}</h1>
     <p class="page-header__lede">{{ s.areaLede }}</p>
-    <p class="page-header__actions"><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
+    <p class="page-header__actions"><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a>{% if business.phone or business.whatsapp %} {% set linkClass = "button button--ghost" %}{% include "components/contact-links.njk" %}{% endif %}</p>
   </div>
   <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
@@ -40,6 +40,7 @@ eleventyComputed:
     <p class="muted">{{ s.areaNotListed }}</p>
     <h2>{{ s.areaHowHeading }}</h2>
     <p>{{ s.areaHowText }}</p>
+    <p class="faq__more"><a href="{{ u.faq }}">{{ s.seeFaq }}</a></p>
     <p><a class="button" href="{{ u.contact }}">{{ s.requestEstimate }}</a></p>
   </div>
   <aside class="area-card" aria-labelledby="area-services-heading">
@@ -60,6 +61,7 @@ eleventyComputed:
       <li><a href="{{ u.services }}{{ page.slug }}/">{{ page.shortTitle or page.title }}</a></li>
       {% endif %}{% endfor %}
     </ul>
+    <p class="area-card__more"><a href="{{ u.services }}">{{ s.seeAllServices }}</a></p>
   </aside>
 </div>
 

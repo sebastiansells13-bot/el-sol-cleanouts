@@ -86,7 +86,9 @@ self-host a slab (e.g. Roboto Slab via `@fontsource`) rather than linking Google
   (about 6 minutes; the free API allows 1 request a second).
 - **Roadrunners:** two greater roadrunners (New Mexico's state bird), as flat
   silhouettes on the desert floor of the hero. One dashes in from the left, stops to bob
-  its head and runs off. A smaller one crosses right to left later in the loop. Pure CSS
+  its head and runs off. A smaller one crosses right to left a little later. Each bird runs once per page load
+  and then stays off-screen, so nothing keeps moving after about 20 seconds. That's still
+  longer than the 5 seconds WCAG 2.2.2 allows without a pause control. Pure CSS
   keyframes (`rr-*` in `components.scss`) move each bird and swap its leg poses. With
   `prefers-reduced-motion`, only the first bird shows, standing still.
 - **Logo mark and favicon:** the sun behind five pointed needles of stepped heights,

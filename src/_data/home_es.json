@@ -1,7 +1,7 @@
 {
   "heroEyebrow": "Las Cruces, Nuevo México",
-  "heroHeading": "Desocupación y retiro de cosas, sin complicaciones.",
-  "heroText": "Casas, negocios, almacenes y bodegas (storage). Usted nos dice qué se va y nosotros nos lo llevamos.",
+  "heroHeading": "Retiro de basura y desocupación, sin complicaciones.",
+  "heroText": "Casas, herencias, negocios, almacenes y bodegas (storage). Nos lo llevamos y dejamos el espacio barrido.",
   "ctaLabel": "Pida una cotización",
   "trust": [
     "Con sede en Las Cruces",
@@ -12,7 +12,7 @@
   "steps": [
     {
       "title": "Cuéntenos sobre el trabajo",
-      "text": "Díganos qué hay que sacar y dónde está. Unas fotos nos ayudan a calcular el precio."
+      "text": "Mándenos una descripción breve y unas fotos. Las fotos nos ayudan a calcular el precio."
     },
     {
       "title": "Reciba una cotización clara",
@@ -25,5 +25,5 @@
   ],
   "galleryHeading": "Trabajos recientes",
   "closingHeading": "Díganos qué hay que sacar.",
-  "closingText": "Mándenos una descripción breve o unas fotos. Le responderemos con una cotización."
+  "closingText": "Mándenos una descripción breve o unas fotos, y le responderemos con una cotización."
 }

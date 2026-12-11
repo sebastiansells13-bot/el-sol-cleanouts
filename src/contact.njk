@@ -17,10 +17,12 @@ eleventyComputed:
 {%- set svc = services_es if lang == "es" else services -%}
 {%- set area = business.serviceAreaEs if (lang == "es" and business.serviceAreaEs) else business.serviceArea -%}
 {%- set hours = business.hoursEs if (lang == "es" and business.hoursEs) else business.hours -%}
+{%- set phoneHref = business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') -%}
 <header class="page-header">
   <div class="wrapper page-header__text">
     <h1>{% if business.formspreeId or business.phone or business.email %}{{ s.contactHeading }}{% else %}{{ s.contactSoonHeading }}{% endif %}</h1>
     <p class="page-header__lede">{{ s.contactLede }}</p>
+    {% if business.phone or business.whatsapp %}<p class="page-header__actions">{% set linkClass = "button button--ghost" %}{% include "components/contact-links.njk" %}</p>{% endif %}
   </div>
   <div class="page-header__ridge">{% set mountainsVariant = "footer" %}{% include "components/organ-mountains.njk" %}</div>
 </header>
@@ -32,8 +34,8 @@ eleventyComputed:
         without JavaScript; Formspree drops anything that fills _gotcha. -#}
     <form class="form" action="https://formspree.io/f/{{ business.formspreeId }}" method="POST">
       <p><label for="f-name">{{ s.formName }} <span class="form__req">({{ s.required }})</span></label><input id="f-name" type="text" name="name" autocomplete="name" required></p>
-      <p><label for="f-phone">{{ s.formPhone }}</label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></p>
-      <p><label for="f-email">{{ s.formEmail }} <span class="form__req">({{ s.required }})</span></label><input id="f-email" type="email" name="email" autocomplete="email" required></p>
+      <p><label for="f-phone">{{ s.formPhone }} <span class="form__req">({{ s.required }})</span></label><input id="f-phone" type="tel" name="phone" autocomplete="tel" required></p>
+      <p><label for="f-email">{{ s.formEmail }}</label><input id="f-email" type="email" name="email" autocomplete="email"></p>
       <p>
         <label for="f-method">{{ s.formContactMethod }}</label>
         <select id="f-method" name="contact_method">
@@ -50,12 +52,18 @@ eleventyComputed:
           <option>{{ s.formTypeOther }}</option>
         </select>
       </p>
-      <p><label for="f-location">{{ s.formLocation }}</label><input id="f-location" type="text" name="location" autocomplete="address-level2"></p>
+      <p><label for="f-location">{{ s.formLocation }}</label><input id="f-location" type="text" name="location" autocomplete="street-address"></p>
       <p><label for="f-timeline">{{ s.formTimeline }}</label><input id="f-timeline" type="text" name="timeline"></p>
-      <p><label for="f-message">{{ s.formMessage }} <span class="form__req">({{ s.required }})</span></label><textarea id="f-message" name="message" rows="5" required aria-describedby="f-photos"></textarea></p>
-      <p id="f-photos" class="form__hint">{{ s.formPhotosHint }}</p>
+      <p>
+        <label for="f-message">{{ s.formMessage }} <span class="form__req">({{ s.required }})</span></label>
+        <span id="f-message-hint" class="form__hint form__field-hint">{{ s.formMessageHint }}</span>
+        <textarea id="f-message" name="message" rows="5" required aria-describedby="f-message-hint"></textarea>
+      </p>
+      {%- set canText = business.phone and business.textMessages %}
+      {% if canText or business.email %}<p class="form__hint">{{ s.formPhotosHint }} {% if canText %}<a href="sms:{{ phoneHref }}">{{ business.phone }}</a>{% endif %}{% if canText and business.email %} · {% endif %}{% if business.email %}<a href="mailto:{{ business.email }}">{{ business.email }}</a>{% endif %}{% if canText %}<br><small class="muted">{{ s.ratesApply }}</small>{% endif %}</p>{% endif %}
       <input type="hidden" name="language" value="{{ s.langName }}">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+      <p class="form__hint form__after-send">{{ s.formAfterSend }}</p>
       <button class="button" type="submit">{{ s.formSubmit }}</button>
       <p class="form__hint">{{ s.formConsentBefore }} <a href="{{ u.privacy }}">{{ s.privacyTitle }}</a>.</p>
     </form>
@@ -79,7 +87,7 @@ eleventyComputed:
   <aside class="area-card" aria-labelledby="details-heading">
     <h2 id="details-heading">{{ s.detailsHeading }}</h2>
     <dl class="contact-details">
-      {% if business.phone %}<dt>{{ s.phone }}</dt><dd><a href="tel:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.phone }}</a>{% if business.textMessages %} · <a href="sms:{{ business.phone | replace(' ', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ s.text }}</a><br><small class="muted">{{ s.ratesApply }}</small>{% endif %}</dd>{% endif %}
+      {% if business.phone %}<dt>{{ s.phone }}</dt><dd><a href="tel:{{ phoneHref }}">{{ business.phone }}</a>{% if business.textMessages %} · <a href="sms:{{ phoneHref }}">{{ s.text }}</a><br><small class="muted">{{ s.ratesApply }}</small>{% endif %}</dd>{% endif %}
       {% if business.whatsapp %}<dt>{{ s.whatsapp }}</dt><dd><a href="https://wa.me/{{ business.whatsapp | replace(' ', '') | replace('+', '') | replace('(', '') | replace(')', '') | replace('-', '') }}">{{ business.whatsapp }}</a></dd>{% endif %}
       {% if business.email %}<dt>{{ s.email }}</dt><dd><a href="mailto:{{ business.email }}">{{ business.email }}</a></dd>{% endif %}
       {% if hours %}<dt>{{ s.hours }}</dt><dd>{{ hours }}</dd>{% endif %}

@@ -1,7 +1,7 @@
 {
   "heroEyebrow": "Las Cruces, New Mexico",
   "heroHeading": "Junk removal and cleanouts, handled.",
-  "heroText": "Houses, businesses, warehouses and storage units. Tell us what needs to go, and we'll haul it away.",
+  "heroText": "Houses, estates, businesses, warehouses and storage units. We haul it away and leave the space broom-clean.",
   "ctaLabel": "Get an estimate",
   "trust": [
     "Based in Las Cruces",
@@ -12,7 +12,7 @@
   "steps": [
     {
       "title": "Tell us about the job",
-      "text": "Tell us what needs to go and where it is. A few photos help us price it."
+      "text": "Send a short description and a few photos. Photos help us price it."
     },
     {
       "title": "Get a clear estimate",
@@ -25,5 +25,5 @@
   ],
   "galleryHeading": "Recent jobs",
   "closingHeading": "Tell us what needs to go.",
-  "closingText": "Send a quick description or a few photos. We'll reply with an estimate."
+  "closingText": "Send a quick description or a few photos, and we'll reply with an estimate."
 }
