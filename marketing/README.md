@@ -5,7 +5,8 @@ website's own data and artwork so the kit always matches the site.
 
 | Piece | Size | Language | File |
 |---|---|---|---|
-| Business card | 3.5 × 2 in, two-sided | Bilingual (EN front, EN + ES back) | `print/business-card*.pdf` |
+| Business card | 3.5 × 2 in, two-sided | Bilingual (EN front, EN + ES back) | `print/business-card.pdf` |
+| Business card, one-sided | 3.5 × 2 in, one side (blank back) | Bilingual | `print/business-card-one-sided.pdf` |
 | Flyer | US Letter | Separate EN and ES | `print/flyer-en*.pdf`, `print/flyer-es*.pdf` |
 | Tear-off flyer (community boards) | US Letter, 8 QR tabs | Separate EN and ES | `print/flyer-tearoff-*.pdf` |
 | Realtor / property manager postcard | 6 × 4 in, two-sided, mailable | Separate EN and ES | `print/postcard-*.pdf` |
@@ -63,7 +64,9 @@ then `npm run marketing`.
 - The PDFs are RGB with 0.125 in bleed on every side and no crop marks, which is what
   online printers like Vistaprint and most local shops want. Ask for a printed
   proof. Dark plum areas can print lighter or muddier on uncoated stock.
-- Card and postcard: 14–16 pt coated stock, matte or satin. Flyers: 80–100 lb text.
+- Card and postcard: 14–16 pt coated stock, matte or satin. The one-sided card
+  drops the service list (the website has it) and is cheaper to print; order it
+  with a blank back. Flyers: 80–100 lb text.
   Magnet: 30 mil vehicle magnet with rounded corners. Measure the truck door first.
 - Test-scan every QR on the printed proof before the full run.
 - Postcards: leave the right half clear for the address, postage and the USPS
