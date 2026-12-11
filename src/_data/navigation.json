@@ -4,7 +4,6 @@
     { "key": "services", "text": "Services" },
     { "key": "about", "text": "About" },
     { "key": "faq", "text": "FAQ" },
-    { "key": "blog", "text": "News" },
     { "key": "contact", "text": "Contact" }
   ],
   "es": [
@@ -12,7 +11,6 @@
     { "key": "services", "text": "Servicios" },
     { "key": "about", "text": "Nosotros" },
     { "key": "faq", "text": "Preguntas" },
-    { "key": "blog", "text": "Noticias" },
     { "key": "contact", "text": "Contacto" }
   ]
 }

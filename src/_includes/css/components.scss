@@ -45,6 +45,7 @@
   text-decoration: none;
   color: $color-text;
   min-width: 0;
+  min-height: 2.75rem;
 
   @media (max-width: 24rem) {
     font-size: 1.1rem;
@@ -77,17 +78,22 @@
 
   ul {
     list-style: none;
-    display: flex;
-    gap: 0 1.25rem;
     margin: 0;
     padding: 0;
-    // Wraps onto a second row on phones so every link (Spanish labels are
-    // longer) stays visible; one row from 64rem.
-    flex-wrap: wrap;
-    row-gap: 0;
+    // Small phones: an even 3 + 2 grid, so no link sits alone on a row in
+    // either language. Wider phones and tablets: all five links on one row.
+    // 64rem+: one row beside the logo.
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    column-gap: 1.25rem;
+
+    @media (min-width: 30rem) {
+      grid-template-columns: repeat(5, max-content);
+    }
 
     @media (min-width: 64rem) {
-      flex-wrap: nowrap;
+      display: flex;
+      gap: 0 1.25rem;
       justify-content: flex-end;
     }
   }
@@ -282,7 +288,10 @@
   .rr__head {
     animation-duration: var(--rr-cycle);
     animation-delay: var(--rr-delay);
-    animation-iteration-count: infinite;
+    // One pass per bird, then they stay off-screen: both
+    // move keyframes end past the viewBox edge (-80 / 1540 of 1440) and
+    // `both` holds that end state.
+    animation-iteration-count: 1;
     animation-fill-mode: both;
   }
 
@@ -305,8 +314,10 @@
   .rr--b .rr__stand { animation-name: rr-b-stand; animation-timing-function: step-end; }
   .rr--b .rr__head { animation-name: rr-b-bob; }
 
+  // Leg flicker: 120 x 0.18s = 21.6s, just past bird B leaving the
+  // screen (11s delay + 40% of 26s = 21.4s).
   .rr__step {
-    animation: rr-step 0.18s step-end infinite;
+    animation: rr-step 0.18s step-end 120;
   }
 
   .rr__step--b {
@@ -513,8 +524,19 @@
   box-shadow: $shadow;
   padding: 1.5rem;
 
+  border-top: 4px solid $color-sun;
+
   h2,
   h3 {
+    margin-top: 0;
+  }
+
+  h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+  }
+
+  h3 + p {
     margin-top: 0;
   }
 
@@ -523,8 +545,8 @@
   }
 }
 
-.value-card {
-  border-top: 4px solid $color-sun;
+.area-card h2 {
+  font-size: 1.35rem;
 }
 
 // ---------- Steps ----------
@@ -666,6 +688,10 @@
     font-size: 1.75rem;
   }
 
+  p {
+    max-width: 46rem;
+  }
+
   @media (max-width: 30rem) {
     grid-template-columns: 1fr;
     gap: 0.75rem;
@@ -743,6 +769,7 @@
   li {
     padding: 1.25rem 0;
     border-bottom: 1px solid $color-border;
+    text-wrap: balance;
   }
 
   a {
@@ -784,6 +811,7 @@
     list-style: none;
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 1rem;
 
     &::-webkit-details-marker {
@@ -807,6 +835,12 @@
     margin: 0;
     padding: 0 1.25rem 1.25rem;
   }
+}
+
+// "More questions? Read the FAQ" under a page's own FAQ and on the service area page.
+.faq__more {
+  margin: 1.25rem 0 0;
+  font-weight: 700;
 }
 
 // ---------- Gallery (renders only once real job photos exist) ----------
@@ -843,6 +877,15 @@
 .form__hint {
   color: $color-muted;
   font-size: 0.95rem;
+}
+
+.form__field-hint {
+  display: block;
+  margin: 0 0 0.4rem;
+}
+
+.form .form__after-send {
+  margin-bottom: 0.75rem;
 }
 
 .notice__actions {
@@ -965,6 +1008,7 @@
 
     li {
       margin-bottom: 0.4rem;
+      text-wrap: balance;
     }
   }
 
@@ -973,20 +1017,45 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
-    border-top: 1px solid rgba($color-on-dark, 0.2);
+    // Divider inset to the text column (the .wrapper's side padding), not
+    // edge to edge like a border-top on the padded box would be.
+    background: linear-gradient(rgba($color-on-dark, 0.2), rgba($color-on-dark, 0.2)) center top / calc(100% - #{2 * $gutter}) 1px no-repeat;
     margin-top: 2rem;
     padding-top: 1.25rem;
     font-size: 0.9rem;
 
-    a + a {
-      margin-left: 1rem;
+    > span:first-child {
+      text-wrap: balance;
     }
+  }
+
+  .site-footer__nowrap {
+    white-space: nowrap;
+  }
+
+  .site-footer__social a + a {
+    margin-left: 1rem;
   }
 }
 
 // ---------- Service landing pages, service area ----------
 .page-header__actions {
   margin: 1.25rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  @media (max-width: 30rem) {
+    .button {
+      flex: 1 1 100%;
+      text-align: center;
+    }
+  }
+}
+
+.area-card__more {
+  margin: 1.25rem 0 0;
+  font-weight: 700;
 }
 
 .page-header .eyebrow {
@@ -1011,10 +1080,6 @@
 
   .prose h2:first-child {
     margin-top: 0;
-  }
-
-  .area-card {
-    border-top: 4px solid $color-sun;
   }
 
   .area-card__subheading {
@@ -1141,6 +1206,12 @@
     background: $color-accent;
     border-color: $color-accent;
   }
+
+  // The bar already has Call/Text here, so inner page headers keep only the
+  // estimate button.
+  .has-mobile-bar .page-header__actions .button--ghost {
+    display: none;
+  }
 }
 
 // ---------- Focus on dark and accent backgrounds ----------
@@ -1155,13 +1226,46 @@
   outline-color: $color-sun-light;
 }
 
+// Print: black on white, no decorative art, cards as plain outlined boxes.
 @media print {
-  .mobile-bar {
+  .mobile-bar,
+  .mountains {
     display: none !important;
   }
 
   .has-mobile-bar {
     padding-bottom: 0 !important;
+  }
+
+  * {
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  .hero,
+  .page-header,
+  .section--tint,
+  .section--dark,
+  .cta-band,
+  .site-footer,
+  .site-footer__inner {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  a {
+    text-decoration: underline !important;
+  }
+
+  .service-card,
+  .value-card,
+  .area-card,
+  .review-card,
+  .faq__item,
+  .notice {
+    background: #fff !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
   }
 }
 
@@ -1181,6 +1285,6 @@
 }
 .contact-prep__steps {
   margin: 0;
-  padding-left: 1.4rem;
+  padding-left: 1.6rem;
   li { margin-bottom: .4rem; }
 }

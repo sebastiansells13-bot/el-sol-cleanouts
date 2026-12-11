@@ -103,6 +103,14 @@ are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `ur
   estimate" list (`sendUsGeneric`) and "What happens next" (`nextSteps`). Keep those
   steps to what the site already promises (price before work starts) and don't add
   response times or same-day claims without the client's say-so.
+  The form requires a phone number (the business works by call and text); email is
+  optional. Formspree can't take attachments, so the form's photos hint points people
+  to text or email their photos after sending. The page header carries Call/Text
+  buttons because the mobile bar is off on this page.
+- **Inner page headers**: service pages, About and Service Area show ghost Call/Text
+  buttons in the page header on wider screens; below 48rem they're hidden and the mobile
+  bar does the job. News isn't in the header nav (one post so far); it's linked from the
+  footer's legal line.
 - **Page titles**: `seoTitle` (from `*SeoTitle` strings) overrides the short nav `title`
   in `<title>`/`og:title`; the layout appends ` | El Sol Cleanouts`, so don't repeat the
   brand name in an `seoTitle`. The 404 page gets `noindex` instead of a canonical link.

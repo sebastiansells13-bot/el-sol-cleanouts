@@ -38,7 +38,7 @@
       </div>
     </div>
     <div class="wrapper site-footer__legal">
-      <span>&copy; {% year %} {{ business.name }} · {{ business.city }} · <a href="{{ u.privacy }}">{{ s.privacyLink }}</a></span>
+      <span>&copy; {% year %} <span class="site-footer__nowrap">{{ business.name }}</span> · <span class="site-footer__nowrap">{{ business.city }}</span> · <a href="{{ u.privacy }}">{{ s.privacyLink }}</a> · <a href="{{ u.blog }}">{{ s.newsTitle }}</a></span>
       <span>{{ s.footerHelp }} <a href="{{ u.contact }}">{{ s.footerHelpLink }}</a></span>
       {% set socials = business.social %}
       {% if socials.google or socials.facebook or socials.instagram or socials.nextdoor or socials.linkedin %}

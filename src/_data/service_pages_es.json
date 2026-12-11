@@ -6,7 +6,7 @@
       "icon": "house",
       "title": "Desocupación de casas de herencia",
       "shortTitle": "Herencias",
-      "seoTitle": "Desocupación de casas de herencia en Las Cruces, NM",
+      "seoTitle": "Desocupación de casas de herencia en Las Cruces",
       "description": "Desocupación de casas de herencia y retiro de cosas en Las Cruces, NM. Vaciamos la casa, apartamos lo que la familia conserva y nos llevamos lo demás.",
       "heading": "Desocupación de casas de herencia en Las Cruces",
       "intro": "Vaciar la casa de un ser querido ya es bastante difícil. Nosotros hacemos el trabajo pesado para que su familia pueda concentrarse en lo que importa.",
@@ -55,8 +55,8 @@
       "icon": "house",
       "title": "Desocupación de casas",
       "shortTitle": "Casas",
-      "seoTitle": "Desocupación de casas y retiro de muebles en Las Cruces, NM",
-      "description": "Desocupación de casas y retiro de muebles y cosas viejas en Las Cruces, NM. Una casa entera o solo un cuarto, garaje, tapanco o tejabán. Nos lo llevamos y la dejamos barrida.",
+      "seoTitle": "Desocupación de casas en Las Cruces, NM",
+      "description": "Desocupación de casas y retiro de muebles y cosas viejas en Las Cruces, NM. Una casa entera o solo un cuarto, garaje o tapanco. La dejamos barrida.",
       "heading": "Desocupación de casas en Las Cruces",
       "intro": "¿Se muda, se va a mudar a una casa más chica o entrega una casa de renta? Usted nos dice qué se queda y nosotros nos encargamos de lo demás.",
       "sections": [
@@ -86,7 +86,7 @@
         },
         {
           "question": "¿Cómo se calcula el precio?",
-          "answer": "Mándenos unas fotos y los detalles del trabajo, y le daremos una cotización. Nos ponemos de acuerdo con usted en el precio antes de empezar."
+          "answer": "Mándenos unas fotos y los detalles del trabajo, y le daremos una cotización. Usted acepta el precio antes de que empecemos."
         }
       ],
       "ctaText": "Cuéntenos sobre la casa y lo que hay que sacar, y le daremos una cotización.",
@@ -104,7 +104,7 @@
       "icon": "business",
       "title": "Desocupación de negocios",
       "shortTitle": "Negocios",
-      "seoTitle": "Desocupación de oficinas y locales en Las Cruces, NM",
+      "seoTitle": "Desocupación de oficinas y locales en Las Cruces",
       "description": "Desocupación de oficinas, tiendas y restaurantes en Las Cruces, NM. Retiramos muebles, exhibidores y sobrantes, y planeamos el trabajo según su horario.",
       "heading": "Desocupación de negocios en Las Cruces",
       "intro": "¿Va a cerrar, cambiarse de local o remodelar? Desocupamos el espacio para que pueda entregarlo o empezar el siguiente proyecto.",
@@ -115,7 +115,7 @@
         },
         {
           "heading": "En el horario que le convenga",
-          "text": "Díganos su horario y planeamos el trabajo según él."
+          "text": "Una oficina o un negocio no siempre puede cerrar para una desocupación. Díganos cuándo está abierto y cuándo nos queda mejor trabajar, y lo planeamos según eso."
         },
         {
           "heading": "Propietarios y administradores de propiedades",
@@ -135,7 +135,7 @@
       "faq": [
         {
           "question": "¿Pueden trabajar en el horario de nuestro negocio?",
-          "answer": "Sí. Díganos cuándo está abierto el local y cuándo nos queda mejor trabajar, y planeamos el trabajo según eso."
+          "answer": "Sí. Díganos su horario y cuándo hay menos movimiento en el local, y planeamos el trabajo según eso."
         },
         {
           "question": "¿Y los archivos y papeles viejos?",
@@ -143,7 +143,7 @@
         },
         {
           "question": "¿Cómo se calcula el precio?",
-          "answer": "Mándenos unas fotos y los detalles del trabajo, y le daremos una cotización. Nos ponemos de acuerdo con usted en el precio antes de empezar."
+          "answer": "Mándenos fotos y cuéntenos del local, y le daremos una cotización. El precio se acuerda con usted antes de empezar."
         }
       ],
       "ctaText": "Cuéntenos sobre el local y sus fechas, y le daremos una cotización.",
@@ -161,7 +161,7 @@
       "icon": "industrial",
       "title": "Desocupación industrial",
       "shortTitle": "Industrial",
-      "seoTitle": "Desocupación de almacenes y talleres en Las Cruces, NM",
+      "seoTitle": "Desocupación de almacenes y talleres en Las Cruces",
       "description": "Desocupación de almacenes, talleres, patios y obras en Las Cruces, NM. Retiramos tarimas, estantería, chatarra y escombro, y dejamos el piso barrido.",
       "heading": "Desocupación industrial en Las Cruces",
       "intro": "Desocupamos almacenes, talleres, patios y obras para que usted pueda volver al trabajo.",
@@ -188,7 +188,7 @@
       "faq": [
         {
           "question": "¿Pueden desarmar racks y estantería?",
-          "answer": "Díganos qué tipo de racks tiene y mándenos fotos. Al darle la cotización le avisamos si es un trabajo que podemos hacer."
+          "answer": "Díganos qué tipo de racks tiene y mándenos fotos. Al darle la cotización le diremos si es un trabajo que podemos hacer."
         },
         {
           "question": "¿Y si hay químicos o combustible en el lugar?",
@@ -196,7 +196,7 @@
         },
         {
           "question": "¿Cómo se calcula el precio?",
-          "answer": "Mándenos unas fotos y los detalles del trabajo, y le daremos una cotización. Nos ponemos de acuerdo con usted en el precio antes de empezar."
+          "answer": "Mándenos fotos y cuéntenos del lugar, incluyendo cómo se entra, y le daremos una cotización. El precio se acuerda con usted antes de empezar."
         }
       ],
       "ctaText": "Cuéntenos sobre el lugar y lo que hay que sacar, y le daremos una cotización.",
@@ -214,7 +214,7 @@
       "icon": "storage",
       "title": "Desocupación de bodegas",
       "shortTitle": "Bodegas",
-      "seoTitle": "Desocupación de bodegas (storage) en Las Cruces, NM",
+      "seoTitle": "Desocupación de bodegas (storage) en Las Cruces",
       "description": "Desocupación de bodegas (storage) y retiro de cosas en Las Cruces, NM. Vaciamos la unidad, apartamos lo que conserva y la dejamos barrida.",
       "heading": "Desocupación de bodegas en Las Cruces",
       "intro": "¿Paga cada mes por una bodega (storage) llena de cosas que no necesita? La vaciamos para que pueda entregarla.",
@@ -240,7 +240,7 @@
         "Desocupación total o parcial",
         "Apartamos lo que quiera conservar",
         "Bodegas heredadas, con los papeles de la herencia",
-        "Unidades de cualquier tamaño"
+        "Unidades chicas, medianas y grandes"
       ],
       "faq": [
         {
