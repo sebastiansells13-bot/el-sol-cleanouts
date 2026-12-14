@@ -215,7 +215,29 @@ function businessCardOneSided() {
     <div class="under-qr"><p class="scan">${en.scan}</p>${hasPhone ? `<p class="url">${siteUrl}</p>` : ""}</div>
   </div>
   <div class="band">${hero({ w: 3.5 + 2 * BLEED, h: bandH, birds: false })}</div>`;
-  return { name: "business-card-one-sided", w: 3.5, h: 2, html: doc(3.5, 2, css, [sheet(3.5, 2, inner, "card1")]) };
+  return { name: "business-card-one-sided", w: 3.5, h: 2, html: doc(3.5, 2, css, [sheet(3.5, 2, inner, "card1")]), css, inner };
+}
+
+// ---------- 1c. one-sided card on an Avery 5871 sheet (print at home/office) ----------
+// Avery 5871 (Clean Edge, 2 x 3.5 in, 10 per sheet) uses Avery's standard
+// 10-up business card layout on US Letter: 2 columns x 5 rows of cards that
+// touch, with 0.75in side margins and 0.5in top and bottom margins. Each card
+// is the one-sided card clipped at its trim line (the cards butt up against
+// each other, so there is no room for bleed between them). The PDF is the
+// whole sheet, no bleed: print it at 100% / "Actual size".
+const AVERY_5871 = { pageW: 8.5, pageH: 11, cols: 2, rows: 5, cardW: 3.5, cardH: 2, left: 0.75, top: 0.5 };
+function averySheetOneSided(card) {
+  const a = AVERY_5871;
+  const cells = [];
+  for (let r = 0; r < a.rows; r++) for (let c = 0; c < a.cols; c++) {
+    cells.push(`<div class="cell" style="left:${a.left + c * a.cardW}in;top:${a.top + r * a.cardH}in"><div class="card card1">${card.inner}</div></div>`);
+  }
+  const css = `${card.css}
+.avery{position:relative;width:${a.pageW}in;height:${a.pageH}in;background:#fff;overflow:hidden}
+.cell{position:absolute;width:${a.cardW}in;height:${a.cardH}in;overflow:hidden}
+.card{position:absolute;left:${-BLEED}in;top:${-BLEED}in;width:${a.cardW + 2 * BLEED}in;height:${a.cardH + 2 * BLEED}in;overflow:hidden;background:#FBF6EE}`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>@page{size:${a.pageW}in ${a.pageH}in;margin:0}${baseCss}${css}</style></head><body><section class="sheet avery">${cells.join("")}</section></body></html>`;
+  return { name: "business-card-one-sided-avery-5871", w: a.pageW, h: a.pageH, bleed: 0, html };
 }
 
 // ---------- 2. flyer (letter), EN + ES, plain or with tear-off tabs ----------
@@ -391,7 +413,8 @@ function magnet() {
 }
 
 // ---------- render ----------
-const pieces = [businessCard(), businessCardOneSided(), flyer("en"), flyer("es"), flyer("en", true), flyer("es", true), postcard("en"), postcard("es"), magnet()];
+const oneSided = businessCardOneSided();
+const pieces = [businessCard(), oneSided, averySheetOneSided(oneSided), flyer("en"), flyer("es"), flyer("en", true), flyer("es", true), postcard("en"), postcard("es"), magnet()];
 const outBuild = path.join(here, "build");
 const outPrint = path.join(here, "print");
 const outPrev = path.join(here, "previews");
@@ -404,20 +427,21 @@ for (const piece of pieces) {
   const base = piece.name + (proof ? "-PROOF" : "");
   const htmlPath = path.join(outBuild, piece.name + ".html");
   fs.writeFileSync(htmlPath, piece.html);
+  const bleed = piece.bleed ?? BLEED;
   const dpi = Math.min(300, 1800 / piece.w);
-  const page = await browser.newPage({ deviceScaleFactor: dpi / 96, viewport: { width: Math.ceil((piece.w + 2 * BLEED) * 96), height: Math.ceil((piece.h + 2 * BLEED) * 96 * 2) } });
+  const page = await browser.newPage({ deviceScaleFactor: dpi / 96, viewport: { width: Math.ceil((piece.w + 2 * bleed) * 96), height: Math.ceil((piece.h + 2 * bleed) * 96 * 2) } });
   await page.goto(pathToFileURL(htmlPath).href);
   await page.evaluate(() => document.fonts.ready);
   await page.pdf({ path: path.join(outPrint, base + ".pdf"), preferCSSPageSize: true, printBackground: true });
   const sheets = await page.$$(".sheet");
   for (const [i, el] of sheets.entries()) {
     const box = await el.boundingBox();
-    const b = BLEED * 96;
+    const b = bleed * 96;
     const side = sheets.length > 1 ? (i === 0 ? "-front" : "-back") : "";
     await page.screenshot({ path: path.join(outPrev, `${base}${side}.jpg`), type: "jpeg", quality: 82, clip: { x: box.x + b, y: box.y + b, width: box.width - 2 * b, height: box.height - 2 * b } });
   }
   await page.close();
-  console.log(`${proof ? "PROOF " : "ready "} ${base}.pdf  (${piece.w} x ${piece.h} in + ${BLEED}in bleed)`);
+  console.log(`${proof ? "PROOF " : "ready "} ${base}.pdf  (${piece.w} x ${piece.h} in${bleed ? ` + ${bleed}in bleed` : ", no bleed"})`);
 }
 await browser.close();
 if (!estimateLive) console.log("\nNo phone or formspreeId in src/_data/business.json: the QR leads to a 'coming soon' contact page. Files are marked -PROOF; don't send them to print yet.");

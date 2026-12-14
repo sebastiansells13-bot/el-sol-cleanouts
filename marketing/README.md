@@ -18,6 +18,7 @@ A starting point, not a rule. Adjust once you see what gets used.
 |---|---|---|---|
 | Business card | 3.5 × 2 in, two-sided | Bilingual (EN front, EN + ES back) | `print/business-card.pdf` |
 | Business card, one-sided | 3.5 × 2 in, one side (blank back) | Bilingual (EN with an ES line) | `print/business-card-one-sided.pdf` |
+| Business card, one-sided, Avery 5871 sheet | US Letter, 10 cards (2 × 5), for printing at home or the office | Bilingual (EN with an ES line) | `print/business-card-one-sided-avery-5871.pdf` |
 | Flyer | US Letter | Separate EN and ES | `print/flyer-en*.pdf`, `print/flyer-es*.pdf` |
 | Tear-off flyer (community boards) | US Letter, 8 QR tabs | Separate EN and ES | `print/flyer-tearoff-*.pdf` |
 | Realtor / property manager postcard | 6 × 4 in, two-sided, mailable | Separate EN and ES | `print/postcard-*.pdf` |
@@ -58,6 +59,14 @@ then `npm run marketing`.
   `business-card-one-sided.pdf` as the front and leave the back blank. For the
   two-sided card, upload `business-card.pdf`: page 1 is the front, page 2 the back.
   Magnet: 30 mil vehicle magnet with rounded corners. Measure the truck door first.
+- Avery 5871 (Clean Edge business cards, 10 per sheet): print
+  `business-card-one-sided-avery-5871.pdf` from Adobe Reader or Preview at **100% /
+  Actual size** (turn off "Fit to page" and any scaling), on US Letter. Print one copy
+  on plain paper first and hold it against a card sheet up to a light to check the
+  cards line up. The mountain band runs to each card's bottom edge, so if your printer
+  shifts the page, a thin strip of purple can show on the next card's top edge. If
+  that happens, nudge the printer's paper guides and try again. Feed one sheet at a
+  time and use the printer's heavy or card stock setting.
 - Test-scan every QR on the printed proof before the full run. Each QR has a 4-module quiet zone built into its white frame, and the two-sided card's back has a "Scan for an estimate" caption under it.
 - Tear-off sheets: the tabs carry the QR, name, phone and a one-word service line. Cut lines run to the sheet edge.
 - Postcards: the front has a contact line (phone and web address) over the art. The back's web address sits above the bottom 5/8 in, which the USPS barcode needs. Leave the right half clear for the address, postage and the USPS
