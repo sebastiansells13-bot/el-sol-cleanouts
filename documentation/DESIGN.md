@@ -63,10 +63,7 @@ swap`) in `global.scss`. The latin subset covers Spanish (á é í ó ú ü ñ �
 replaced a system-only stack whose headline looked different on every device (Macs
 without Rockwell fell back to Georgia).
 
-The slab serif reads sturdy and hands-on, like stenciled lettering on a work truck. No web
-fonts are loaded, so nothing is fetched from a third party. Windows and Android fall
-back to Georgia and Segoe UI/Roboto. If the client wants identical rendering everywhere,
-self-host a slab (e.g. Roboto Slab via `@fontsource`) rather than linking Google Fonts.
+The slab serif reads sturdy and hands-on, like stenciled lettering on a work truck.
 
 ## Imagery and components
 
@@ -87,8 +84,8 @@ self-host a slab (e.g. Roboto Slab via `@fontsource`) rather than linking Google
 - **Roadrunners:** two greater roadrunners (New Mexico's state bird), as flat
   silhouettes on the desert floor of the hero. One dashes in from the left, stops to bob
   its head and runs off. A smaller one crosses right to left a little later. Each bird runs once per page load
-  and then stays off-screen, so nothing keeps moving after about 20 seconds. That's still
-  longer than the 5 seconds WCAG 2.2.2 allows without a pause control. Pure CSS
+  and then stays off-screen, and all movement ends within the 5 seconds WCAG 2.2.2
+  allows without a pause control. Pure CSS
   keyframes (`rr-*` in `components.scss`) move each bird and swap its leg poses. With
   `prefers-reduced-motion`, only the first bird shows, standing still.
 - **Logo mark and favicon:** the sun behind five pointed needles of stepped heights,
@@ -106,7 +103,7 @@ self-host a slab (e.g. Roboto Slab via `@fontsource`) rather than linking Google
 - **Icons:** simple line icons per service (`components/icon.njk`), chosen in the CMS.
 - **Shape:** 0.75rem radius, pill buttons, sun-gold top border on service cards.
 - **Header:** on phones, the logo and language switch share the top row, and the nav is
-  one swipeable row with a faded right edge. From 64rem it's a single sticky row.
+  an even 3 + 2 grid on small phones, one row from 30rem. From 64rem it's a single sticky row.
 - **Mobile quick-contact bar:** a dark plum bar fixed to the bottom on phones (not on
   Contact): a terracotta "Get an estimate" pill plus Call/Text once a phone number is set.
 - **Focus:** a 3px terracotta ring, swapped for cream on the CTA band and sun gold on

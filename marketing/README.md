@@ -54,11 +54,11 @@ then `npm run marketing`.
 - Card and postcard: 14–16 pt coated stock, matte or satin. Flyers: 80–100 lb text.
 - Business cards: the one-sided card is for handing out at jobs. The two-sided
   card is for realtor, property-manager and attorney offices, where the back's
-  service list does the selling. Most cards go out at jobs, so the one-sided card is the bigger order. Add two-sided cards for partner visits.
+  service list does the selling.
   To order the one-sided card, choose one side printed, upload
   `business-card-one-sided.pdf` as the front and leave the back blank. For the
   two-sided card, upload `business-card.pdf`: page 1 is the front, page 2 the back.
-  Magnet: 30 mil vehicle magnet with rounded corners. Measure the truck door first.
+- Magnet: 30 mil vehicle magnet with rounded corners. Measure the truck door first.
 - Avery 5871 (Clean Edge business cards, 10 per sheet): print
   `business-card-one-sided-avery-5871.pdf` from Adobe Reader or Preview at **100% /
   Actual size** (turn off "Fit to page" and any scaling), on US Letter. Print one copy
@@ -68,7 +68,7 @@ then `npm run marketing`.
   that happens, nudge the printer's paper guides and try again. Feed one sheet at a
   time and use the printer's heavy or card stock setting.
 - Test-scan every QR on the printed proof before the full run. Each QR has a 4-module quiet zone built into its white frame, and the two-sided card's back has a "Scan for an estimate" caption under it.
-- Tear-off sheets: the tabs carry the QR, name, phone and a one-word service line. Cut lines run to the sheet edge.
+- Tear-off sheets: the tabs carry the QR, name, phone and a short service line. Cut lines run to the sheet edge.
 - Postcards: the front has a contact line (phone and web address) over the art. The back's web address sits above the bottom 5/8 in, which the USPS barcode needs. Leave the right half clear for the address, postage and the USPS
   barcode. The file only marks the postage spot.
 
@@ -94,14 +94,14 @@ and don't put them on windshields.
 
 ## For the developer
 
-## Commands
+### Commands
 
 - `npm run marketing` builds every piece into `print/` and `previews/`. It uses
   Playwright's Chromium. To use an installed Google Chrome instead, run
   `PW_CHANNEL=chrome npm run marketing`.
 - `npm run marketing:qr` regenerates `assets/qr-estimate-en.svg` and `-es.svg`.
 
-## Where things come from
+### Where things come from
 
 - **Copy**: `copy.json`. It makes only claims the website makes: based in Las
   Cruces, price before any work starts, English and Spanish, the services and towns.

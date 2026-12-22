@@ -62,7 +62,7 @@
     "postcard": {
       "headline": "Turnover on a deadline? Hand us the clutter.",
       "sub": "Junk removal for listings, rentals and estates in Las Cruces.",
-      "body": "We empty the property, sweep up and leave it broom-clean.",
+      "body": "We empty the property and leave it broom-clean.",
       "bullets": [
         "Move-outs and rental turnovers",
         "Houses getting ready to list",
@@ -82,7 +82,7 @@
   },
   "es": {
     "descriptor": "Retiro de basura y desocupación · Las Cruces, NM",
-    "servicesShort": "Casas · Herencias · Negocios|Industrial · Bodegas",
+    "servicesShort": "Casas · Herencias · Negocios|Industrial · Bodegas (storage)",
     "bilingual": "Hablamos español e inglés",
     "scan": "Escanee y pida una cotización",
     "priceFirst": "Usted conoce el precio antes de empezar.",
@@ -140,13 +140,13 @@
       "smallPrint": "Para herencias y bodegas, le pediremos los papeles que confirmen que usted puede autorizar el retiro."
     },
     "postcard": {
-      "headline": "¿Su cliente necesita la casa vacía? Nosotros la desocupamos.",
-      "sub": "Casas de renta, herencias y propiedades en venta en Las Cruces.",
+      "headline": "¿Tiene fecha límite de entrega? Nosotros desocupamos la propiedad.",
+      "sub": "Retiro de basura para casas de renta, herencias y propiedades en venta en Las Cruces.",
       "body": "Vaciamos la propiedad y la dejamos barrida.",
       "bullets": [
         "Casas de renta cuando el inquilino se va",
-        "Casas listas para poner en venta",
-        "Herencias, con los papeles en regla",
+        "Casas que se van a poner en venta",
+        "Herencias, confirmando primero los papeles",
         "Garajes, tejabanes y bodegas (storage)"
       ],
       "line": "Mándenos unas fotos y la dirección para una cotización. Usted conoce el precio antes de empezar.",
