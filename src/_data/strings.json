@@ -117,7 +117,7 @@
       "You see the price before any work starts.",
       "We pick a day together, load everything out and sweep up."
     ],
-    "seeFaq": "Read common questions",
+    "seeFaq": "Read the full FAQ",
     "formMessageHint": "Roughly how much, what kind of things, what stays, and any deadline (move-out, closing date).",
     "formAfterSend": "After you send, a confirmation page from Formspree, our form service, opens.",
     "seeAllServices": "See all services"
@@ -240,7 +240,7 @@
       "Usted conoce el precio antes de empezar.",
       "Acordamos un día, sacamos todo y dejamos el espacio barrido."
     ],
-    "seeFaq": "Ver preguntas frecuentes",
+    "seeFaq": "Ver todas las preguntas frecuentes",
     "formMessageHint": "Más o menos cuánto hay, qué tipo de cosas, qué se queda y cualquier fecha límite (mudanza, cierre de venta).",
     "formAfterSend": "Después de enviar, se abre una página de confirmación de Formspree, nuestro servicio de formularios.",
     "seeAllServices": "Vea todos los servicios"

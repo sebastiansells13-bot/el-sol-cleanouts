@@ -201,7 +201,7 @@ function businessCardOneSided() {
 .card1 .slot__number{font-size:12pt}
 .card1 .slot__email{font-size:8.5pt;font-weight:600;color:#2E2236;margin-top:.02in}
 .card1 .qr{position:absolute;right:0;top:.02in;width:.8in;height:.8in;padding:.085in;border:1px solid #E4D8C8}
-.card1 .under-qr{position:absolute;right:-.08in;top:.87in;width:.96in;text-align:center;line-height:1.25}
+.card1 .under-qr{position:absolute;right:-.05in;top:.87in;width:.96in;text-align:center;line-height:1.25}
 .card1 .scan{font-size:7pt;font-weight:600;color:#4D4252}
 .card1 .url{font-size:7pt;font-weight:700;white-space:nowrap}
 .card1 .band{position:absolute;left:0;right:0;bottom:0;height:${bandH}in}`;
@@ -294,13 +294,13 @@ html[lang=es] .cta .slot__email{margin-left:.06in;padding-left:.1in}
 .foot .small{font-size:8pt;color:#DCD4CA}
 .tabs{position:absolute;left:0;right:0;bottom:0;height:${1.5 + BLEED}in;background:#fff;border-top:1px dashed #8A7A80}
 .tabs .row{position:absolute;left:${BLEED + 0.25}in;right:${BLEED + 0.25}in;top:0;bottom:0;display:grid;grid-template-columns:repeat(8,1fr)}
-.tab{border-left:1px dashed #8A7A80;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.2in .06in 0}
+.tab{border-left:1px dashed #8A7A80;display:flex;flex-direction:column;align-items:center;text-align:center;padding:.12in .06in 0}
 .tab:first-child{border-left:0}
 .tab .qr{width:.74in;height:.74in;padding:.08in}
 .tab b{display:block;font:800 7.5pt "Bitter",serif;margin-top:.04in}
 .tab span{display:block;font-size:8.5pt;font-weight:700;line-height:1.2;margin-top:.02in}
 .tab .tsvc{font-size:7pt;font-weight:500;color:#5C4A62;margin-top:.01in}
-.scissors{position:absolute;left:${BLEED + 0.06}in;top:.03in;font-size:10pt;line-height:1;color:#5C4A62}`;
+.scissors{position:absolute;left:${BLEED + 0.14}in;top:.03in;font-size:10pt;line-height:1;color:#5C4A62}`;
   const svcs = f.services.map((s) => `<div class="svc"><span class="ic">${icon(s.icon)}</span><div><h3>${s.title}</h3><p>${s.text}</p></div></div>`).join("");
   const steps = f.steps.map((s) => `<li><h3>${s.title}</h3><p>${s.text}</p></li>`).join("");
   const tabRow = Array.from({ length: 8 }, () => `<div class="tab"><div class="qr">${qr(lang)}</div><b>${business.name}</b><span>${hasPhone ? business.phone : c.scan}</span><span class="tsvc">${c.tabService}</span></div>`).join("");
@@ -341,7 +341,7 @@ function postcard(lang) {
 .front .mark{width:.48in;height:.32in}
 .front .wordmark{font-weight:800;font-size:13pt}
 .front h1{font-weight:800;font-size:${lang === "es" ? 17 : 19}pt;line-height:1.08;margin-top:.14in;max-width:4.9in}
-.front .sub{font-size:10pt;margin-top:.06in;font-weight:600}
+.front .sub{font-size:10pt;margin-top:.06in;font-weight:600;text-wrap:balance}
 .front .fcontact{position:absolute;left:${BLEED + 0.3}in;bottom:${BLEED + 0.72}in;font-size:10.5pt;font-weight:700;color:#FBF3E4;white-space:nowrap}
 .back{background:#fff}
 .back .left{position:absolute;left:${BLEED + 0.25}in;top:${BLEED + 0.25}in;bottom:${BLEED + 0.7}in;width:2.65in}

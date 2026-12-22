@@ -1,6 +1,6 @@
 ---
 title: El Sol Cleanouts abre sus puertas en Las Cruces
-description: El Sol ya ofrece desocupación y limpieza de casas, negocios, espacios industriales y bodegas (storage) en Las Cruces, Nuevo México.
+description: El Sol ya ofrece desocupación de casas, negocios, espacios industriales y bodegas (storage) en Las Cruces, Nuevo México.
 date: 2026-12-05
 tags: announcement
 translationKey: launch

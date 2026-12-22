@@ -49,6 +49,7 @@ eleventyComputed:
         <select id="f-type" name="cleanout_type">
           <option value="">{{ s.formTypePrompt }}</option>
           {% for service in svc.list %}<option>{{ service.shortTitle or service.title }}</option>{% endfor %}
+          {% for extra in servicePageList | servicePageOrphans(lang, svc.list) %}<option>{{ extra.shortTitle or extra.title }}</option>{% endfor %}
           <option>{{ s.formTypeOther }}</option>
         </select>
       </p>

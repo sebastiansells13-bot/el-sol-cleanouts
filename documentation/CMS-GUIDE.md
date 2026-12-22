@@ -25,8 +25,8 @@ You can update the site's text without touching any code.
   full description and bullet points (Services page), and an icon.
 - **About Page:** your intro, story, and the three "What you can count on" points.
 - **FAQ:** add, edit, reorder or remove questions.
-- **Service Pages:** the Estate Cleanouts and Storage Unit Cleanouts pages: headline,
-  intro, sections, bullet points and questions. Spanish versions are under **Service
+- **Service Pages:** the Estate, House, Business, Industrial and Storage Unit
+  Cleanouts pages: headline, intro, sections, bullet points and questions. Spanish versions are under **Service
   Pages (Español)**. Don't change a page's **Page Key** or **Web Address** once it's live.
   Changing the address breaks links people have saved. Each page can also list **What to
   Send for an Estimate**, a one-line **Estimate Box Text**, and a **Related Page Key**
