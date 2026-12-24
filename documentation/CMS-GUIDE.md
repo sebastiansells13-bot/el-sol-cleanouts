@@ -83,7 +83,7 @@ don't see them right away.
 ## 4. Photos
 
 - Use the upload button in an image field instead of pasting a link
-- Photos under about 500KB upload fastest. The site shrinks them further when it publishes.
+- Photos straight from a phone are fine. The site makes a smaller copy when it publishes.
 - Wide (landscape) photos work best for news post covers
 - Only post photos you took or have permission to use, and get the customer's OK
   before posting photos of their property
