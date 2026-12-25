@@ -32,7 +32,7 @@ eleventyComputed:
       <h2>{{ service.title }}</h2>
       <p>{{ service.description }}</p>
       {% if service.includes.length %}
-      <ul class="checklist">
+      <ul class="checklist" role="list">
         {% for item in service.includes %}<li>{{ item }}</li>{% endfor %}
       </ul>
       {% endif %}

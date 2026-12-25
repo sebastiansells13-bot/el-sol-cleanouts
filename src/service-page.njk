@@ -43,12 +43,12 @@ eleventyComputed:
   {% if sp.includes.length %}
   <aside class="area-card" aria-labelledby="includes-heading">
     <h2 id="includes-heading">{{ s.whatsIncluded }}</h2>
-    <ul class="checklist checklist--single">
+    <ul class="checklist checklist--single" role="list">
       {% for item in sp.includes %}<li>{{ item }}</li>{% endfor %}
     </ul>
     {% if sp.sendUs.length %}
     <h2 class="area-card__subheading">{{ s.sendUsHeading }}</h2>
-    <ul class="checklist checklist--single">
+    <ul class="checklist checklist--single" role="list">
       {% for item in sp.sendUs %}<li>{{ item }}</li>{% endfor %}
     </ul>
     {% endif %}
@@ -76,7 +76,7 @@ eleventyComputed:
 <section class="section" aria-labelledby="other-services-heading">
   <div class="wrapper">
     <h2 id="other-services-heading" class="section__heading">{{ s.otherServicesHeading }}</h2>
-    <ul class="link-list">
+    <ul class="link-list" role="list">
       {#- Sibling landing pages first, then services without a page of their own. -#}
       {% for other in servicePageList %}{% if other.lang == lang and other.slug != sp.slug %}
       <li><a href="{{ u.services }}{{ other.slug }}/">{{ other.title }}</a></li>

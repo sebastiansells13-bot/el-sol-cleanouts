@@ -95,7 +95,7 @@ are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `ur
   `phone`/`textMessages` are set, using the short `callShort`/`textShort`/`estimateShort`
   strings. `body.has-mobile-bar` reserves space for it, and `scroll-padding-bottom` keeps
   keyboard focus from hiding behind it (WCAG 2.4.11). It's hidden on screens under 30rem
-  tall and in print. Text links carry a "Message and data rates may apply" note.
+  tall, under 20rem wide (very large browser text) and in print. Text links carry a "Message and data rates may apply" note.
 - **Contact page states** (`src/contact.njk`): with a `formspreeId` it shows the form;
   without one, a "coming soon" notice. If phone/email are also blank, the H1 becomes
   `contactSoonHeading` ("Contact us") and the notice links to Services and the FAQ
@@ -128,6 +128,10 @@ are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `ur
 - Focus rings: the global terracotta outline is swapped for cream on the CTA band and
   sun gold on dark plum (end of `components.scss`). Keep that if you add a new dark or
   accent-colored section.
+- Lists styled with `list-style: none` carry `role="list"`, because Safari's VoiceOver
+  otherwise stops announcing them as lists. Do the same for new ones.
+- The home page links the newest post in each language under "More about El Sol"
+  (`latestNews` string), so news has a route besides the footer.
 - The sitemap (`src/sitemap.xml.njk`) and `robots.txt` are plain templates that build
   absolute URLs with `htmlBaseUrl(metadata.origin)`. The sitemap plugin is not used,
   because it breaks on paginated templates. `check-publish` fails if either still says

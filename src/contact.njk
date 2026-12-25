@@ -79,8 +79,10 @@ eleventyComputed:
 
     <section class="contact-prep" aria-labelledby="send-heading">
       <h2 id="send-heading">{{ s.sendUsHeadingGeneric }}</h2>
-      <ul class="checklist checklist--single">{% for item in s.sendUsGeneric %}<li>{{ item }}</li>{% endfor %}</ul>
-      <h2>{{ s.nextHeading }}</h2>
+      <ul class="checklist checklist--single" role="list">{% for item in s.sendUsGeneric %}<li>{{ item }}</li>{% endfor %}</ul>
+    </section>
+    <section class="contact-prep" aria-labelledby="next-heading">
+      <h2 id="next-heading">{{ s.nextHeading }}</h2>
       <ol class="contact-prep__steps">{% for step in s.nextSteps %}<li>{{ step }}</li>{% endfor %}</ol>
     </section>
   </div>
