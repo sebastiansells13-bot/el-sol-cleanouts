@@ -32,7 +32,7 @@ eleventyComputed:
   <div>
     <h2>{{ s.areaTownsHeading }}</h2>
     {% if business.serviceTowns.length %}
-    <ul class="town-list">
+    <ul class="town-list" role="list">
       {% for town in business.serviceTowns %}<li>{{ town }}</li>{% endfor %}
     </ul>
     {% endif %}
@@ -45,7 +45,7 @@ eleventyComputed:
   </div>
   <aside class="area-card" aria-labelledby="area-services-heading">
     <h2 id="area-services-heading">{{ s.areaServicesHeading }}</h2>
-    <ul class="link-list link-list--stacked">
+    <ul class="link-list link-list--stacked" role="list">
       {#- Each service once: its own page when it has one, else its anchor on
           the services page; landing pages with no matching service follow. -#}
       {% set shown = [] %}

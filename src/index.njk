@@ -94,6 +94,8 @@ permalink: "{{ urls[lang].home }}"
       <h2 id="area-heading" class="section__heading">{{ s.rootedHeading }}</h2>
       <p>{{ ab.intro }}</p>
       <p><a href="{{ u.about }}">{{ s.moreAbout }}</a></p>
+      {%- set latest = collections.posts | byLang(lang) | reverse | first %}
+      {% if latest %}<p>{{ s.latestNews }} <a href="{{ latest.url }}">{{ latest.data.title }}</a></p>{% endif %}
     </div>
     <div class="area-card">
       <h3>{{ s.serviceAreaLabel }}</h3>
