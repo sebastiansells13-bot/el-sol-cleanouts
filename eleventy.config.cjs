@@ -139,6 +139,11 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.setLibrary("md", markdownLibrary);
 
+  // Pages CMS saves rich-text fields as Markdown, in JSON files too. Existing
+  // HTML passes through unchanged. Use `{{ value | markdown | safe }}`.
+  const richText = markdownIt({ html: true, breaks: true, linkify: true });
+  eleventyConfig.addFilter("markdown", (value) => richText.render(String(value ?? "")));
+
   // `<img src="{{ src }}" {% imageSize src %}>` → width/height attributes.
   eleventyConfig.addAsyncShortcode("imageSize", (src) => imageSize(src));
 

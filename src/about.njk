@@ -25,7 +25,7 @@ eleventyComputed:
 </header>
 
 <div class="wrapper prose section">
-  {{ ab.body | safe }}
+  {{ ab.body | markdown | safe }}
 </div>
 
 <section class="section section--tint" aria-labelledby="values-heading">
@@ -52,7 +52,7 @@ eleventyComputed:
         {% if member.photo %}<img src="{{ member.photo }}" alt="{{ member.name }}" {% imageSize member.photo %} loading="lazy" decoding="async">{% endif %}
         <h3>{{ member.name }}</h3>
         <p class="muted">{{ member.roleEs if (lang == "es" and member.roleEs) else member.role }}</p>
-        {{ (member.bioEs if (lang == "es" and member.bioEs) else member.bio) | safe }}
+        {{ (member.bioEs if (lang == "es" and member.bioEs) else member.bio) | markdown | safe }}
       </div>
       {% endfor %}
     </div>
