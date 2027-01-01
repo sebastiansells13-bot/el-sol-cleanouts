@@ -113,7 +113,7 @@ and don't put them on windshields.
   whole mountain range with sky above the peaks. `hero()` in `build.mjs` takes the
   art box's size and builds a viewBox with exactly that shape, so nothing gets
   cropped. Where a box is wider than the art can fill at that height (the Spanish
-  flyers and the magnet), the desert runs on flat past the range.
+  flyers and the magnet), the range tapers into drawn foothills past its edges.
 - **Fonts**: Bitter and Figtree, from the site's `@fontsource-variable` packages.
   They're embedded in the PDFs.
 - **Layout**: `build.mjs`, one function per piece.
