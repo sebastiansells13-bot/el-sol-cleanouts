@@ -181,8 +181,11 @@ are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `ur
 
 1. Create `src/<page-name>.njk` with front matter `layout: layouts/page.njk` and exactly
    one `<h1>`
-2. Add it to `src/_data/navigation.json` if it belongs in the nav
-3. If the client should be able to edit its content, add a matching entry to `.pages.yml`
+2. Make it bilingual: add its key to both languages in `src/_data/urls.json`, paginate it
+   over `languages.json` with a `pageKey` like the other pages, and add its text to both
+   languages in `src/_data/strings.json` (see the bilingual rule above)
+3. Add it to `src/_data/navigation.json` if it belongs in the nav
+4. If the client should be able to edit its content, add a matching entry to `.pages.yml`
    and document it in the CMS guide
 
 New pages are picked up by the browser checks automatically through the sitemap.
