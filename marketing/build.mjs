@@ -41,15 +41,32 @@ const qr = (lang) => fs.readFileSync(path.join(here, `assets/qr-estimate-${lang}
 // preserveAspectRatio to crop.
 const ART_W = 1440, ART_H = 360, ART_TOP = 12;
 const artHeight = (wIn) => (wIn * (ART_H - ART_TOP)) / ART_W; // box height that fits the art's full width
-// Where each ground layer meets the art's left/right edge. When a box is wider
-// than the art at the scale its height allows, the ground carries on flat from
-// there as open desert, so the range never ends in a hard edge.
+// Where each layer meets the art's left/right edge (y), and the height it
+// settles at beyond it. When a box is wider than the art at the scale its
+// height allows, each layer carries on from that edge: the range tapers into
+// low foothills and the ground rolls on, so it never ends in a flat band.
 const GROUND = [
-  { find: /<path fill="#C98E9C"[^>]*\/>/, fill: "#C98E9C", left: null, right: 186 },
-  { find: /<path fill="#7A5486"[^>]*\/>/, fill: "#7A5486", left: 199.9, right: 246.9 },
-  { find: /<path fill="#4E3558"[^>]*\/>/, fill: "#4E3558", left: 330, right: 312 },
-  { find: /<g fill="#2E2236">\s*<path [^>]*\/>/, fill: null, left: 338, right: 328 }, // inherits the <g>'s fill
+  { find: /<path fill="#C98E9C"[^>]*\/>/, fill: "#C98E9C", left: 226, right: 186, rest: 244, fall: 700, step: 90, rough: 5 },
+  { find: /<path fill="#7A5486"[^>]*\/>/, fill: "#7A5486", left: 199.9, right: 246.9, rest: 276, fall: 420, step: 14, rough: 9 },
+  { find: /<path fill="#4E3558"[^>]*\/>/, fill: "#4E3558", left: 330, right: 312, rest: 314, fall: 200, step: 95, rough: 9 },
+  { find: /<g fill="#2E2236">\s*<path [^>]*\/>/, fill: null, left: 338, right: 328, rest: 334, fall: 200, step: 120, rough: 3 }, // inherits the <g>'s fill
 ];
+// One layer's outline from the art's edge out to `width` units away. The
+// roughness is a fixed pseudo-random series, so every build draws the same line.
+function foothills(g, side, width) {
+  const sign = side === "left" ? -1 : 1, edge = side === "left" ? 0 : ART_W, y0 = g[side];
+  const x = (d) => (edge + sign * d).toFixed(1);
+  let seed = side === "left" ? 7 : 19;
+  const noise = () => { seed = (seed * 16807) % 2147483647; return (seed / 2147483647) * 2 - 1; };
+  // Tucked a few units under the art so no hairline shows at the join.
+  let d = `M${x(-6)},${ART_H} L${x(-6)},${y0 + 14} L${x(0)},${y0}`;
+  for (let at = g.step; at < width + g.step; at += g.step) {
+    const swell = Math.sin(at / 130) * g.rough * 0.8;
+    const y = g.rest + (y0 - g.rest) * Math.exp(-at / g.fall) + (swell + noise() * g.rough) * Math.min(1, at / 60);
+    d += ` L${x(at)},${y.toFixed(1)}`;
+  }
+  return `<path${g.fill ? ` fill="${g.fill}"` : ""} d="${d} L${x(width + g.step)},${ART_H} Z"/>`;
+}
 
 // w, h: the art box in inches. cx: the art x to centre on when the box is
 // narrower than the art. anchor: where the art sits when the box is wider.
@@ -63,9 +80,8 @@ function hero({ w, h, cx = 640, anchor = "center", rr = 470, birds = true }) {
   const viewBox = [x0, ART_TOP, vw, vh].map((n) => +n.toFixed(2)).join(" ");
   let svg = heroSvg.replace('viewBox="0 0 1440 360"', `viewBox="${viewBox}"`).replace(/preserveAspectRatio="[^"]*"/, 'preserveAspectRatio="xMidYMax meet"');
   for (const g of GROUND) {
-    const fill = g.fill ? ` fill="${g.fill}"` : "";
-    const left = x0 < 0 && g.left != null ? `<rect${fill} x="${x0.toFixed(2)}" y="${g.left}" width="${(1 - x0).toFixed(2)}" height="${ART_H - g.left}"/>` : "";
-    const right = x1 > ART_W && g.right != null ? `<rect${fill} x="${ART_W - 1}" y="${g.right}" width="${(x1 - ART_W + 1).toFixed(2)}" height="${ART_H - g.right}"/>` : "";
+    const left = x0 < 0 ? foothills(g, "left", -x0) : "";
+    const right = x1 > ART_W ? foothills(g, "right", x1 - ART_W) : "";
     if (left || right) svg = svg.replace(g.find, (m) => m + left + right);
   }
   svg = svg.replace('class="mountains"', `class="art" style="--rr:${rr}px"`);
@@ -246,7 +262,7 @@ function flyer(lang, tabs = false) {
   // The art band has to be tall enough for the whole range, peaks and sun
   // included. EN's one-line headline leaves room for the art at full width;
   // ES's two-line headline leaves less, so its art is a little smaller and the
-  // desert runs on flat at both sides.
+  // range tapers into foothills at both sides.
   const artH = lang === "es" ? (tabs ? 1.44 : 1.62) : artHeight(8.5 + 2 * BLEED);
   const heroH = lang === "es" ? (tabs ? 3.78 : 3.96) : 4.1;
   const css = `
@@ -260,12 +276,12 @@ function flyer(lang, tabs = false) {
 .hero .lede{font-size:12.5pt;line-height:1.4;margin-top:.1in;max-width:${lang === "es" ? 5.6 : 4.9}in}
 .body{position:absolute;left:${BLEED + 0.5}in;right:${BLEED + 0.5}in;top:${BLEED + heroH + (tabs ? 0.22 : 0.3)}in}
 h2{font-size:16pt;font-weight:800;margin-bottom:.12in}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:${tabs ? 0.12 : 0.16}in .35in;margin-bottom:${tabs ? 0.22 : 0.3}in}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:${tabs || lang === "es" ? 0.12 : 0.16}in .35in;margin-bottom:${tabs || lang === "es" ? 0.22 : 0.3}in}
 .svc{display:flex;gap:.13in;align-items:flex-start}
 .svc .ic{flex:none;width:.44in;height:.44in;border-radius:50%;background:#4E3558;color:#F9C74F;display:grid;place-items:center}
 .svc .icon{width:.27in;height:.27in}
 .svc h3{font-size:12pt;font-weight:700}
-.svc p{font-size:10pt;line-height:1.3;margin-top:.02in;color:#3D2E45}
+.svc p{text-wrap:pretty;font-size:10pt;line-height:1.3;margin-top:.02in;color:#3D2E45}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:.3in;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding-left:.48in}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:.36in;height:.36in;border-radius:50%;background:#F3A33A;display:grid;place-items:center;font:700 14pt "Bitter",serif;color:#2E2236}
@@ -349,7 +365,7 @@ function postcard(lang) {
 .back .wordmark{font-weight:800;font-size:10.5pt}
 .back .body{font-size:8.5pt;line-height:1.35;margin-top:.08in}
 .back ul{font-size:8.5pt;line-height:1.35;margin:.05in 0 0 .14in}
-.back .line{font-size:8pt;line-height:1.35;margin-top:.06in;font-weight:600}
+.back .line{text-wrap:balance;font-size:8pt;line-height:1.35;margin-top:.06in;font-weight:600}
 .back .cta{margin-top:.16in;display:flex;align-items:center;gap:.12in}
 .back .qr{width:.9in;height:.9in;padding:.097in;border:1px solid #E4D8C8}
 .back .slot{font-size:9pt;color:#B5400F}
@@ -381,7 +397,7 @@ function postcard(lang) {
 function magnet() {
   const m = copy.en.magnet;
   // 24 in is far wider than the art at any height that clears the text, so the
-  // range sits at the right and the desert runs on flat under the text. Every
+  // range sits at the right and tapers into foothills under the text. Every
   // line ends above the sun's rays (about 9.6 in down from the top edge).
   // Read from about 20 ft: the phone has the tallest digits (about 1.9 in), the
   // web address comes next (about 1.5 in), and "Junk removal" sits beside the
