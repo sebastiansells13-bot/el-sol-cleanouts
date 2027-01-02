@@ -146,7 +146,8 @@ function sheet(wIn, hIn, inner, cls = "") {
 function doc(wIn, hIn, css, sheets, lang = "en") {
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>@page{size:${wIn + 2 * BLEED}in ${hIn + 2 * BLEED}in;margin:0}${baseCss}${css}</style></head><body>${sheets.join("")}</body></html>`;
 }
-const towns = (lang) => business.serviceTowns.join(" · ");
+// The town list is too long for the flyer footer, so print the short wording.
+const towns = (lang) => (lang === "es" && business.serviceAreaEs) || business.serviceArea;
 
 // ---------- 1. business card (3.5 x 2), bilingual, two-sided ----------
 function businessCard() {
