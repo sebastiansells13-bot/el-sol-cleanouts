@@ -69,6 +69,10 @@
   {%- if lang == "en" %}
   <link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ business.name }}">
   {%- endif %}
+  {#- JSON-LD areaServed, shared by the business and service blocks below. -#}
+  {%- set areaServed -%}
+  [{ "@type": "AdministrativeArea", "name": "Doña Ana County" }{% for town in business.serviceTowns %}, { "@type": "Place", "name": {{ town | dump | safe }}, "containedInPlace": { "@type": "State", "name": "New Mexico" } }{% endfor %}]
+  {%- endset %}
   {%- if isHome %}
   {%- set homeUrl = "/" | htmlBaseUrl(metadata.origin) %}
   <script type="application/ld+json">
@@ -84,10 +88,7 @@
     {% if business.email %}"email": {{ business.email | dump | safe }},{% endif %}
     "knowsLanguage": ["en", "es"],
     "address": { "@type": "PostalAddress", "addressLocality": "Las Cruces", "addressRegion": "NM", "addressCountry": "US" },
-    "areaServed": [
-      { "@type": "City", "name": "Las Cruces", "containedInPlace": { "@type": "State", "name": "New Mexico" } },
-      { "@type": "AdministrativeArea", "name": "Doña Ana County" }
-    ],
+    "areaServed": {{ areaServed | safe }},
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": {{ s.servicesTitle | dump | safe }},
@@ -139,7 +140,7 @@
         "url": {{ canonicalUrl | dump | safe }},
         "inLanguage": {{ lang | dump | safe }},
         "provider": { "@id": {{ bizId | dump | safe }} },
-        "areaServed": { "@type": "City", "name": "Las Cruces", "containedInPlace": { "@type": "State", "name": "New Mexico" } }
+        "areaServed": {{ areaServed | safe }}
       },
       {
         "@type": "BreadcrumbList",

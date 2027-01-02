@@ -81,10 +81,15 @@ are built from `origin`; the feed, JSON-LD and the print kit's QR codes from `ur
 - **Front matter escaping**: `eleventyComputed` string values end in `| safe`, because
   the layout escapes them again on output. Without it `&` renders as `&amp;amp;`.
 - **Service area** (`/service-area/`, `/es/area-de-servicio/`, `src/service-area.njk`) lists
-  `business.serviceTowns` (CMS "Communities Served"). It was seeded with communities
-  next to Las Cruces (Mesilla, Doña Ana, University Park, Organ, Fairacres) to match the
-  existing "Las Cruces and nearby communities" wording. The client must confirm the
-  list. Describe places only; no demographics or stats.
+  `business.serviceTowns` (CMS "Communities Served"). The client
+  confirmed the outer limits in January 2027: Truth or Consequences to the north, Deming
+  and Silver City to the west, and Alamogordo, Cloudcroft and Ruidoso to the east. The
+  communities next to Las Cruces (Mesilla, Doña Ana, University Park, Organ, Fairacres)
+  were seeded earlier and aren't individually confirmed. The list also feeds `areaServed`
+  in the JSON-LD. The limits are written out in `areaLede` and `areaDescription`
+  (`strings.json`) and the "What areas do you serve?" FAQ, in both languages, so update
+  those with the list. The flyer footer prints the short `serviceArea` wording. Describe
+  places only; no demographics or stats.
 - **Reviews** (`reviews.json`, CMS "Reviews", `components/reviews.njk`) render only when
   the list has entries, and each review shows only when its `consent` box ("Customer
   Agreed in Writing") is checked; `date` is optional. Reviews must be real, client-supplied, and quoted verbatim in
